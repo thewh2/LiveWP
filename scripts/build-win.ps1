@@ -36,7 +36,7 @@ $Refs = @(
 )
 
 & $Csc /nologo /optimize+ /platform:x64 /target:exe $Refs "/out:$CliExe" $Src
-if ($LASTEXITCODE -ne 0) { throw "Failed to compile win-live-wallpaper.exe" }
+if ($LASTEXITCODE -ne 0) { Write-Error "Failed to compile win-live-wallpaper.exe"; exit 1 }
 
 $prevEap = $ErrorActionPreference
 $ErrorActionPreference = "Continue"
@@ -45,6 +45,6 @@ $ErrorActionPreference = $prevEap
 Start-Sleep -Milliseconds 300
 
 & $Csc /nologo /optimize+ /platform:x64 /target:winexe $Refs "/out:$DaemonExe" $Src
-if ($LASTEXITCODE -ne 0) { throw "Failed to compile win-live-wallpaper-daemon.exe" }
+if ($LASTEXITCODE -ne 0) { Write-Error "Failed to compile win-live-wallpaper-daemon.exe"; exit 1 }
 
-Write-Host "Built Windows live wallpaper engine binaries in $BinDir"
+Write-Output "Built Windows live wallpaper engine binaries in $BinDir"

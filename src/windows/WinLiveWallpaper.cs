@@ -70,6 +70,7 @@ namespace LiveXP.WindowsEngine
 
         public const int WM_NCHITTEST = 0x0084;
         public const int HTTRANSPARENT = -1;
+        public const uint GW_HWNDPREV = 3;
 
         public const uint SWP_NOSIZE = 0x0001;
         public const uint SWP_NOMOVE = 0x0002;
@@ -168,11 +169,11 @@ namespace LiveXP.WindowsEngine
         [DllImport("user32.dll")]
         public static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
 
+        [DllImport("user32.dll")]
+        public static extern IntPtr GetWindow(IntPtr hWnd, uint uCmd);
+
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
         public static extern bool SystemParametersInfo(uint uiAction, uint uiParam, string pvParam, uint fWinIni);
-
-        [DllImport("shell32.dll")]
-        public static extern int SHQueryUserNotificationState(out int pquns);
 
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         public static extern bool CreateProcess(
@@ -939,9 +940,78 @@ namespace LiveXP.WindowsEngine
             if (Ocx != null)
             {
                 ComHelper.SetProp(Ocx, "URL", Path.GetFullPath(videoPath));
-                if (ControlsObj != null)
+            }
+        }
+
+        public int GetPlayState()
+        {
+            if (Ocx == null) return 0;
+            try
+            {
+                return Convert.ToInt32(ComHelper.GetProp(Ocx, "playState"), CultureInfo.InvariantCulture);
+            }
+            catch
+            {
+                return 0;
+            }
+        }
+
+        public double GetPosition()
+        {
+            if (ControlsObj == null) return -1;
+            try
+            {
+                return Convert.ToDouble(ComHelper.GetProp(ControlsObj, "currentPosition"), CultureInfo.InvariantCulture);
+            }
+            catch
+            {
+                return -1;
+            }
+        }
+
+        public void EnsurePlaying(ref double lastPosition, ref int stallCount, string currentVideoPath)
+        {
+            if (Ocx == null || ControlsObj == null) return;
+            int ps = GetPlayState();
+            // WMP playState: 1=Stopped, 2=Paused, 8=MediaEnded, 10=Ready
+            if (ps == 1 || ps == 2 || ps == 8 || ps == 10)
+            {
+                try
                 {
-                    try { ComHelper.Call(ControlsObj, "play"); } catch { }
+                    if (ps == 8) ComHelper.SetProp(ControlsObj, "currentPosition", 0.0);
+                    ComHelper.Call(ControlsObj, "play");
+                }
+                catch { }
+                stallCount = 0;
+                return;
+            }
+
+            if (ps == 3) // Playing
+            {
+                double pos = GetPosition();
+                if (pos >= 0 && Math.Abs(pos - lastPosition) < 0.001)
+                {
+                    stallCount++;
+                    if (stallCount >= 3)
+                    {
+                        Logger.Log("Watchdog detected stalled video playback; recovering.");
+                        try
+                        {
+                            ComHelper.SetProp(ControlsObj, "currentPosition", 0.0);
+                            ComHelper.Call(ControlsObj, "play");
+                        }
+                        catch { }
+                        if (stallCount >= 5 && !string.IsNullOrEmpty(currentVideoPath) && File.Exists(currentVideoPath))
+                        {
+                            LoadVideo(currentVideoPath);
+                            stallCount = 0;
+                        }
+                    }
+                }
+                else
+                {
+                    lastPosition = pos;
+                    stallCount = 0;
                 }
             }
         }
@@ -951,7 +1021,15 @@ namespace LiveXP.WindowsEngine
             if (ControlsObj == null) return;
             try
             {
-                ComHelper.Call(ControlsObj, paused ? "pause" : "play");
+                int ps = GetPlayState();
+                if (paused && ps == 3)
+                {
+                    ComHelper.Call(ControlsObj, "pause");
+                }
+                else if (!paused && ps != 3 && ps != 9 && ps != 6)
+                {
+                    ComHelper.Call(ControlsObj, "play");
+                }
             }
             catch { }
         }
@@ -1004,7 +1082,8 @@ namespace LiveXP.WindowsEngine
         private int _lastScreenCount = 0;
         private DesktopIntegration.DesktopHostTarget _hostTarget;
         private bool _isLockedOrAsleep = false;
-        private bool _isFullscreenPaused = false;
+        private double _lastWatchdogPos = -1;
+        private int _watchdogStallCount = 0;
 
         public WallpaperDaemonApp()
         {
@@ -1175,32 +1254,43 @@ namespace LiveXP.WindowsEngine
                     return;
                 }
 
-                foreach (var host in _hosts)
+                for (int i = 0; i < _hosts.Count; i++)
                 {
-                    if (!host.IsDisposed && host.IsHandleCreated && NativeMethods.GetParent(host.Handle) != _hostTarget.ParentHwnd)
+                    var host = _hosts[i];
+                    if (host.IsDisposed || !host.IsHandleCreated) continue;
+
+                    if (NativeMethods.GetParent(host.Handle) != _hostTarget.ParentHwnd)
                     {
                         SetupWindowsAndPlayers(_currentVideoPath);
-                        break;
+                        return;
                     }
-                }
 
-                // Pause video + audio automatically when a fullscreen game or exclusive D3D app is active (0% CPU impact)
-                bool fullscreenBusy = false;
-                try
-                {
-                    int state;
-                    if (NativeMethods.SHQueryUserNotificationState(out state) == 0)
+                    // Keep host directly below SHELLDLL_DefView if Explorer re-orders Progman children
+                    if (_hostTarget.IsRaisedDesktop && _hostTarget.DefViewHwnd != IntPtr.Zero)
                     {
-                        // 2 = QUNS_BUSY, 3 = QUNS_RUNNING_D3D_FULL_SCREEN, 4 = QUNS_PRESENTATION_MODE
-                        fullscreenBusy = (state == 2 || state == 3 || state == 4);
+                        IntPtr expectedPrev = (i == 0) ? _hostTarget.DefViewHwnd : _hosts[i - 1].Handle;
+                        IntPtr prevHwnd = NativeMethods.GetWindow(host.Handle, NativeMethods.GW_HWNDPREV);
+                        if (prevHwnd != expectedPrev)
+                        {
+                            NativeMethods.SetWindowPos(
+                                host.Handle,
+                                expectedPrev,
+                                0, 0, 0, 0,
+                                NativeMethods.SWP_NOMOVE | NativeMethods.SWP_NOSIZE | NativeMethods.SWP_NOACTIVATE
+                            );
+                        }
                     }
                 }
-                catch { }
 
-                if (fullscreenBusy != _isFullscreenPaused)
+                if (!_isLockedOrAsleep && _config.isEnabled && _hosts.Count > 0)
                 {
-                    _isFullscreenPaused = fullscreenBusy;
-                    UpdatePlaybackPauseState();
+                    _hosts[0].EnsurePlaying(ref _lastWatchdogPos, ref _watchdogStallCount, _currentVideoPath);
+                    for (int i = 1; i < _hosts.Count; i++)
+                    {
+                        double dummyPos = -1;
+                        int dummyStall = 0;
+                        _hosts[i].EnsurePlaying(ref dummyPos, ref dummyStall, _currentVideoPath);
+                    }
                 }
             };
             _healthTimer.Start();
@@ -1208,7 +1298,7 @@ namespace LiveXP.WindowsEngine
 
         private void UpdatePlaybackPauseState()
         {
-            bool shouldPause = _isLockedOrAsleep || _isFullscreenPaused || !_config.isEnabled;
+            bool shouldPause = _isLockedOrAsleep || !_config.isEnabled;
             foreach (var host in _hosts)
             {
                 host.SetPaused(shouldPause);
@@ -1342,18 +1432,22 @@ namespace LiveXP.WindowsEngine
                 !_hosts[0].IsDisposed && _hosts[0].IsHandleCreated &&
                 NativeMethods.GetParent(_hosts[0].Handle) == _hostTarget.ParentHwnd)
             {
+                _lastWatchdogPos = -1;
+                _watchdogStallCount = 0;
                 for (int i = 0; i < _hosts.Count; i++)
                 {
                     AttachAndPositionHost(_hosts[i], screens[i], virtualScreen);
                     _hosts[i].LoadVideo(videoPath);
                 }
                 SyncAudioState();
-                UpdatePlaybackPauseState();
+                if (_isLockedOrAsleep) UpdatePlaybackPauseState();
                 return;
             }
 
             TearDownAll();
             _lastScreenCount = screens.Length;
+            _lastWatchdogPos = -1;
+            _watchdogStallCount = 0;
 
             for (int i = 0; i < screens.Length; i++)
             {
@@ -1367,7 +1461,7 @@ namespace LiveXP.WindowsEngine
             }
 
             SyncAudioState();
-            UpdatePlaybackPauseState();
+            if (_isLockedOrAsleep) UpdatePlaybackPauseState();
         }
 
         private void AttachAndPositionHost(WallpaperForm host, WinForms.Screen screen, Rectangle virtualScreen)
@@ -1431,7 +1525,7 @@ namespace LiveXP.WindowsEngine
 
         private void SyncAudioState()
         {
-            bool shouldPlayAudio = _config.isEnabled && !_config.isMuted && !_isLockedOrAsleep && !_isFullscreenPaused && _config.volume > 0.001;
+            bool shouldPlayAudio = _config.isEnabled && !_config.isMuted && !_isLockedOrAsleep && _config.volume > 0.001;
             int volPct = (int)Math.Round(Math.Max(0.0, Math.Min(1.0, _config.volume)) * 100.0);
             bool hasAmbientOverride = !string.IsNullOrEmpty(_config.ambientAudioPath) && File.Exists(_config.ambientAudioPath);
 
@@ -1722,7 +1816,11 @@ namespace LiveXP.WindowsEngine
             if (MediaTools.PrepareVideoStill(sourcePath, thumbPath, lockImgPath))
             {
                 try { File.Copy(lockImgPath, EnginePaths.LockScreenImageFile, true); } catch { }
-                DesktopIntegration.SetStaticDesktopWallpaper(lockImgPath);
+                // Only update static desktop wallpaper on initial start (avoids Explorer fade Z-order glitches on live switches)
+                if (GetRunningPid() <= 0)
+                {
+                    DesktopIntegration.SetStaticDesktopWallpaper(lockImgPath);
+                }
 
                 if (!keepLockScreen)
                 {
