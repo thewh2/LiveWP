@@ -203,81 +203,197 @@ class MacPreviewStage {
 
   createLoqKeyboardTexture() {
     const canvas = document.createElement('canvas');
-    canvas.width = 1024;
-    canvas.height = 384;
+    canvas.width = 1280;
+    canvas.height = 460;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
 
-    // Matte black keyboard well
-    ctx.fillStyle = '#0e1015';
+    // Dark recessed keyboard well
+    ctx.fillStyle = '#181a1f';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Subtle 4-zone RGB / LOQ cyan-amber ambient underglow
-    const glow = ctx.createLinearGradient(0, 0, canvas.width, 0);
-    glow.addColorStop(0, 'rgba(0, 212, 255, 0.22)');
-    glow.addColorStop(0.35, 'rgba(56, 189, 248, 0.20)');
-    glow.addColorStop(0.7, 'rgba(255, 119, 0, 0.18)');
-    glow.addColorStop(1, 'rgba(0, 212, 255, 0.22)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(14, 14, canvas.width - 28, canvas.height - 28);
-
-    const drawKey = (x, y, w, h, accentColor = 'rgba(0, 216, 255, 0.42)') => {
-      ctx.fillStyle = '#181c24';
+    const drawKey = (x, y, w, h, label = '', isArrow = false) => {
+      // Soft white key backlight halo
+      ctx.fillStyle = 'rgba(245, 248, 255, 0.85)';
       ctx.fillRect(x, y, w, h);
-      ctx.strokeStyle = accentColor;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
+
+      // Matte charcoal keycap inset
+      ctx.fillStyle = isArrow ? '#24272e' : '#262930';
+      ctx.fillRect(x + 2.5, y + 2.5, w - 5, h - 5);
+
+      if (label) {
+        ctx.fillStyle = '#e5e9f0';
+        ctx.font = w > 70 ? '600 13px "Segoe UI", Arial, sans-serif' : '600 14px "Segoe UI", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, x + w / 2, y + h / 2);
+      }
     };
 
-    // Main keyboard rows (left 74% width) + Numpad (right 22% width)
-    const rows = [
-      { count: 14, numCount: 4, h: 42 },
-      { count: 14, numCount: 4, h: 52 },
-      { count: 13, numCount: 4, h: 52 },
-      { count: 12, numCount: 4, h: 52 },
-      { count: 11, numCount: 4, h: 52 },
-      { count: 8, numCount: 3, h: 54 }
+    const gap = 7;
+    const padX = 16;
+    const mainRight = 932;
+    const numX = 958;
+    const numRight = canvas.width - 16;
+
+    // Row 0: Function keys (14 main + 4 above numpad)
+    const fLabels = ['Esc', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', 'Del'];
+    const fNumLabels = ['Home', 'End', 'PgUp', 'PgDn'];
+    const r0Y = 14;
+    const r0H = 38;
+    const fW = (mainRight - padX - gap * 13) / 14;
+    for (let i = 0; i < 14; i++) {
+      drawKey(padX + i * (fW + gap), r0Y, fW, r0H, fLabels[i]);
+    }
+    const fnW = (numRight - numX - gap * 3) / 4;
+    for (let i = 0; i < 4; i++) {
+      drawKey(numX + i * (fnW + gap), r0Y, fnW, r0H, fNumLabels[i]);
+    }
+
+    // Main keyboard rows (1..4)
+    const rowSpecs = [
+      { y: 62, h: 64, keys: [['`',1],['1',1],['2',1],['3',1],['4',1],['5',1],['6',1],['7',1],['8',1],['9',1],['0',1],['-',1],['=',1],['Backspace',2.05]] },
+      { y: 134, h: 64, keys: [['Tab',1.5],['Q',1],['W',1],['E',1],['R',1],['T',1],['Y',1],['U',1],['I',1],['O',1],['P',1],['[',1],[']',1],['\\',1.55]] },
+      { y: 206, h: 64, keys: [['Caps',1.8],['A',1],['S',1],['D',1],['F',1],['G',1],['H',1],['J',1],['K',1],['L',1],[';',1],["'",1],['Enter',2.25]] },
+      { y: 278, h: 64, keys: [['Shift',2.3],['Z',1],['X',1],['C',1],['V',1],['B',1],['N',1],['M',1],[',',1],['.',1],['/',1],['Shift',1.75]] }
     ];
 
-    let curY = 20;
-    const mainW = 740;
-    const numX = 788;
-    const numW = 216;
-    const gap = 6;
-
-    rows.forEach((row, rIdx) => {
-      // Main block
-      let curX = 20;
-      const keyW = (mainW - gap * (row.count - 1)) / row.count;
-      for (let c = 0; c < row.count; c++) {
-        let w = keyW;
-        if (rIdx === 5 && c === 3) {
-          w = keyW * 3.4; // Spacebar
-        } else if (rIdx === 5 && c > 3) {
-          w = keyW * 0.65;
-        }
-        const isWasd = (rIdx === 2 && c === 2) || (rIdx === 3 && c >= 1 && c <= 3);
-        const accent = isWasd ? 'rgba(0, 238, 255, 0.85)' : 'rgba(130, 180, 220, 0.34)';
-        if (curX + w <= 20 + mainW + 4) {
-          drawKey(curX, curY, w, row.h, accent);
-        }
-        curX += w + gap;
+    rowSpecs.forEach((row, rIdx) => {
+      const targetRight = rIdx === 3 ? mainRight - 68 : mainRight; // leave room for dropped Up arrow
+      const totalUnits = row.keys.reduce((s, k) => s + k[1], 0);
+      const unitW = (targetRight - padX - gap * (row.keys.length - 1)) / totalUnits;
+      let cx = padX;
+      for (const [lbl, units] of row.keys) {
+        const kw = unitW * units;
+        drawKey(cx, row.y, kw, row.h, lbl);
+        cx += kw + gap;
       }
-
-      // Numpad block
-      let nx = numX;
-      const nKeyW = (numW - gap * (row.numCount - 1)) / row.numCount;
-      for (let c = 0; c < row.numCount; c++) {
-        let nw = nKeyW;
-        if (rIdx === 5 && c === 0) nw = nKeyW * 2 + gap;
-        if (nx + nw <= numX + numW + 2) {
-          drawKey(nx, curY, nw, row.h, 'rgba(130, 180, 220, 0.34)');
-        }
-        nx += nw + gap;
-      }
-
-      curY += row.h + gap;
     });
+
+    // Bottom row (Ctrl, Fn, Win, Alt, Space, Alt, Ctrl) + signature dropped arrow cluster
+    const bY = 350;
+    const bH = 64;
+    const bottomKeys = [['Ctrl',1.2],['Fn',1.0],['Win',1.0],['Alt',1.1],['',5.2],['Alt',1.0],['Ctrl',1.1]];
+    const bRight = mainRight - 208;
+    const bUnits = bottomKeys.reduce((s, k) => s + k[1], 0);
+    const bUnitW = (bRight - padX - gap * (bottomKeys.length - 1)) / bUnits;
+    let bx = padX;
+    for (const [lbl, units] of bottomKeys) {
+      const kw = bUnitW * units;
+      drawKey(bx, bY, kw, bH, lbl);
+      bx += kw + gap;
+    }
+
+    // Signature LOQ stepped arrow cluster (Up between rows, Left/Down/Right dropped slightly lower)
+    const arrowW = 58;
+    const arrowH = 52;
+    const leftX = mainRight - 190;
+    drawKey(leftX + arrowW + gap, 304, arrowW, arrowH, '▲', true);
+    drawKey(leftX, 366, arrowW, arrowH, '◀', true);
+    drawKey(leftX + arrowW + gap, 366, arrowW, arrowH, '▼', true);
+    drawKey(leftX + (arrowW + gap) * 2, 366, arrowW, arrowH, '▶', true);
+
+    // 4-column Numpad (matches LOQ 15ARP9 layout with tall '+' and 'Enter')
+    const nColW = (numRight - numX - gap * 3) / 4;
+    const numGrid = [
+      [['Num',1,1],['/',1,1],['*',1,1],['-',1,1]],
+      [['7',1,1],['8',1,1],['9',1,1],['+',1,2]],
+      [['4',1,1],['5',1,1],['6',1,1]],
+      [['1',1,1],['2',1,1],['3',1,1],['Enter',1,2]],
+      [['0',2,1],['.',1,1]]
+    ];
+    const rowY = [62, 134, 206, 278, 350];
+    numGrid.forEach((nRow, rIdx) => {
+      let col = 0;
+      for (const [lbl, cs, rs] of nRow) {
+        const kx = numX + col * (nColW + gap);
+        const kw = nColW * cs + gap * (cs - 1);
+        const kh = 64 * rs + gap * (rs - 1);
+        drawKey(kx, rowY[rIdx], kw, kh, lbl);
+        col += cs;
+      }
+    });
+
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.minFilter = THREE.LinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.generateMipmaps = false;
+    return tex;
+  }
+
+  createLoqDeckTexture() {
+    // Top palmrest & deck surface in Luna Grey with touchpad seam, AMD Ryzen & RTX stickers, and Lenovo edge plaque
+    const canvas = document.createElement('canvas');
+    canvas.width = 1024;
+    canvas.height = 680;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    // Warm matte Luna Grey surface (matching Lenovo LOQ 15ARP9)
+    const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+    grad.addColorStop(0, '#50545c');
+    grad.addColorStop(0.5, '#585c65');
+    grad.addColorStop(1, '#4b4f57');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Subtle recessed touchpad border outline (shifted left under spacebar)
+    const tpX = 245;
+    const tpY = 435;
+    const tpW = 310;
+    const tpH = 205;
+    ctx.fillStyle = '#4f535b';
+    ctx.fillRect(tpX, tpY, tpW, tpH);
+    ctx.strokeStyle = 'rgba(20, 22, 26, 0.55)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(tpX, tpY, tpW, tpH);
+
+    // AMD Ryzen 7 sticker (bottom-right palmrest)
+    const stY = 548;
+    ctx.fillStyle = '#24262b';
+    ctx.fillRect(760, stY, 64, 64);
+    const ryzenGrad = ctx.createLinearGradient(760, stY, 824, stY + 64);
+    ryzenGrad.addColorStop(0, '#ff6a00');
+    ryzenGrad.addColorStop(1, '#4b2a14');
+    ctx.fillStyle = ryzenGrad;
+    ctx.fillRect(762, stY + 34, 60, 28);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = '700 10px "Segoe UI", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('AMD', 792, stY + 18);
+    ctx.font = '800 11px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('RYZEN 7', 792, stY + 50);
+
+    // NVIDIA GeForce RTX sticker
+    ctx.fillStyle = '#181a1e';
+    ctx.fillRect(834, stY, 64, 64);
+    ctx.fillStyle = '#76b900';
+    ctx.fillRect(834, stY, 64, 16);
+    ctx.fillStyle = '#111111';
+    ctx.font = '700 9px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('NVIDIA', 866, stY + 11);
+    ctx.fillStyle = '#d1d5db';
+    ctx.font = '600 9px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('GEFORCE', 866, stY + 32);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 16px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('RTX', 866, stY + 51);
+
+    // Vertical "Lenovo" dark plaque flush at right palmrest edge
+    ctx.fillStyle = '#23262d';
+    ctx.fillRect(962, 535, 42, 122);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(962, 535, 42, 122);
+    ctx.save();
+    ctx.translate(983, 596);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = '#9ea6b2';
+    ctx.font = '700 20px "Segoe UI", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Lenovo', 0, 0);
+    ctx.restore();
 
     const tex = new THREE.CanvasTexture(canvas);
     tex.minFilter = THREE.LinearFilter;
@@ -293,54 +409,48 @@ class MacPreviewStage {
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
 
-    // Luna Grey brushed metallic lid surface
+    // Warm matte Luna Grey lid finish
     const bg = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-    bg.addColorStop(0, '#626975');
-    bg.addColorStop(0.5, '#727a87');
-    bg.addColorStop(1, '#585f6b');
+    bg.addColorStop(0, '#4f535b');
+    bg.addColorStop(0.5, '#595d66');
+    bg.addColorStop(1, '#474b52');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Subtle horizontal rear-lid styling groove
-    ctx.fillStyle = 'rgba(20, 24, 32, 0.16)';
-    ctx.fillRect(0, canvas.height - 62, canvas.width, 3);
-
-    // Signature centered Lenovo LOQ stylized emblem
+    // Signature LOQ emblem stamped on left-center of lid (2024 LOQ 15ARP9 style)
     ctx.save();
-    ctx.translate(canvas.width / 2, canvas.height * 0.48);
-    ctx.fillStyle = '#e5e9f0';
-    ctx.strokeStyle = '#e5e9f0';
+    ctx.translate(220, canvas.height * 0.44);
+    ctx.fillStyle = '#c9cfd9';
+    ctx.strokeStyle = '#c9cfd9';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
-    // "L"
-    ctx.font = '800 96px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('L', -96, 0);
+    ctx.font = '800 72px "Segoe UI", Arial, sans-serif';
+    ctx.fillText('L', -74, 0);
 
-    // Split geometric "O" (signature LOQ motif)
-    ctx.lineWidth = 13;
+    ctx.lineWidth = 10;
     ctx.beginPath();
-    ctx.arc(0, 0, 36, 0.22, Math.PI - 0.22);
+    ctx.arc(0, 0, 27, 0.24, Math.PI - 0.24);
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(0, 0, 36, Math.PI + 0.22, Math.PI * 2 - 0.22);
+    ctx.arc(0, 0, 27, Math.PI + 0.24, Math.PI * 2 - 0.24);
     ctx.stroke();
 
-    // "Q"
-    ctx.fillText('Q', 98, 0);
+    ctx.fillText('Q', 76, 0);
     ctx.restore();
 
-    // Small "Lenovo" badge plaque on bottom-left corner of lid
-    ctx.fillStyle = 'rgba(30, 34, 43, 0.85)';
-    ctx.fillRect(36, canvas.height - 108, 128, 34);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(36, canvas.height - 108, 128, 34);
-    ctx.fillStyle = '#d8dee9';
-    ctx.font = '700 20px "Segoe UI", Arial, sans-serif';
+    // Subtle vertical "Lenovo" plaque at bottom-right corner of outer lid
+    ctx.fillStyle = '#252830';
+    ctx.fillRect(canvas.width - 66, canvas.height - 150, 38, 114);
+    ctx.save();
+    ctx.translate(canvas.width - 47, canvas.height - 93);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = '#a3aab6';
+    ctx.font = '700 18px "Segoe UI", Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('Lenovo', 100, canvas.height - 91);
+    ctx.fillText('Lenovo', 0, 0);
+    ctx.restore();
 
     const tex = new THREE.CanvasTexture(canvas);
     tex.minFilter = THREE.LinearFilter;
@@ -356,13 +466,14 @@ class MacPreviewStage {
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
 
-    ctx.fillStyle = '#111319';
+    // Subtle embossed dark-grey LOQ text on dark bezel chin
+    ctx.fillStyle = '#22252b';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#9aa4b5';
-    ctx.font = '700 24px "Segoe UI", Arial, sans-serif';
+    ctx.fillStyle = '#4e545e';
+    ctx.font = '700 26px "Segoe UI", Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('L E N O V O   L O Q', canvas.width / 2, canvas.height / 2);
+    ctx.fillText('LOQ', canvas.width / 2, canvas.height / 2);
 
     const tex = new THREE.CanvasTexture(canvas);
     tex.minFilter = THREE.LinearFilter;
@@ -374,36 +485,38 @@ class MacPreviewStage {
   buildMacModel() {
     this.laptopGroup = new THREE.Group();
 
-    // Lenovo LOQ Luna Grey & Gunmetal Materials
+    // Lenovo LOQ 15ARP9 Luna Grey & Charcoal Materials
     const lunaGreyMaterial = new THREE.MeshStandardMaterial({
-      color: 0x676f7d,
-      metalness: 0.62,
-      roughness: 0.34
+      color: 0x52565f,
+      metalness: 0.45,
+      roughness: 0.42
     });
 
-    const gunmetalMaterial = new THREE.MeshStandardMaterial({
-      color: 0x1d212a,
-      metalness: 0.55,
+    const deckTopTex = this.createLoqDeckTexture();
+    const deckTopMaterial = new THREE.MeshStandardMaterial({
+      map: deckTopTex || undefined,
+      color: deckTopTex ? 0xffffff : 0x52565f,
+      metalness: 0.35,
       roughness: 0.45
     });
 
-    const bezelMaterial = new THREE.MeshStandardMaterial({
-      color: 0x101218,
-      roughness: 0.55
+    const gunmetalMaterial = new THREE.MeshStandardMaterial({
+      color: 0x262930,
+      metalness: 0.45,
+      roughness: 0.5
     });
 
-    const trackpadMaterial = new THREE.MeshStandardMaterial({
-      color: 0x4b525e,
-      metalness: 0.4,
-      roughness: 0.42
+    const bezelMaterial = new THREE.MeshStandardMaterial({
+      color: 0x22252b,
+      roughness: 0.58
     });
 
     const keyboardTex = this.createLoqKeyboardTexture();
     const keyboardMaterial = new THREE.MeshStandardMaterial({
       map: keyboardTex || undefined,
-      color: keyboardTex ? 0xffffff : 0x11141c,
-      roughness: 0.45,
-      metalness: 0.15
+      color: keyboardTex ? 0xffffff : 0x181a1f,
+      roughness: 0.42,
+      metalness: 0.12
     });
 
     const glassMaterial = new THREE.MeshPhysicalMaterial({
@@ -415,101 +528,101 @@ class MacPreviewStage {
       depthWrite: false
     });
 
-    this.ventAccentMat = new THREE.MeshBasicMaterial({ color: 0x00d8ff });
-    this.powerRingMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff });
+    this.ventAccentMat = new THREE.MeshBasicMaterial({ color: 0x3b4252 });
+    this.powerRingMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
 
-    // --- Lenovo LOQ Base Chassis ---
-    const baseWidth = 3.46;
+    // --- Lenovo LOQ 15ARP9 Base Chassis ---
+    const baseWidth = 3.52;
     const baseHeight = 0.11;
-    const baseDepth = 2.28;
+    const baseDepth = 2.34;
 
+    const baseMaterials = [
+      lunaGreyMaterial, // right
+      lunaGreyMaterial, // left
+      deckTopMaterial,  // top palmrest & touchpad & stickers
+      gunmetalMaterial, // bottom
+      lunaGreyMaterial, // front
+      gunmetalMaterial  // back
+    ];
     const baseGeometry = new THREE.BoxGeometry(baseWidth, baseHeight, baseDepth);
-    const baseMesh = new THREE.Mesh(baseGeometry, lunaGreyMaterial);
+    const baseMesh = new THREE.Mesh(baseGeometry, baseMaterials);
     baseMesh.position.y = baseHeight / 2;
     baseMesh.castShadow = true;
     baseMesh.receiveShadow = true;
     this.laptopGroup.add(baseMesh);
 
-    // Signature LOQ Rear Thermal Shelf behind forward-mounted hinge
-    const shelfDepth = 0.28;
-    const shelfGeo = new THREE.BoxGeometry(baseWidth + 0.02, baseHeight + 0.012, shelfDepth);
+    // Signature LOQ Rear Port/Thermal Shelf extending behind forward hinges
+    const shelfDepth = 0.25;
+    const shelfGeo = new THREE.BoxGeometry(baseWidth, baseHeight + 0.008, shelfDepth);
     const shelfMesh = new THREE.Mesh(shelfGeo, gunmetalMaterial);
-    shelfMesh.position.set(0, baseHeight / 2 + 0.004, -baseDepth / 2 + shelfDepth / 2);
+    shelfMesh.position.set(0, baseHeight / 2 + 0.002, -baseDepth / 2 + shelfDepth / 2);
     shelfMesh.castShadow = true;
     this.laptopGroup.add(shelfMesh);
 
-    // Dual rear exhaust vent accent strips + subtle vent grilles
-    [-1.12, 1.12].forEach((vx) => {
+    // Dual subtle dark rear cooling exhaust grilles on thermal shelf
+    [-1.18, 1.18].forEach((vx) => {
       const ventBlock = new THREE.Mesh(
-        new THREE.BoxGeometry(0.92, 0.055, 0.03),
+        new THREE.BoxGeometry(0.86, 0.055, 0.02),
         bezelMaterial
       );
-      ventBlock.position.set(vx, baseHeight / 2, -baseDepth / 2 - 0.005);
+      ventBlock.position.set(vx, baseHeight / 2, -baseDepth / 2 - 0.004);
       this.laptopGroup.add(ventBlock);
 
-      const accentLine = new THREE.Mesh(
-        new THREE.BoxGeometry(0.84, 0.012, 0.012),
+      const ventSlit = new THREE.Mesh(
+        new THREE.BoxGeometry(0.76, 0.012, 0.012),
         this.ventAccentMat
       );
-      accentLine.position.set(vx, baseHeight / 2 + 0.024, -baseDepth / 2 - 0.012);
-      this.laptopGroup.add(accentLine);
+      ventSlit.position.set(vx, baseHeight / 2 + 0.016, -baseDepth / 2 - 0.01);
+      this.laptopGroup.add(ventSlit);
     });
 
-    // Full-size LOQ Keyboard (with Numpad) recessed deck
-    const keyboardGeo = new THREE.BoxGeometry(3.16, 0.006, 1.06);
+    // Recessed Full-Size Keyboard + Numpad (positioned cleanly like 15ARP9)
+    const keyboardGeo = new THREE.BoxGeometry(3.26, 0.006, 1.14);
     const keyboardMesh = new THREE.Mesh(keyboardGeo, keyboardMaterial);
     keyboardMesh.position.set(0, baseHeight + 0.003, -0.22);
     this.laptopGroup.add(keyboardMesh);
 
-    // Centered LOQ Circular Power Button + LED Ring above keyboard
+    // Centered LOQ Circular Power Button with White/Theme LED Ring
     const powerBtnBase = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.052, 0.052, 0.008, 24),
+      new THREE.CylinderGeometry(0.05, 0.05, 0.006, 28),
       bezelMaterial
     );
-    powerBtnBase.position.set(0, baseHeight + 0.003, -0.85);
+    powerBtnBase.position.set(0, baseHeight + 0.003, -0.875);
     this.laptopGroup.add(powerBtnBase);
 
     const powerRing = new THREE.Mesh(
-      new THREE.RingGeometry(0.024, 0.038, 24),
+      new THREE.RingGeometry(0.028, 0.041, 28),
       this.powerRingMat
     );
     powerRing.rotation.x = -Math.PI / 2;
-    powerRing.position.set(0, baseHeight + 0.009, -0.85);
+    powerRing.position.set(0, baseHeight + 0.008, -0.875);
     this.laptopGroup.add(powerRing);
 
-    // Offset Precision Touchpad (shifted slightly left under spacebar, like Lenovo LOQ)
-    const trackpadGeo = new THREE.BoxGeometry(1.06, 0.006, 0.72);
-    const trackpadMesh = new THREE.Mesh(trackpadGeo, trackpadMaterial);
-    trackpadMesh.position.set(-0.28, baseHeight + 0.002, 0.68);
-    this.laptopGroup.add(trackpadMesh);
-
-    // Dual Hinges connecting thermal shelf & display lid
-    const hingeZ = -baseDepth / 2 + shelfDepth + 0.01;
-    [-1.08, 1.08].forEach((hx) => {
+    // Dual Slim Hinges with central open gap above power button (signature LOQ 15ARP9 silhouette)
+    const hingeZ = -baseDepth / 2 + shelfDepth + 0.02;
+    [-1.12, 1.12].forEach((hx) => {
       const hinge = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.036, 0.036, 0.34, 16),
+        new THREE.BoxGeometry(0.32, 0.065, 0.075),
         gunmetalMaterial
       );
-      hinge.rotation.z = Math.PI / 2;
-      hinge.position.set(hx, baseHeight + 0.012, hingeZ);
+      hinge.position.set(hx, baseHeight + 0.02, hingeZ);
       this.laptopGroup.add(hinge);
     });
 
-    // --- Lenovo LOQ Screen Lid (Hinged ahead of rear thermal shelf) ---
+    // --- Lenovo LOQ 15ARP9 Display Lid ---
     const lidGroup = new THREE.Group();
-    lidGroup.position.set(0, baseHeight + 0.01, hingeZ);
+    lidGroup.position.set(0, baseHeight + 0.032, hingeZ);
 
-    const lidWidth = 3.44;
-    const lidHeight = 2.04;
-    const lidDepth = 0.055;
+    const lidWidth = 3.50;
+    const lidHeight = 2.08;
+    const lidDepth = 0.048;
 
-    // Back lid textured with Lenovo LOQ branding
     const lidBackTex = this.createLoqLidLogoTexture();
     const lidBackMat = new THREE.MeshStandardMaterial({
       map: lidBackTex || undefined,
-      color: lidBackTex ? 0xffffff : 0x676f7d,
-      metalness: 0.62,
-      roughness: 0.34
+      color: lidBackTex ? 0xffffff : 0x52565f,
+      metalness: 0.45,
+      roughness: 0.42
     });
 
     const lidGeometry = new THREE.BoxGeometry(lidWidth, lidHeight, lidDepth);
@@ -518,32 +631,40 @@ class MacPreviewStage {
       lunaGreyMaterial, // left
       lunaGreyMaterial, // top
       lunaGreyMaterial, // bottom
-      bezelMaterial,    // front bezel face
-      lidBackMat        // back lid with LOQ logo
+      bezelMaterial,    // front dark bezel
+      lidBackMat        // back lid with LOQ & Lenovo badges
     ];
     const lidMesh = new THREE.Mesh(lidGeometry, lidMaterials);
     lidMesh.position.set(0, lidHeight / 2, 0);
     lidMesh.castShadow = true;
     lidGroup.add(lidMesh);
 
-    // Iconic Lenovo LOQ Top Webcam Notch Bump + Camera Lens
-    const camBump = new THREE.Mesh(
-      new THREE.BoxGeometry(0.64, 0.046, lidDepth),
-      lunaGreyMaterial
-    );
-    camBump.position.set(0, lidHeight + 0.018, 0);
+    // Tapered Trapezoidal Webcam Notch Bump on top bezel (like 15ARP9)
+    const camShape = new THREE.Shape();
+    camShape.moveTo(-0.38, 0);
+    camShape.lineTo(-0.31, 0.042);
+    camShape.lineTo(0.31, 0.042);
+    camShape.lineTo(0.38, 0);
+    camShape.closePath();
+
+    const camGeo = new THREE.ExtrudeGeometry(camShape, {
+      depth: lidDepth,
+      bevelEnabled: false
+    });
+    const camBump = new THREE.Mesh(camGeo, bezelMaterial);
+    camBump.position.set(0, lidHeight - 0.002, -lidDepth / 2);
     lidGroup.add(camBump);
 
     const camLens = new THREE.Mesh(
-      new THREE.CircleGeometry(0.016, 16),
-      new THREE.MeshBasicMaterial({ color: 0x1b2838 })
+      new THREE.CircleGeometry(0.015, 16),
+      new THREE.MeshBasicMaterial({ color: 0x0b0f17 })
     );
-    camLens.position.set(0, lidHeight + 0.012, lidDepth / 2 + 0.002);
+    camLens.position.set(0, lidHeight + 0.018, lidDepth / 2 + 0.002);
     lidGroup.add(camLens);
 
-    // Screen Display Plane (16:9 widescreen, starts with safe placeholder until video decodes)
-    const screenWidth = 3.20;
-    const screenHeight = 1.80;
+    // Slim-Bezel 16:9 Display Screen (starts with safe placeholder until video decodes)
+    const screenWidth = 3.32;
+    const screenHeight = 1.87;
     const screenGeometry = new THREE.PlaneGeometry(screenWidth, screenHeight);
 
     this.fallbackTexture = this.createPlaceholderTexture();
@@ -552,26 +673,26 @@ class MacPreviewStage {
     });
 
     this.screenMesh = new THREE.Mesh(screenGeometry, this.screenMaterial);
-    this.screenMesh.position.set(0, lidHeight / 2 + 0.04, lidDepth / 2 + 0.003);
+    this.screenMesh.position.set(0, lidHeight / 2 + 0.045, lidDepth / 2 + 0.003);
     lidGroup.add(this.screenMesh);
 
     // Subtle anti-glare glass overlay
     const glassOverlay = new THREE.Mesh(screenGeometry, glassMaterial);
-    glassOverlay.position.set(0, lidHeight / 2 + 0.04, lidDepth / 2 + 0.005);
+    glassOverlay.position.set(0, lidHeight / 2 + 0.045, lidDepth / 2 + 0.005);
     lidGroup.add(glassOverlay);
 
-    // Lower bezel "LENOVO LOQ" chin strip
+    // Subtle embossed "LOQ" on bottom bezel chin
     const chinTex = this.createLoqChinBadgeTexture();
     if (chinTex) {
       const chinMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.95, 0.11),
+        new THREE.PlaneGeometry(0.42, 0.052),
         new THREE.MeshBasicMaterial({ map: chinTex })
       );
-      chinMesh.position.set(0, 0.075, lidDepth / 2 + 0.003);
+      chinMesh.position.set(0, 0.068, lidDepth / 2 + 0.003);
       lidGroup.add(chinMesh);
     }
 
-    // Tilt screen open at natural gaming laptop viewing angle
+    // Open angle matching Lenovo LOQ 15ARP9 presentation
     lidGroup.rotation.x = -Math.PI * 0.085;
 
     this.laptopGroup.add(lidGroup);
