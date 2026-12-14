@@ -1,0 +1,1195 @@
+/**
+ * LiveXP 3D Live Wallpaper Studio - Frontend Application Logic
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Elements
+  const stageContainer = 'threeCanvasContainer';
+  const stageVideo = 'previewVideo';
+  let previewStage = null;
+
+  const activeTitleEl = document.getElementById('activeTitle');
+  const activeSubtitleEl = document.getElementById('activeSubtitle');
+  const activeResolutionEl = document.getElementById('activeResolution');
+  const activeLockScreenEl = document.getElementById('activeLockScreen');
+  const activePasswordProtectionEl = document.getElementById('activePasswordProtection');
+  const activeAllowedStateEl = document.getElementById('activeAllowedState');
+  const applyMainBtn = document.getElementById('applyMainBtn');
+  const applyLockScreenBtn = document.getElementById('applyLockScreenBtn');
+  const applyDesktopBtn = document.getElementById('applyDesktopBtn');
+  const syncLockScreenQuickBtn = document.getElementById('syncLockScreenQuickBtn');
+  const lockscreenBanner = document.getElementById('lockscreenBanner');
+  const lockscreenBannerThumb = document.getElementById('lockscreenBannerThumb');
+  const lockscreenBannerTitle = document.getElementById('lockscreenBannerTitle');
+  const lockscreenBannerTag = document.getElementById('lockscreenBannerTag');
+  const lockscreenBannerNote = document.getElementById('lockscreenBannerNote');
+  const stopBtn = document.getElementById('stopWallpaperBtn');
+  const macBadge = document.getElementById('macBadge');
+  const lockscreenPill = document.getElementById('lockscreenPill');
+  const persistPill = document.getElementById('persistPill');
+  const macDisplaysEl = document.getElementById('macDisplays');
+  const wallpaperGrid = document.getElementById('wallpaperGrid');
+  const collectionCountEl = document.getElementById('collectionCount');
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const searchInput = document.getElementById('wallpaperSearchInput');
+
+  // Sound Controls
+  const previewVideoEl = document.getElementById('previewVideo');
+  const ambientPreviewAudio = document.getElementById('ambientPreviewAudio');
+  const previewSoundBtn = document.getElementById('previewSoundBtn');
+  const macSoundIcon = document.getElementById('macSoundIcon');
+  const macSoundStatusText = document.getElementById('macSoundStatusText');
+  const macSoundToggleBtn = document.getElementById('macSoundToggleBtn');
+  const macVolumeSlider = document.getElementById('macVolumeSlider');
+  const macVolumeValue = document.getElementById('macVolumeValue');
+  const soundscapeSelect = document.getElementById('soundscapeSelect');
+
+  // Tabs
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = {
+    presets: document.getElementById('tabPresets'),
+    custom: document.getElementById('tabCustom'),
+    import: document.getElementById('tabImport')
+  };
+
+  // State
+  let wallpapers = [];
+  let sounds = [];
+  let macStatus = null;
+  let selectedWallpaper = null;
+  let activeFilter = 'all';
+  let searchQuery = '';
+  let previewSoundEnabled = false;
+  let volumeDebounceTimer = null;
+  let platformLabelsApplied = false;
+
+  function isWindowsHost() {
+    return Boolean(macStatus?.isWindows || macStatus?.platform === 'win32');
+  }
+
+  function applyPlatformLabels() {
+    if (platformLabelsApplied || !macStatus) return;
+    platformLabelsApplied = true;
+    const isWin = isWindowsHost();
+    const osName = isWin ? 'Windows' : 'macOS';
+    const shortDevice = isWin ? 'Windows PC' : 'Mac';
+
+    document.title = `LiveXP - 3D Live Wallpaper Studio for ${isWin ? 'Windows' : 'Mac'}`;
+    const engineSubtitle = document.getElementById('engineSubtitle');
+    if (engineSubtitle) engineSubtitle.textContent = `${osName} 3D Live Wallpaper Engine`;
+    const openInfoBtnText = document.getElementById('openInfoBtnText');
+    if (openInfoBtnText) openInfoBtnText.textContent = `${isWin ? 'Windows' : 'Mac'} Engine Info`;
+    const stageTitleText = document.getElementById('stageTitleText');
+    if (stageTitleText) stageTitleText.textContent = `Live 3D ${isWin ? 'Desktop' : 'Mac Desktop'} Preview`;
+    const soundEngineLabel = document.getElementById('soundEngineLabel');
+    if (soundEngineLabel) soundEngineLabel.textContent = `${isWin ? 'WINDOWS' : 'MAC'} DESKTOP AUDIO ENGINE`;
+    const uploadCardTitle = document.getElementById('uploadCardTitle');
+    if (uploadCardTitle) uploadCardTitle.textContent = `Upload from Your ${shortDevice}`;
+    const uploadCardDesc = document.getElementById('uploadCardDesc');
+    if (uploadCardDesc) {
+      uploadCardDesc.textContent = isWin
+        ? 'Drag and drop any video wallpaper from File Explorer. Instant preview & apply.'
+        : 'Drag and drop any video wallpaper from your Mac Finder. Instant preview & apply.';
+    }
+    const browseFilesLabel = document.getElementById('browseFilesLabel');
+    if (browseFilesLabel) browseFilesLabel.textContent = isWin ? 'Browse PC Files' : 'Browse Mac Files';
+
+    const importApplyLabel = document.querySelector('#importUrlForm .checkbox-group span');
+    if (importApplyLabel) {
+      importApplyLabel.textContent = `⚡ Immediately apply to ${isWin ? 'Windows' : 'Mac'} live wallpaper once downloaded`;
+    }
+
+    const guaranteeSpan = document.querySelector('.persistence-guarantee span');
+    if (guaranteeSpan) {
+      guaranteeSpan.innerHTML = isWin
+        ? '<strong>Desktop Live Animation &amp; Lock Screen Sync:</strong> 1-click on any wallpaper card plays smooth hardware-decoded video directly behind your Windows desktop icons and syncs your Windows Lock Screen!'
+        : '<strong>Display &amp; Lock Screen Auto Animation:</strong> 1-click on any wallpaper card instantly sets and plays live animations on both your Mac Desktop Display and macOS Lock Screen. No permission prompts or clicking "allow" required!';
+    }
+
+    const infoModalTitle = document.getElementById('infoModalTitle');
+    const infoModalBody = document.getElementById('infoModalBody');
+    if (isWin && infoModalTitle && infoModalBody) {
+      infoModalTitle.textContent = 'Windows Live Engine Architecture';
+      infoModalBody.innerHTML = `
+        <p>This studio integrates directly with Windows 10/11 through a native WPF/MediaFoundation desktop host running behind your desktop icons.</p>
+        <div>
+          <strong style="color: #fff;">🖥️ Behind Desktop Icons (WorkerW Layer):</strong>
+          <p style="margin-top: 4px;">
+            Attaches hardware-accelerated video layers directly inside Windows Explorer's desktop background host (<code>WorkerW</code> / <code>Progman</code>) so your desktop icons, taskbar, and right-click menus stay 100% interactive.
+          </p>
+        </div>
+        <div>
+          <strong style="color: #fff;">🔒 Windows Lock Screen Sync:</strong>
+          <p style="margin-top: 4px;">
+            Automatically extracts a crisp high-resolution frame and applies it to your Windows Lock Screen and static desktop backdrop via WinRT <code>LockScreen</code> APIs.
+          </p>
+        </div>
+        <div>
+          <strong style="color: #fff;">⚡ Persistent Startup &amp; Audio Mixer:</strong>
+          <p style="margin-top: 4px;">
+            Registers a lightweight Windows Startup entry so your live wallpaper resumes cleanly even after closing your IDE or browser, and pauses audio automatically when you lock your PC (<code>Win+L</code>).
+          </p>
+        </div>
+        <div>
+          <strong style="color: #fff;">💻 Terminal CLI Control:</strong>
+          <p style="margin-top: 4px;">You can also control the engine directly from PowerShell or Command Prompt:</p>
+          <div class="code-box">
+            # Set any video directly &amp; sync lock screen<br/>
+            .\\bin\\win-live-wallpaper.exe set C:\\path\\to\\video.mp4<br/><br/>
+            # Check status<br/>
+            .\\bin\\win-live-wallpaper.exe status<br/><br/>
+            # Stop &amp; restore original desktop<br/>
+            .\\bin\\win-live-wallpaper.exe stop
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  const localStudio = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  function displayPixels() {
+    const ratio = window.devicePixelRatio || 1;
+    const w = screen.width * ratio;
+    const h = screen.height * ratio;
+    const scale = Math.min(1, 8192 / Math.max(w, h), Math.sqrt(8192 * 4320 / (w * h)));
+    return [w, h].map(size => Math.max(16, 2 * Math.round(size * scale / 2)));
+  }
+
+  function downloadForScreen(wallpaper) {
+    const [width, height] = displayPixels();
+    const link = document.createElement('a');
+    link.href = '/api/wallpapers/' + encodeURIComponent(wallpaper.id) + '/display.mp4?' + new URLSearchParams({width, height});
+    link.download = wallpaper.id + '.mp4';
+    link.click();
+    showToast('Preparing ' + width + ' × ' + height + ' MP4. Apply the download with your device’s wallpaper settings or live wallpaper app.', 'info');
+  }
+
+  if (!localStudio) {
+    document.documentElement.classList.add('device-gallery');
+    macBadge.textContent = 'Device wallpaper downloads';
+    for (const id of ['stopWallpaperBtn','lockscreenPill','persistPill','lockscreenBanner','soundMixerCard','applyDesktopBtn','applyLockScreenBtn','openInfoBtn']) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    }
+  }
+  window.addEventListener('resize', () => { if (!localStudio) updateApplyButton(); });
+  // Initialize 3D Mac Preview
+  try {
+    previewStage = new MacPreviewStage(stageContainer, stageVideo);
+  } catch (err) {
+    console.error('Failed to init 3D Mac Stage:', err);
+  }
+
+  // Load Initial Data
+  loadAll();
+
+  // Polling status every 4 seconds to sync seamlessly with macOS state
+  if (localStudio) setInterval(fetchStatus, 4000);
+
+  async function loadAll() {
+    await Promise.all([
+      fetchSounds(),
+      localStudio ? fetchStatus() : Promise.resolve(),
+      fetchWallpapers()
+    ]);
+  }
+
+  async function fetchSounds() {
+    try {
+      const res = await fetch('/api/sounds');
+      const json = await res.json();
+      if (json.success && Array.isArray(json.data)) {
+        sounds = json.data;
+        if (soundscapeSelect) {
+          soundscapeSelect.innerHTML = '<option value="none">🎬 Wallpaper Built-in Sound</option>';
+          sounds.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s.id;
+            opt.textContent = `🎵 ${s.title} (${s.category})`;
+            soundscapeSelect.appendChild(opt);
+          });
+        }
+      }
+    } catch (err) {
+      console.warn('Failed to fetch soundscapes:', err);
+    }
+  }
+
+  async function fetchStatus() {
+    try {
+      const res = await fetch('/api/status');
+      const json = await res.json();
+      if (json.success) {
+        macStatus = json.data;
+        applyPlatformLabels();
+        updateStatusUI();
+      }
+    } catch (err) {
+      console.warn('Status poll offline:', err);
+    }
+  }
+
+  async function fetchWallpapers() {
+    try {
+      const res = await fetch('/api/wallpapers');
+      const json = await res.json();
+      if (json.success) {
+        wallpapers = json.data;
+        renderWallpapers();
+
+        // Select the currently active Mac wallpaper, or first preset
+        if (!selectedWallpaper) {
+          const activeItem = wallpapers.find(w => w.isActive);
+          selectWallpaper(activeItem || wallpapers[0]);
+        } else {
+          // Re-sync active states
+          const current = wallpapers.find(w => w.id === selectedWallpaper.id);
+          if (current) selectWallpaper(current, false);
+        }
+      }
+    } catch (err) {
+      showToast('Failed to load wallpaper list', 'error');
+    }
+  }
+
+  function updateStatusUI() {
+    if (!macStatus) return;
+
+    const isAllowedAndActive = Boolean(macStatus.running && (macStatus.isEnabled !== false));
+    const isCustomLock = Boolean(macStatus.isLockScreenCustom);
+    const lockItem = macStatus.activeLockScreenWallpaper || macStatus.activeWallpaper;
+
+    if (isAllowedAndActive) {
+      macBadge.innerHTML = `
+        <span class="pulse-dot"></span>
+        <span>Auto Animation: Active</span>
+      `;
+      macBadge.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+      macBadge.style.color = '#34d399';
+
+      if (lockscreenPill) {
+        lockscreenPill.style.display = 'flex';
+        if (isCustomLock && lockItem) {
+          const shortTitle = lockItem.title.length > 20 ? lockItem.title.substring(0, 20) + '...' : lockItem.title;
+          lockscreenPill.innerHTML = `<span>🔒 Lock Screen: ${shortTitle}</span>`;
+          lockscreenPill.style.borderColor = 'rgba(14, 165, 233, 0.5)';
+          lockscreenPill.style.color = '#38bdf8';
+        } else {
+          lockscreenPill.innerHTML = isWindowsHost()
+            ? `<span>🔒 Lock Screen Sync &amp; Desktop Live Active</span>`
+            : `<span>🔒 Lock Screen &amp; Display Auto Animation Active</span>`;
+          lockscreenPill.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+          lockscreenPill.style.color = '#34d399';
+        }
+      }
+      if (activeAllowedStateEl) {
+        activeAllowedStateEl.textContent = 'Auto Playing: Display & Lock Screen';
+        activeAllowedStateEl.style.color = '#34d399';
+      }
+      if (stopBtn) {
+        stopBtn.innerHTML = `
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+          <span>Stop Wallpaper</span>
+        `;
+        stopBtn.className = 'btn btn-danger';
+        stopBtn.title = 'Stop live wallpaper and revert desktop & lock screen';
+      }
+    } else {
+      macBadge.innerHTML = `
+        <span class="pulse-dot" style="background:#94a3b8; box-shadow:none; animation:none;"></span>
+        <span>Wallpaper: Stopped</span>
+      `;
+      macBadge.style.borderColor = 'rgba(148, 163, 184, 0.3)';
+      macBadge.style.color = '#94a3b8';
+
+      if (lockscreenPill) {
+        lockscreenPill.style.display = 'none';
+      }
+      if (activeAllowedStateEl) {
+        activeAllowedStateEl.textContent = 'Stopped (Click any wallpaper to auto-start)';
+        activeAllowedStateEl.style.color = '#94a3b8';
+      }
+      if (stopBtn) {
+        stopBtn.innerHTML = `
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+          </svg>
+          <span>Start Wallpaper</span>
+        `;
+        stopBtn.className = 'btn btn-primary';
+        stopBtn.title = 'Start live wallpaper on desktop & lock screen';
+      }
+    }
+
+    if (persistPill) {
+      if (isAllowedAndActive && macStatus.autostart) {
+        persistPill.innerHTML = isWindowsHost()
+          ? `<span>🔒 Persistent (Starts with Windows, runs without IDE)</span>`
+          : `<span>🔒 Persistent (Keeps running when VS Code is closed)</span>`;
+        persistPill.style.display = 'flex';
+      } else if (isAllowedAndActive) {
+        persistPill.innerHTML = `<span>⚡ Process Active (Session mode)</span>`;
+        persistPill.style.display = 'flex';
+      } else {
+        persistPill.style.display = 'none';
+      }
+    }
+
+    // Lock screen status banner
+    if (lockscreenBanner) {
+      if (isAllowedAndActive && lockItem) {
+        lockscreenBanner.style.display = 'flex';
+        if (lockscreenBannerTitle) {
+          lockscreenBannerTitle.textContent = lockItem.title || 'Lock Screen Wallpaper';
+        }
+        if (lockscreenBannerThumb) {
+          lockscreenBannerThumb.src = lockItem.thumbUrl || `/wallpapers/${lockItem.thumbFile || 'naruto_sharingan_thumb.jpg'}`;
+        }
+        if (lockscreenBannerTag) {
+          if (isCustomLock) {
+            lockscreenBannerTag.textContent = '🔒 DIFFERENT LOCK SCREEN ACTIVE';
+            lockscreenBannerTag.style.color = '#38bdf8';
+          } else {
+            lockscreenBannerTag.textContent = isWindowsHost()
+              ? '🔒 SYNCED TO WINDOWS LOCK SCREEN'
+              : '🔒 AUTO ANIMATED ON LOCK SCREEN';
+            lockscreenBannerTag.style.color = '#10b981';
+          }
+        }
+        if (lockscreenBannerNote) {
+          const osWord = isWindowsHost() ? 'Windows' : 'macOS';
+          if (isCustomLock) {
+            lockscreenBannerNote.textContent = `Active on ${osWord} Lock Screen (different from desktop)`;
+          } else {
+            lockscreenBannerNote.textContent = isWindowsHost()
+              ? '4K still frame synced on Windows Lock Screen • Live video on Desktop'
+              : 'Full 60 FPS animation active on lock screen & display';
+          }
+        }
+        if (syncLockScreenQuickBtn) {
+          syncLockScreenQuickBtn.style.display = isCustomLock ? 'inline-flex' : 'none';
+        }
+      } else {
+        lockscreenBanner.style.display = 'none';
+      }
+    }
+
+    if (activeLockScreenEl) {
+      if (isAllowedAndActive) {
+        if (isCustomLock && lockItem) {
+          const shortTitle = lockItem.title.length > 18 ? lockItem.title.substring(0, 18) + '...' : lockItem.title;
+          activeLockScreenEl.textContent = `🔒 ${shortTitle}`;
+          activeLockScreenEl.style.color = '#38bdf8';
+        } else {
+          activeLockScreenEl.textContent = localStudio ? (isWindowsHost() ? 'Synced' : 'Animated') : 'Apply on device';
+          activeLockScreenEl.style.color = '#34d399';
+        }
+      } else {
+        activeLockScreenEl.textContent = 'Original Restored';
+        activeLockScreenEl.style.color = '#94a3b8';
+      }
+    }
+
+    if (activePasswordProtectionEl) {
+      activePasswordProtectionEl.textContent = isAllowedAndActive ? '⚡ Hardware Smooth 4K' : 'Standby';
+      activePasswordProtectionEl.style.color = isAllowedAndActive ? '#34d399' : '#94a3b8';
+    }
+
+    // Displays
+    if (macDisplaysEl && macStatus.displays?.length) {
+      const dispStr = macStatus.displays.map((d, i) => `${d.width}x${d.height}`).join(', ');
+      macDisplaysEl.textContent = `Display: ${dispStr}`;
+    }
+
+    updateAudioUI();
+    updateApplyButton();
+  }
+
+  function updateAudioUI() {
+    if (!macStatus) return;
+    const isMuted = Boolean(macStatus.muted);
+    const volPct = Math.round((typeof macStatus.volume === 'number' ? macStatus.volume : 0.75) * 100);
+    const activeSound = macStatus.activeSound;
+
+    if (macVolumeSlider && document.activeElement !== macVolumeSlider) {
+      macVolumeSlider.value = volPct;
+    }
+    if (macVolumeValue) {
+      macVolumeValue.textContent = `${volPct}%`;
+    }
+    if (soundscapeSelect && document.activeElement !== soundscapeSelect) {
+      soundscapeSelect.value = activeSound ? activeSound.id : 'none';
+    }
+    if (macSoundIcon) {
+      macSoundIcon.textContent = isMuted ? '🔇' : '🔊';
+    }
+    if (macSoundStatusText) {
+      const hostWord = isWindowsHost() ? 'PC' : 'Mac';
+      if (isMuted) {
+        macSoundStatusText.textContent = `Muted • Click to enable ${hostWord} sound`;
+        macSoundStatusText.style.color = '#94a3b8';
+      } else {
+        const sourceLabel = activeSound
+          ? `Playing: ${activeSound.title}`
+          : (macStatus.activeWallpaper?.hasAudio
+            ? `Playing: ${macStatus.activeWallpaper.soundName || 'Wallpaper Audio'}`
+            : 'Sound On (select sound wallpaper or soundscape)');
+        macSoundStatusText.textContent = `${sourceLabel} (${volPct}%)`;
+        macSoundStatusText.style.color = '#34d399';
+      }
+    }
+    if (macSoundToggleBtn) {
+      if (isMuted) {
+        macSoundToggleBtn.className = 'btn-sound-toggle';
+        macSoundToggleBtn.innerHTML = '<span>🔊 Turn Sound On</span>';
+      } else {
+        macSoundToggleBtn.className = 'btn-sound-toggle is-active';
+        macSoundToggleBtn.innerHTML = `<span>🔇 Mute ${isWindowsHost() ? 'PC' : 'Mac'}</span>`;
+      }
+    }
+    syncPreviewAudio();
+  }
+
+  function syncPreviewAudio() {
+    const vol = macVolumeSlider ? Number(macVolumeSlider.value) / 100 : 0.75;
+    const chosenSoundId = soundscapeSelect ? soundscapeSelect.value : 'none';
+    const chosenSound = sounds.find(s => s.id === chosenSoundId);
+
+    if (previewSoundBtn) {
+      if (previewSoundEnabled) {
+        previewSoundBtn.className = 'btn-preview-sound is-on';
+        previewSoundBtn.innerHTML = '<span>🔊 Preview Sound On</span>';
+      } else {
+        previewSoundBtn.className = 'btn-preview-sound';
+        previewSoundBtn.innerHTML = '<span>🔇 Preview Muted</span>';
+      }
+    }
+
+    if (!previewSoundEnabled) {
+      if (previewVideoEl) previewVideoEl.muted = true;
+      if (ambientPreviewAudio) ambientPreviewAudio.pause();
+      return;
+    }
+
+    if (chosenSound && ambientPreviewAudio) {
+      if (previewVideoEl) previewVideoEl.muted = true;
+      if (!ambientPreviewAudio.src.endsWith(chosenSound.audioUrl)) {
+        ambientPreviewAudio.src = chosenSound.audioUrl;
+      }
+      ambientPreviewAudio.volume = Math.max(0, Math.min(1, vol));
+      ambientPreviewAudio.play().catch(() => {});
+    } else {
+      if (ambientPreviewAudio) ambientPreviewAudio.pause();
+      if (previewVideoEl) {
+        previewVideoEl.muted = false;
+        previewVideoEl.volume = Math.max(0, Math.min(1, vol));
+      }
+    }
+  }
+
+  function selectWallpaper(wp, update3D = true) {
+    if (!wp) return;
+    selectedWallpaper = wp;
+
+    // Update active info panel
+    if (activeTitleEl) activeTitleEl.textContent = wp.title;
+    if (activeSubtitleEl) activeSubtitleEl.textContent = wp.subtitle || wp.category;
+    if (activeResolutionEl) activeResolutionEl.textContent = wp.resolution || '1080p FHD';
+    if (activeLockScreenEl) {
+      activeLockScreenEl.textContent = localStudio ? (isWindowsHost() ? 'Synced' : 'Animated') : 'Apply on device';
+      activeLockScreenEl.style.color = '#38bdf8';
+    }
+    if (activePasswordProtectionEl) {
+      activePasswordProtectionEl.textContent = wp.fps || 'Source frame rate';
+      activePasswordProtectionEl.style.color = '#34d399';
+    }
+
+    // Update 3D preview screen
+    if (update3D && previewStage && wp.videoUrl) {
+      previewStage.updateWallpaper(wp.videoUrl, wp.thumbUrl || null);
+
+      // Adjust glow light based on theme
+      if (wp.id.includes('krishna') || wp.id.includes('vishnu')) {
+        previewStage.setGlowColor(0x38bdf8); // Celestial Divine Blue
+      } else if (wp.id.includes('shiva') || wp.id.includes('shiv-')) {
+        previewStage.setGlowColor(0x6366f1); // Kailash Cosmic Indigo
+      } else if (wp.id.includes('durga')) {
+        previewStage.setGlowColor(0xf43f5e); // Divine Shakti Crimson
+      } else if (wp.id.includes('hanuman') || wp.id.includes('ganesha') || wp.id.includes('shri-ram') || wp.id.includes('lakshmi') || wp.id.includes('buddha') || wp.id.includes('saraswati')) {
+        previewStage.setGlowColor(0xf59e0b); // Sacred Saffron Gold
+      } else if (wp.id.includes('inter-miami')) {
+        previewStage.setGlowColor(0xf472b6); // Miami Pink
+      } else if (wp.id.includes('argentina') || wp.id.includes('albiceleste')) {
+        previewStage.setGlowColor(0x38bdf8); // Argentina Sky Blue
+      } else if (wp.id.includes('messi') || wp.id.includes('world-cup')) {
+        previewStage.setGlowColor(0xffd700); // Golden World Champion
+      } else if (wp.id.includes('shisui') || wp.id.includes('lee') || wp.id.includes('nature')) {
+        previewStage.setGlowColor(0x10b981); // Emerald / Jade / Nature Green
+      } else if (wp.id.includes('kurama') || wp.id.includes('tanjiro')) {
+        previewStage.setGlowColor(0xff8800);
+      } else if (wp.id.includes('gojo') || wp.id.includes('ocean') || wp.id.includes('cyberpunk-city')) {
+        previewStage.setGlowColor(0x00e5ff);
+      } else if (wp.id.includes('jinwoo') || wp.id.includes('black-hole')) {
+        previewStage.setGlowColor(0x8b5cf6);
+      } else if (wp.id.includes('sharingan') || wp.id.includes('tsukuyomi') || wp.id.includes('itachi')) {
+        previewStage.setGlowColor(0xff2244);
+      } else if (wp.id.includes('akatsuki')) {
+        previewStage.setGlowColor(0xcc2233);
+      } else {
+        previewStage.setGlowColor(0x3388ff);
+      }
+    }
+
+    syncPreviewAudio();
+    updateApplyButton();
+    highlightSelectedCard();
+  }
+
+  function updateApplyButton() {
+    if (!applyMainBtn || !selectedWallpaper) return;
+
+    if (!localStudio) {
+      const [width,height] = displayPixels();
+      applyMainBtn.textContent = 'Download for this screen · ' + width + ' × ' + height;
+      if (activeAllowedStateEl) activeAllowedStateEl.textContent = 'Device-sized MP4';
+      return;
+    }
+    const isAllowedAndActive = Boolean(macStatus?.running && (macStatus?.isEnabled !== false));
+    const isDesktopActive = isAllowedAndActive &&
+      (selectedWallpaper.isDesktopActive || macStatus?.activeWallpaper?.id === selectedWallpaper.id);
+    const isLockActive = isAllowedAndActive &&
+      (selectedWallpaper.isLockScreenActive || macStatus?.activeLockScreenWallpaper?.id === selectedWallpaper.id);
+
+    if (isDesktopActive && isLockActive) {
+      applyMainBtn.className = 'btn-apply-main is-active';
+      applyMainBtn.innerHTML = `
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        </svg>
+        <span>Active on Desktop & Lock Screen</span>
+      `;
+    } else {
+      applyMainBtn.className = 'btn-apply-main';
+      applyMainBtn.innerHTML = `
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        <span>⚡ Apply Both (Desktop + Lock Screen)</span>
+      `;
+    }
+
+    if (applyLockScreenBtn) {
+      if (isLockActive) {
+        applyLockScreenBtn.className = 'btn-sub-apply btn-sub-lockscreen is-active';
+        applyLockScreenBtn.innerHTML = `
+          <span>✓ Active on Lock Screen</span>
+        `;
+      } else {
+        applyLockScreenBtn.className = 'btn-sub-apply btn-sub-lockscreen';
+        applyLockScreenBtn.innerHTML = `
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>🔒 Set Lock Screen Only</span>
+        `;
+      }
+    }
+
+    if (applyDesktopBtn) {
+      if (isDesktopActive) {
+        applyDesktopBtn.className = 'btn-sub-apply btn-sub-desktop is-active';
+        applyDesktopBtn.innerHTML = `<span>✓ Active on Desktop</span>`;
+      } else {
+        applyDesktopBtn.className = 'btn-sub-apply btn-sub-desktop';
+        applyDesktopBtn.innerHTML = `
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>💻 Set Desktop Only</span>
+        `;
+      }
+    }
+  }
+
+  function highlightSelectedCard() {
+    const cards = document.querySelectorAll('.wp-card');
+    cards.forEach(c => {
+      if (c.dataset.id === selectedWallpaper?.id) {
+        c.style.borderColor = 'var(--chakra-orange)';
+        c.style.boxShadow = '0 12px 30px rgba(255, 119, 0, 0.4)';
+      } else {
+        c.style.borderColor = '';
+        c.style.boxShadow = '';
+      }
+    });
+  }
+
+  function matchesFilter(wp) {
+    const text = `${wp.title} ${wp.subtitle || ''} ${wp.category || ''} ${(wp.tags || []).join(' ')} ${wp.soundName || ''}`.toLowerCase();
+    if (searchQuery && !text.includes(searchQuery)) return false;
+
+    switch (activeFilter) {
+      case 'samurai':
+        return wp.category === 'Samurai';
+      case 'gods':
+        return (wp.tags || []).some(t => ['god', 'gods', 'hindu', 'goddess'].includes(String(t).toLowerCase())) ||
+          text.includes('krishna') || text.includes('shiva') || text.includes('mahadev') ||
+          text.includes('mahakal') || text.includes('hanuman') || text.includes('ganesha') ||
+          text.includes('shri ram') || text.includes('vishnu') || text.includes('durga') ||
+          text.includes('lakshmi') || text.includes('saraswati') || text.includes('buddha');
+      case 'sound':
+        return Boolean(wp.hasAudio);
+      case 'naruto':
+        return text.includes('naruto') || text.includes('uchiha') || text.includes('itachi') || text.includes('sasuke') || text.includes('akatsuki') || text.includes('kakashi') || text.includes('minato') || text.includes('madara') || text.includes('jiraiya') || text.includes('pain') || text.includes('shisui') || text.includes('rock lee') || text.includes('obito');
+      case 'messi':
+        return text.includes('messi');
+      case 'anime':
+        return Boolean(wp.hasAudio && !text.includes('ocean') && !text.includes('nature') && !text.includes('black hole') && !text.includes('mclaren') && !text.includes('cyberpunk')) || text.includes('goku') || text.includes('gojo') || text.includes('tanjiro') || text.includes('tengen') || text.includes('jinwoo') || text.includes('demon slayer') || text.includes('dragon ball') || text.includes('jujutsu') || text.includes('solo leveling');
+      case 'nature':
+        return text.includes('rain') || text.includes('ocean') || text.includes('nature') || text.includes('forest') || text.includes('waterfall');
+      case 'cyberpunk':
+        return text.includes('cyberpunk') || text.includes('black hole') || text.includes('cosmic') || text.includes('space');
+      default:
+        return true;
+    }
+  }
+
+  function renderWallpapers() {
+    if (!wallpaperGrid) return;
+    wallpaperGrid.innerHTML = '';
+
+    if (collectionCountEl) {
+      collectionCountEl.textContent = String(wallpapers.length);
+    }
+
+    const filtered = wallpapers.filter(matchesFilter);
+    if (filtered.length === 0) {
+      wallpaperGrid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">No wallpapers match your filter. Try another category or search term.</div>';
+      return;
+    }
+
+    filtered.forEach(wp => {
+      const card = document.createElement('div');
+      const isBoth = wp.isDesktopActive && wp.isLockScreenActive;
+      const isDesk = wp.isDesktopActive && !wp.isLockScreenActive;
+      const isLock = !wp.isDesktopActive && wp.isLockScreenActive;
+
+      card.className = `wp-card ${wp.isDesktopActive ? 'active-on-mac' : (wp.isLockScreenActive ? 'active-lock-only' : '')}`;
+      card.dataset.id = wp.id;
+
+      let ribbonHtml = '';
+      if (isBoth) {
+        ribbonHtml = '<div class="active-ribbon both-ribbon"><span>✓ DESKTOP & LOCK</span></div>';
+      } else if (isDesk) {
+        ribbonHtml = '<div class="active-ribbon desktop-ribbon"><span>💻 ON DESKTOP</span></div>';
+      } else if (isLock) {
+        ribbonHtml = '<div class="active-ribbon lockscreen-ribbon"><span>🔒 ON LOCK SCREEN</span></div>';
+      }
+
+      card.innerHTML = `
+        <div class="card-media">
+          <img src="${wp.thumbUrl || '/wallpapers/naruto_sharingan_thumb.jpg'}" alt="${wp.title}" loading="lazy" />
+          <video src="${wp.videoUrl}" loop muted playsinline preload="none"></video>
+          ${ribbonHtml}
+          <div class="card-badges">
+            <span class="badge ${wp.resolution && wp.resolution.includes('4K') ? 'badge-4k' : ''}">${wp.resolution || '4K UHD'}</span>
+            <span class="badge fps">${wp.fps || '60 FPS'}</span>
+            ${wp.hasAudio ? `<span class="badge badge-sound" title="${wp.soundName || 'Built-in Sound'}">🔊 ${wp.soundName || 'Sound'}</span>` : ''}
+          </div>
+        </div>
+        <div class="card-content">
+          <div>
+            <div class="card-category">${wp.category}</div>
+            <h4 class="card-title">${wp.title}</h4>
+            <div class="card-subtitle">${wp.subtitle || wp.duration || ''}</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-card-apply" data-action="apply" data-id="${wp.id}" title="Apply to both Desktop and Lock Screen">
+              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span>${isBoth ? 'Active' : '⚡ Both'}</span>
+            </button>
+            <button class="btn-card-lockscreen ${wp.isLockScreenActive ? 'is-active' : ''}" data-action="lockscreen" data-id="${wp.id}" title="Set this wallpaper specifically for Lock Screen (Different from Desktop)">
+              <span>${wp.isLockScreenActive ? '🔒 Lock Active' : '🔒 Lock Screen'}</span>
+            </button>
+            <button class="btn-card-preview" data-action="preview" data-id="${wp.id}">
+              <span>3D</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      if (!localStudio) {
+        const btn = card.querySelector('[data-action="apply"]');
+        btn.textContent = 'Download MP4';
+        btn.title = 'Fit to this device’s screen';
+        card.querySelector('[data-action="lockscreen"]').remove();
+      }
+      // Hover to preview video in card
+      const mediaEl = card.querySelector('.card-media');
+      const videoEl = card.querySelector('.card-media video');
+      mediaEl.addEventListener('mouseenter', () => {
+        videoEl.play().catch(() => {});
+      });
+      mediaEl.addEventListener('mouseleave', () => {
+        videoEl.pause();
+        if (videoEl.readyState >= 1) {
+          videoEl.currentTime = 0;
+        }
+      });
+
+      // Click card to select & AUTO-APPLY instantly to Mac
+      card.addEventListener('click', (e) => {
+        const previewBtn = e.target.closest('[data-action="preview"]');
+        if (previewBtn) {
+          selectWallpaper(wp, true);
+          return;
+        }
+        const lockBtn = e.target.closest('[data-action="lockscreen"]');
+        if (lockBtn) {
+          selectWallpaper(wp, true);
+          applyLockScreenOnly(wp.id);
+          return;
+        }
+        // Clicking card or apply button: SELECT AND AUTO-APPLY IMMEDIATELY!
+        selectWallpaper(wp, true);
+        applyWallpaperToMac(wp.id);
+      });
+
+      wallpaperGrid.appendChild(card);
+    });
+
+    highlightSelectedCard();
+  }
+
+  // Actions
+  async function applyWallpaperToMac(id) {
+    if (!localStudio) return downloadForScreen(wallpapers.find(wp => wp.id === id));
+    showToast('⚡ Auto-applying live animation to Display & Lock Screen...', 'info');
+    try {
+      const res = await fetch('/api/set', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+      const json = await res.json();
+      if (json.success) {
+        showToast('⚡ Auto Animation Active on Desktop Display & Lock Screen!', 'success');
+        await fetchStatus();
+        await fetchWallpapers();
+      } else {
+        showToast(json.error || 'Failed to set wallpaper', 'error');
+      }
+    } catch (err) {
+      showToast('Connection error setting wallpaper: ' + err.message, 'error');
+    }
+  }
+
+  async function applyLockScreenOnly(id) {
+    showToast('Setting Lock Screen wallpaper...', 'info');
+    try {
+      const res = await fetch('/api/set-lockscreen', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+      const json = await res.json();
+      if (json.success) {
+        const lockShortcut = isWindowsHost() ? 'Win+L' : 'Cmd+Ctrl+Q';
+        const deviceWord = isWindowsHost() ? 'PC' : 'Mac';
+        showToast(`🔒 Lock Screen Updated! Lock ${deviceWord} (${lockShortcut}) to view.`, 'success');
+        await fetchStatus();
+        await fetchWallpapers();
+      } else {
+        showToast(json.error || 'Failed to set lock screen wallpaper', 'error');
+      }
+    } catch (err) {
+      showToast('Connection error setting lock screen: ' + err.message, 'error');
+    }
+  }
+
+  async function applyDesktopOnly(id) {
+    showToast('Applying live animation to Desktop display...', 'info');
+    try {
+      const res = await fetch('/api/set-desktop', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+      const json = await res.json();
+      if (json.success) {
+        showToast('💻 Desktop Live Animation Active!', 'success');
+        await fetchStatus();
+        await fetchWallpapers();
+      } else {
+        showToast(json.error || 'Failed to set desktop wallpaper', 'error');
+      }
+    } catch (err) {
+      showToast('Connection error setting desktop: ' + err.message, 'error');
+    }
+  }
+
+  async function syncLockScreenWithDesktop() {
+    showToast('Synchronizing Lock Screen with current Desktop live wallpaper...', 'info');
+    try {
+      const res = await fetch('/api/sync-lockscreen', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      const json = await res.json();
+      if (json.success) {
+        showToast('🔄 Lock Screen synchronized with desktop wallpaper frame!', 'success');
+        await fetchStatus();
+        await fetchWallpapers();
+      } else {
+        showToast(json.error || 'Failed to sync lock screen', 'error');
+      }
+    } catch (err) {
+      showToast('Connection error syncing lock screen: ' + err.message, 'error');
+    }
+  }
+
+  async function toggleOrStopWallpaper() {
+    const isCurrentlyActive = Boolean(macStatus?.running);
+    if (isCurrentlyActive) {
+      if (!confirm('Stop live animation and restore your original desktop background?')) return;
+      try {
+        const res = await fetch('/api/stop', { method: 'POST' });
+        const json = await res.json();
+        if (json.success) {
+          showToast('Live wallpaper stopped. Reverted to standard background.', 'info');
+          await fetchStatus();
+          await fetchWallpapers();
+        }
+      } catch (err) {
+        showToast('Error stopping wallpaper: ' + err.message, 'error');
+      }
+    } else {
+      // Re-start
+      try {
+        const res = await fetch('/api/allow', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ allow: true, id: selectedWallpaper?.id })
+        });
+        const json = await res.json();
+        if (json.success) {
+          showToast('⚡ Live Animation Active on Desktop and Lock Screen!', 'success');
+          await fetchStatus();
+          await fetchWallpapers();
+        } else {
+          showToast(json.error || 'Failed to start wallpaper', 'error');
+        }
+      } catch (err) {
+        showToast('Error starting wallpaper: ' + err.message, 'error');
+      }
+    }
+  }
+
+  // Event Listeners
+  if (applyMainBtn) {
+    applyMainBtn.addEventListener('click', () => {
+      if (selectedWallpaper) {
+        applyWallpaperToMac(selectedWallpaper.id);
+      }
+    });
+  }
+
+  if (applyLockScreenBtn) {
+    applyLockScreenBtn.addEventListener('click', () => {
+      if (selectedWallpaper) {
+        applyLockScreenOnly(selectedWallpaper.id);
+      }
+    });
+  }
+
+  if (applyDesktopBtn) {
+    applyDesktopBtn.addEventListener('click', () => {
+      if (selectedWallpaper) {
+        applyDesktopOnly(selectedWallpaper.id);
+      }
+    });
+  }
+
+  if (syncLockScreenQuickBtn) {
+    syncLockScreenQuickBtn.addEventListener('click', syncLockScreenWithDesktop);
+  }
+
+  if (stopBtn) {
+    stopBtn.addEventListener('click', toggleOrStopWallpaper);
+  }
+
+  // Mac Audio Engine & Preview Sound Listeners
+  async function updateMacAudio(payload, toastMsg) {
+    try {
+      const res = await fetch('/api/audio', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (json.success) {
+        macStatus = json.data;
+        updateAudioUI();
+        if (toastMsg) showToast(toastMsg, 'success');
+      } else {
+        showToast(json.error || 'Failed to update Mac audio', 'error');
+      }
+    } catch (err) {
+      showToast('Error updating Mac audio: ' + err.message, 'error');
+    }
+  }
+
+  if (macSoundToggleBtn) {
+    macSoundToggleBtn.addEventListener('click', () => {
+      const currentlyMuted = Boolean(macStatus?.muted ?? true);
+      const nextMuted = !currentlyMuted;
+      const vol = macVolumeSlider ? Number(macVolumeSlider.value) / 100 : 0.75;
+      const hostWord = isWindowsHost() ? 'Windows' : 'Mac';
+      updateMacAudio(
+        { muted: nextMuted, volume: vol > 0.02 ? vol : 0.75 },
+        nextMuted ? `🔇 ${hostWord} desktop wallpaper muted` : `🔊 ${hostWord} desktop wallpaper sound enabled!`
+      );
+    });
+  }
+
+  if (macVolumeSlider) {
+    macVolumeSlider.addEventListener('input', () => {
+      const pct = Number(macVolumeSlider.value);
+      if (macVolumeValue) macVolumeValue.textContent = `${pct}%`;
+      syncPreviewAudio();
+      clearTimeout(volumeDebounceTimer);
+      volumeDebounceTimer = setTimeout(() => {
+        updateMacAudio({ muted: pct === 0, volume: pct / 100 });
+      }, 150);
+    });
+  }
+
+  if (soundscapeSelect) {
+    soundscapeSelect.addEventListener('change', () => {
+      const chosenId = soundscapeSelect.value;
+      const vol = macVolumeSlider ? Number(macVolumeSlider.value) / 100 : 0.75;
+      const payload = { ambientSoundId: chosenId };
+      // If user picks a specific soundscape while muted, unmute so they hear it immediately
+      if (chosenId !== 'none' && (macStatus?.muted ?? true)) {
+        payload.muted = false;
+        payload.volume = vol > 0.02 ? vol : 0.75;
+      }
+      updateMacAudio(
+        payload,
+        chosenId === 'none'
+          ? '🎬 Using wallpaper built-in audio track'
+          : `🎵 Soundscape applied to ${isWindowsHost() ? 'Windows' : 'Mac'} desktop!`
+      );
+      syncPreviewAudio();
+    });
+  }
+
+  if (previewSoundBtn) {
+    previewSoundBtn.addEventListener('click', () => {
+      previewSoundEnabled = !previewSoundEnabled;
+      syncPreviewAudio();
+    });
+  }
+
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeFilter = pill.dataset.filter || 'all';
+      renderWallpapers();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      renderWallpapers();
+    });
+  }
+
+  // 3D Stage Controls
+  const resetCameraBtn = document.getElementById('resetCameraBtn');
+  if (resetCameraBtn && previewStage) {
+    resetCameraBtn.addEventListener('click', () => previewStage.resetCamera());
+  }
+
+  const autoRotateBtn = document.getElementById('autoRotateBtn');
+  if (autoRotateBtn && previewStage) {
+    autoRotateBtn.addEventListener('click', () => {
+      const isRot = previewStage.toggleAutoRotate();
+      autoRotateBtn.style.color = isRot ? 'var(--chakra-orange)' : '';
+    });
+  }
+
+  // Tabs Switching
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const target = btn.dataset.tab;
+      Object.keys(tabContents).forEach(key => {
+        if (tabContents[key]) {
+          tabContents[key].style.display = (key === target) ? 'block' : 'none';
+        }
+      });
+    });
+  });
+
+  // Import from Remote Video URL
+  const importForm = document.getElementById('importUrlForm');
+  if (importForm) {
+    importForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const urlInput = document.getElementById('importUrlInput');
+      const titleInput = document.getElementById('importTitleInput');
+      const applyCheck = document.getElementById('importApplyCheck');
+
+      const url = urlInput.value.trim();
+      const title = titleInput.value.trim() || 'Custom Naruto Live Wallpaper';
+      const applyImmediately = localStudio && (applyCheck?.checked ?? true);
+
+      if (!url) return;
+
+      const submitBtn = importForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Downloading & Verifying...';
+
+      showToast('Fetching video from source URL...', 'info');
+
+      try {
+        const res = await fetch('/api/import-url', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url, title, applyImmediately })
+        });
+        const json = await res.json();
+        if (json.success) {
+          showToast('✓ Video successfully downloaded & added!', 'success');
+          urlInput.value = '';
+          titleInput.value = '';
+          await fetchWallpapers();
+          selectWallpaper(json.item);
+          // Switch to gallery
+          tabBtns[0].click();
+        } else {
+          showToast(json.error || 'Failed to import video from URL', 'error');
+        }
+      } catch (err) {
+        showToast('Network error importing video: ' + err.message, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Import & Add to Library';
+      }
+    });
+  }
+
+  // Drag & Drop Upload
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+
+  if (dropzone && fileInput) {
+    dropzone.addEventListener('click', () => fileInput.click());
+
+    ['dragenter', 'dragover'].forEach(name => {
+      dropzone.addEventListener(name, (e) => {
+        e.preventDefault();
+        dropzone.classList.add('drag-over');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach(name => {
+      dropzone.addEventListener(name, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('drag-over');
+      });
+    });
+
+    dropzone.addEventListener('drop', (e) => {
+      const files = e.dataTransfer.files;
+      if (files.length) handleFileUpload(files[0]);
+    });
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) handleFileUpload(fileInput.files[0]);
+    });
+  }
+
+  async function handleFileUpload(file) {
+    if (!file.type.includes('video') && !file.name.match(/\.(mp4|mov|webm)$/i)) {
+      showToast('Please upload a video file (.mp4, .mov, or .webm)', 'error');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('video', file);
+    formData.append('title', file.name.replace(/\.[^/.]+$/, ''));
+    formData.append('applyImmediately', String(localStudio));
+
+    const hostWord = isWindowsHost() ? 'Windows' : 'Mac';
+    showToast(`Uploading ${file.name} to ${hostWord} engine...`, 'info');
+
+    try {
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        body: formData
+      });
+      const json = await res.json();
+      if (json.success) {
+        showToast(`✓ Video uploaded and applied as ${hostWord} desktop wallpaper!`, 'success');
+        await fetchWallpapers();
+        selectWallpaper(json.item);
+        tabBtns[0].click();
+      } else {
+        showToast(json.error || 'Upload failed', 'error');
+      }
+    } catch (err) {
+      showToast('Error uploading video: ' + err.message, 'error');
+    }
+  }
+
+  // Toast Notification System
+  function showToast(message, type = 'info') {
+    let container = document.getElementById('toastContainer');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'toastContainer';
+      container.className = 'toast-container';
+      document.body.appendChild(container);
+    }
+
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+    toast.textContent = message;
+
+    container.appendChild(toast);
+
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(10px)';
+      toast.style.transition = 'all 0.3s';
+      setTimeout(() => toast.remove(), 300);
+    }, 4000);
+  }
+
+  // Persistence Info Modal
+  const infoModal = document.getElementById('infoModal');
+  const openInfoBtn = document.getElementById('openInfoBtn');
+  const closeInfoBtn = document.getElementById('closeInfoBtn');
+
+  if (openInfoBtn && infoModal) {
+    openInfoBtn.addEventListener('click', () => infoModal.classList.add('active'));
+  }
+  if (closeInfoBtn && infoModal) {
+    closeInfoBtn.addEventListener('click', () => infoModal.classList.remove('active'));
+  }
+  if (infoModal) {
+    infoModal.addEventListener('click', (e) => {
+      if (e.target === infoModal) infoModal.classList.remove('active');
+    });
+  }
+});

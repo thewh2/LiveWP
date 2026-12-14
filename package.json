@@ -1,0 +1,17 @@
+{
+  "name": "lifexp-3d-live-wallpaper",
+  "version": "1.0.0",
+  "description": "3D Live Wallpaper Studio directly connected to macOS with persistent LaunchAgent engine",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "build:engine": "swiftc -O src/swift/MacLiveWallpaper.swift -o bin/mac-live-wallpaper",
+    "build:engine:win": "powershell -ExecutionPolicy Bypass -File scripts/build-win.ps1",
+    "stop:win": "powershell -ExecutionPolicy Bypass -File scripts/stop.ps1"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

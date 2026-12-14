@@ -1,0 +1,62 @@
+[
+  {
+    "id": "rain-thunder",
+    "title": "Rain & Thunder Storm",
+    "category": "Nature",
+    "file": "rain_thunder.mp3"
+  },
+  {
+    "id": "gentle-rain",
+    "title": "Gentle Night Rain",
+    "category": "Nature",
+    "file": "gentle_rain.mp3"
+  },
+  {
+    "id": "ocean-waves",
+    "title": "Ocean Tide Waves",
+    "category": "Nature",
+    "file": "ocean_waves.mp3"
+  },
+  {
+    "id": "forest-waterfall",
+    "title": "Forest Waterfall & Birds",
+    "category": "Nature",
+    "file": "forest_waterfall.mp3"
+  },
+  {
+    "id": "campfire-fire",
+    "title": "Blazing Fire & Embers",
+    "category": "Elemental",
+    "file": "campfire_fire.mp3"
+  },
+  {
+    "id": "shinobi-wind",
+    "title": "Shinobi Chakra Wind",
+    "category": "Anime",
+    "file": "shinobi_wind.mp3"
+  },
+  {
+    "id": "cyber-synth",
+    "title": "Cyberpunk Synthwave",
+    "category": "Electronic",
+    "file": "cyber_synth.mp3"
+  },
+  {
+    "id": "cosmic-ambient",
+    "title": "Cosmic Deep Space",
+    "category": "Ambient",
+    "file": "cosmic_ambient.mp3"
+  },
+  {
+    "id": "ethereal-aura",
+    "title": "Ethereal Anime Aura",
+    "category": "Ambient",
+    "file": "ethereal_aura.mp3"
+  },
+  {
+    "id": "stadium-roar",
+    "title": "Football Stadium Crowd",
+    "category": "Sports",
+    "file": "stadium_roar.mp3"
+  }
+]
