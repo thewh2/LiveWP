@@ -38,6 +38,10 @@
       <image:loc>https://wh2-livewp.netlify.app/wallpapers/cpu_technology_4k_thumb.jpg</image:loc>
       <image:title>LiveWP - Silicon Core CPU Technology 4K Live Wallpaper</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://wh2-livewp.netlify.app/wallpapers/deadpool_in_tub_4k_thumb.jpg</image:loc>
+      <image:title>LiveWP - Deadpool in Tub Dark Humor 4K Live Wallpaper</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://wh2-livewp.netlify.app/site.webmanifest</loc>

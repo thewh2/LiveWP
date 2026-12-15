@@ -17,7 +17,7 @@ A local-first **3D Live Wallpaper Studio & Native Desktop Engine** for **Windows
 
 ---
 
-## Wallpaper Collection (61 Curated Presets)
+## Wallpaper Collection (64 Curated Presets)
 
 | Collection | Count | Highlights |
 | :--- | :---: | :--- |
@@ -26,6 +26,7 @@ A local-first **3D Live Wallpaper Studio & Native Desktop Engine** for **Windows
 | **Avengers** | 11 | Heroes United, Endgame, Iron Man Arc Pulse 4K, Thor Stormbreaker, Captain America vs Iron Man, Spider-Man (Gravity Shift, Symbiote Black Web, Sunset Skyline, Miles Morales 4K), Doctor Strange, Hulk vs Iron Man |
 | **Tech & Cyber** | 10 | Mr. Robot Terminal 4K, Ghost in the Matrix 4K, Dark Coding 4K, Data Breach Trace, Hacker Workstation, Dark Cyber Room 4K, CPU Architecture 4K, Circuit Telemetry 4K, Neural Networks AI 4K, Binary Programming 4K |
 | **Lionel Messi** | 6 | World Cup 2022 Champion, Inter Miami, Argentina #10, Undisputed GOAT, Eternal Legend |
+| **Dark** | 3 | Deadpool in Tub 4K, Joker's Twisted Smile 4K, Black Skull With Flower |
 | **Anime Classics** | 3 | Son Goku (Ultra Instinct), Gojo Satoru (Six Eyes), Sung Jin-Woo (Shadow Monarch) |
 | **Hindu Deities** | 3 | Lord Krishna (Sudarshana Chakra), Goddess Lakshmi (Moonlit Lotus), Lord Ganesha |
 | **Cyberpunk, Nature & Space** | 5 | Cyberpunk McLaren, Neon Skyline, Ocean Waves, Forest Waterfall, Event Horizon Black Hole |
@@ -113,7 +114,7 @@ LiveWP/
 │   │   ├── app.js                      # Gallery, audio mixer, upload/URL import, API sync
 │   │   └── three-mac-preview.js        # Three.js interactive 3D laptop stage
 │   ├── sounds/                         # 10 ambient MP3 soundscapes + sounds.json
-│   └── wallpapers/                     # 61 curated video wallpapers, thumbnails & metadata.json
+│   └── wallpapers/                     # 64 curated video wallpapers, thumbnails & metadata.json
 ├── scripts/
 │   ├── build-win.ps1                   # Windows .NET Framework csc.exe build script
 │   ├── start.ps1 / start.bat           # Windows launcher
