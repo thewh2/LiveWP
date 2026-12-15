@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /wallpapers/temp_uploads/
 
-Sitemap: /sitemap.xml
+Sitemap: https://wh2-livewp.netlify.app/sitemap.xml

@@ -170,17 +170,32 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function downloadForScreen(wallpaper) {
+    if (!wallpaper) return;
     const [width, height] = displayPixels();
     const link = document.createElement('a');
-    link.href = '/api/wallpapers/' + encodeURIComponent(wallpaper.id) + '/display.mp4?' + new URLSearchParams({width, height});
-    link.download = wallpaper.id + '.mp4';
+    if (localStudio) {
+      link.href = '/api/wallpapers/' + encodeURIComponent(wallpaper.id) + '/display.mp4?' + new URLSearchParams({ width, height });
+      link.download = wallpaper.id + '.mp4';
+    } else {
+      link.href = wallpaper.videoUrl;
+      link.download = wallpaper.videoFile || (wallpaper.id + '.mp4');
+    }
+    document.body.appendChild(link);
     link.click();
-    showToast('Preparing ' + width + ' × ' + height + ' MP4. Apply the download with your device’s wallpaper settings or live wallpaper app.', 'info');
+    link.remove();
+    showToast(
+      localStudio
+        ? 'Preparing ' + width + ' × ' + height + ' MP4. Apply the download with your device’s wallpaper settings or live wallpaper app.'
+        : 'Downloading ' + wallpaper.title + ' (' + (wallpaper.resolution || 'MP4') + ')...',
+      'info'
+    );
   }
 
   if (!localStudio) {
     document.documentElement.classList.add('device-gallery');
-    macBadge.textContent = 'Device wallpaper downloads';
+    if (macBadge) {
+      macBadge.innerHTML = '<span class="pulse-dot"></span><span>Web Studio Online</span>';
+    }
     for (const id of ['stopWallpaperBtn','lockscreenPill','persistPill','lockscreenBanner','soundMixerCard','applyDesktopBtn','applyLockScreenBtn','openInfoBtn']) {
       const el = document.getElementById(id);
       if (el) el.style.display = 'none';
@@ -210,10 +225,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function fetchSounds() {
     try {
-      const res = await fetch('/api/sounds');
-      const json = await res.json();
-      if (json.success && Array.isArray(json.data)) {
-        sounds = json.data;
+      let list = null;
+      if (localStudio) {
+        try {
+          const res = await fetch('/api/sounds');
+          const ct = res.headers.get('content-type') || '';
+          if (res.ok && ct.includes('application/json')) {
+            const json = await res.json();
+            if (json.success && Array.isArray(json.data)) list = json.data;
+          }
+        } catch {}
+      }
+      if (!list) {
+        const res = await fetch('/sounds/sounds.json');
+        const raw = await res.json();
+        if (Array.isArray(raw)) {
+          list = raw.map(s => ({ ...s, audioUrl: `/sounds/${s.file}` }));
+        }
+      }
+      if (Array.isArray(list)) {
+        sounds = list;
         if (soundscapeSelect) {
           soundscapeSelect.innerHTML = '<option value="none">Wallpaper Built-in Sound</option>';
           sounds.forEach(s => {
@@ -245,13 +276,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function fetchWallpapers() {
     try {
-      const res = await fetch('/api/wallpapers');
-      const json = await res.json();
-      if (json.success) {
-        wallpapers = json.data;
+      let list = null;
+      if (localStudio) {
+        try {
+          const res = await fetch('/api/wallpapers');
+          const ct = res.headers.get('content-type') || '';
+          if (res.ok && ct.includes('application/json')) {
+            const json = await res.json();
+            if (json.success && Array.isArray(json.data)) list = json.data;
+          }
+        } catch {}
+      }
+      if (!list) {
+        const res = await fetch('/wallpapers/metadata.json');
+        const raw = await res.json();
+        if (Array.isArray(raw)) {
+          list = raw.map(item => ({
+            ...item,
+            videoUrl: `/wallpapers/${item.videoFile}`,
+            thumbUrl: item.thumbFile ? `/wallpapers/${item.thumbFile}` : null,
+            isActive: false,
+            isDesktopActive: false,
+            isLockScreenActive: false
+          }));
+        }
+      }
+      if (Array.isArray(list)) {
+        wallpapers = list;
         renderWallpapers();
 
-        // Select the currently active Mac wallpaper, or first preset
+        // Select the currently active wallpaper, or first preset
         if (!selectedWallpaper) {
           const activeItem = wallpapers.find(w => w.isActive);
           selectWallpaper(activeItem || wallpapers[0]);
@@ -557,8 +611,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!localStudio) {
       const [width,height] = displayPixels();
-      applyMainBtn.textContent = 'Download for this screen · ' + width + ' × ' + height;
-      if (activeAllowedStateEl) activeAllowedStateEl.textContent = 'Device-sized MP4';
+      applyMainBtn.textContent = 'Download MP4 · ' + (selectedWallpaper.resolution || `${width} × ${height}`);
+      if (activeAllowedStateEl) activeAllowedStateEl.textContent = 'Direct MP4 Download';
       return;
     }
     const isAllowedAndActive = Boolean(macStatus?.running && (macStatus?.isEnabled !== false));
