@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch-path=server server/index.js",
+    "build": "node scripts/build.js",
     "build:engine": "swiftc -O src/swift/MacLiveWallpaper.swift -o bin/mac-live-wallpaper",
     "build:engine:win": "powershell -ExecutionPolicy Bypass -File scripts/build-win.ps1",
     "stop:win": "powershell -ExecutionPolicy Bypass -File scripts/stop.ps1"

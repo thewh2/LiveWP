@@ -1,6 +1,6 @@
 [build]
   publish = "public"
-  command = "node -e \"JSON.parse(require('fs').readFileSync('public/wallpapers/metadata.json','utf8')); console.log('LiveWP static bundle ready');\""
+  command = "npm run build"
 
 [build.environment]
   NODE_VERSION = "22"
