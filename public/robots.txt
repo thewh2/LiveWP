@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /wallpapers/temp_uploads/
+
+Sitemap: /sitemap.xml

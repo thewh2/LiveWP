@@ -1,0 +1,14 @@
+/* TEAM */
+Developer: Chandan Kumar Thakur (TheWH2)
+Role: Cybersecurity Researcher, Web Developer & AI Architect
+Location: Kathmandu, Nepal
+Portfolio: https://www.chandankumarthakur.com.np
+GitHub: https://github.com/thewh2
+Repository: https://github.com/thewh2/LiveWP
+Contact: chandanthakur.nep@gmail.com
+
+/* SITE */
+Name: LiveWP - 3D Live Wallpaper Studio
+Last update: 2026-12-15
+Standards: HTML5, CSS3, ES2022, ISO BMFF, JSON-LD, OpenGraph
+Engine: Node.js, Express, Three.js, Windows Native WorkerW/WMP Host, macOS AVFoundation

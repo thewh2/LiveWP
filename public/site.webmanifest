@@ -1,0 +1,19 @@
+{
+  "name": "LiveWP - 3D Live Wallpaper Studio",
+  "short_name": "LiveWP",
+  "description": "Cross-platform 3D Live Wallpaper Studio for Windows 10/11 and macOS with interactive 3D preview and lock screen sync by TheWH2 (Chandan Kumar Thakur).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

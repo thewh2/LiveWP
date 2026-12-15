@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace http://localhost:4242 with your production origin when deploying publicly -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>http://localhost:4242/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>http://localhost:4242/wallpapers/iron_man_arc_pulse_4k_thumb.jpg</image:loc>
+      <image:title>LiveWP - Iron Man Arc Reactor 4K Live Wallpaper</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>http://localhost:4242/wallpapers/spider_man_black_web_4k_thumb.jpg</image:loc>
+      <image:title>LiveWP - Spider-Man Symbiote Black Web 4K Live Wallpaper</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>http://localhost:4242/wallpapers/motion_samurai_moon_thumb.jpg</image:loc>
+      <image:title>LiveWP - Samurai Moonlit Path 4K Live Wallpaper</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>http://localhost:4242/wallpapers/naruto_sharingan_thumb.jpg</image:loc>
+      <image:title>LiveWP - Mangekyo Sharingan Live Wallpaper</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>http://localhost:4242/wallpapers/black_hole_cosmic_4k_thumb.jpg</image:loc>
+      <image:title>LiveWP - Event Horizon Black Hole 4K Live Wallpaper</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>http://localhost:4242/wallpapers/krishna_sudarshana_chakra_illustrated_thumb.jpg</image:loc>
+      <image:title>LiveWP - Lord Krishna Sudarshana Chakra Live Wallpaper</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>http://localhost:4242/site.webmanifest</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>http://localhost:4242/humans.txt</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.2</priority>
+  </url>
+</urlset>
