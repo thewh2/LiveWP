@@ -3,21 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LiveXP - 3D Live Wallpaper Studio for Mac</title>
-  <meta name="description" content="3D Live Wallpaper Studio for Windows and macOS" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff7700'%3E%3Cpath d='M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z'/%3E%3C/svg%3E" />
+  <title>LiveWP - 3D Live Wallpaper Studio for Windows &amp; macOS</title>
+  <meta name="description" content="LiveWP is a fast, local-first 3D live wallpaper studio for Windows 10/11 and macOS featuring interactive 3D Lenovo LOQ preview, 4K animated wallpapers, lock screen sync, and ambient audio by TheWH2 (Chandan Kumar Thakur)." />
+  <meta name="keywords" content="LiveWP, 3D Live Wallpaper, Windows Live Wallpaper, macOS Live Wallpaper, 4K Video Wallpaper, Interactive 3D Wallpaper Studio, Desktop Live Wallpaper Engine, TheWH2, Chandan Kumar Thakur" />
+  <meta name="author" content="TheWH2 (Chandan Kumar Thakur)" />
+  <meta name="creator" content="TheWH2" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#090b10" />
+  <link rel="canonical" href="https://github.com/thewh2/LiveWP" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LiveWP" />
+  <meta property="og:title" content="LiveWP - Cross-Platform 3D Live Wallpaper Studio" />
+  <meta property="og:description" content="Transform your Windows or macOS desktop and lock screen with smooth 4K/HD 3D live wallpapers, real-time preview, and ambient soundscapes. Developed by TheWH2 (Chandan Kumar Thakur)." />
+  <meta property="og:url" content="https://github.com/thewh2/LiveWP" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LiveWP - 3D Live Wallpaper Studio" />
+  <meta name="twitter:description" content="Hardware-accelerated 3D live wallpaper studio for Windows and macOS by TheWH2 (Chandan Kumar Thakur)." />
+  <meta name="twitter:creator" content="@TheWH2" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LiveWP",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows 10, Windows 11, macOS",
+    "description": "Cross-platform 3D Live Wallpaper Studio with interactive Three.js preview, hardware-accelerated video desktop engine, and lock screen sync.",
+    "url": "https://github.com/thewh2/LiveWP",
+    "author": {
+      "@type": "Person",
+      "name": "Chandan Kumar Thakur",
+      "alternateName": "TheWH2",
+      "url": "https://www.chandankumarthakur.com.np",
+      "sameAs": [
+        "https://github.com/thewh2",
+        "https://www.chandankumarthakur.com.np"
+      ]
+    }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233b82f6'%3E%3Crect x='3' y='4' width='18' height='12' rx='2'/%3E%3Cpath d='M8 20h8' stroke='%233b82f6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/css/style.css" />
   <!-- Three.js & Controls -->
   <script src="/js/three.min.js"></script>
   <script src="/js/OrbitControls.js"></script>
 </head>
 <body>
-  <!-- Ambient Chakra Aura Particles Background -->
-  <div class="chakra-bg">
-    <div class="chakra-orb orange"></div>
-    <div class="chakra-orb red"></div>
-    <div class="chakra-orb cyan"></div>
-  </div>
+  <!-- Subtle Studio Backdrop -->
+  <div class="studio-bg"></div>
   <div class="bg-grid"></div>
 
   <!-- Hidden Video & Audio Elements for Real-Time 3D Texture & Sound Preview -->
@@ -30,13 +62,15 @@
     <header class="navbar">
       <div class="logo-group">
         <div class="logo-badge">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="17" x2="12" y2="21" />
           </svg>
         </div>
         <div class="logo-text">
-          <h1>LiveXP Studio</h1>
-          <span id="engineSubtitle">3D Live Wallpaper Engine</span>
+          <h1>LiveWP</h1>
+          <span id="engineSubtitle">3D Live Wallpaper Studio</span>
         </div>
       </div>
 
@@ -46,10 +80,10 @@
           <span>Connecting to Engine...</span>
         </div>
         <div class="lockscreen-pill" id="lockscreenPill">
-          <span>🔒 Lock Screen & Display Sync Active</span>
+          <span>Lock Screen Synced</span>
         </div>
         <div class="persist-pill" id="persistPill">
-          <span>⚡ Persistent Engine</span>
+          <span>Persistent Engine</span>
         </div>
       </div>
 
@@ -62,20 +96,21 @@
         </button>
         <button class="btn btn-danger" id="stopWallpaperBtn">
           <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
           </svg>
           <span>Stop Wallpaper</span>
         </button>
       </div>
     </header>
 
-    <!-- 3D Mac Stage Viewport & Info Card -->
+    <!-- 3D Stage Viewport & Control Panel -->
     <section class="stage-section">
-      <!-- 3D Three.js Mac Display Card -->
+      <!-- 3D Three.js Display Card -->
       <div class="stage-viewport-card">
         <div class="stage-header">
           <div class="stage-title">
-            <svg class="stage-title-icon" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="stage-title-icon" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
             <span id="stageTitleText">Live 3D Lenovo LOQ Preview</span>
@@ -113,34 +148,32 @@
         </div>
       </div>
 
-      <!-- Active Selection & Mac Control Box -->
+      <!-- Active Selection & Control Panel -->
       <div class="active-info-panel">
         <div>
           <div class="info-badge-top">
-            <svg width="12" height="12" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
-            </svg>
-            <span>Live Wallpaper Ready</span>
+            <span class="status-dot"></span>
+            <span>Selected Wallpaper</span>
           </div>
-          <h2 class="active-title" id="activeTitle">Naruto & Itachi - Mangekyo Sharingan</h2>
-          <p class="active-subtitle" id="activeSubtitle">Dynamic Ocular Flare & Rotating Tomoe Loop</p>
+          <h2 class="active-title" id="activeTitle">Naruto & Itachi - Mangekyo Sharingan Awakening</h2>
+          <p class="active-subtitle" id="activeSubtitle">Classic Masterpiece • Glowing Crimson Eye & Rotating Tomoe</p>
 
           <div class="meta-grid">
             <div class="meta-box">
               <div class="label">Resolution</div>
-              <div class="val" id="activeResolution">3840x2160 (4K UHD)</div>
+              <div class="val" id="activeResolution">1920x1080</div>
             </div>
             <div class="meta-box">
-              <div class="label">Lock Screen State</div>
-              <div class="val" id="activeLockScreen">🔒 Auto Animation Active</div>
+              <div class="label">Lock Screen</div>
+              <div class="val" id="activeLockScreen">Synced</div>
             </div>
             <div class="meta-box">
-              <div class="label">Animation Quality</div>
-              <div class="val" id="activePasswordProtection">⚡ Native 60 FPS UHD</div>
+              <div class="label">Performance</div>
+              <div class="val" id="activePasswordProtection">60 FPS</div>
             </div>
             <div class="meta-box">
-              <div class="label">Auto Animation</div>
-              <div class="val" id="activeAllowedState">Display & Lock Screen Active</div>
+              <div class="label">Engine State</div>
+              <div class="val" id="activeAllowedState">Display & Lock Screen</div>
             </div>
           </div>
 
@@ -148,30 +181,34 @@
           <div class="lockscreen-banner" id="lockscreenBanner">
             <div class="lockscreen-banner-media">
               <img id="lockscreenBannerThumb" src="/wallpapers/naruto_sharingan_thumb.jpg" alt="Lock Screen" />
-              <div class="lock-indicator">🔒</div>
             </div>
             <div class="lockscreen-banner-content">
-              <div class="lockscreen-banner-tag" id="lockscreenBannerTag">LOCK SCREEN WALLPAPER</div>
-              <h4 class="lockscreen-banner-title" id="lockscreenBannerTitle">Naruto & Itachi - Mangekyo Sharingan</h4>
-              <span class="lockscreen-banner-note" id="lockscreenBannerNote">Shows when Mac is locked or sleeping</span>
+              <div class="lockscreen-banner-tag" id="lockscreenBannerTag">Lock Screen Active</div>
+              <h4 class="lockscreen-banner-title" id="lockscreenBannerTitle">Naruto & Itachi - Mangekyo Sharingan Awakening</h4>
+              <span class="lockscreen-banner-note" id="lockscreenBannerNote">Synced with desktop wallpaper</span>
             </div>
-            <button class="btn btn-xs btn-outline-cyan" id="syncLockScreenQuickBtn" title="Sync lock screen to match current desktop video">
-              🔄 Sync with Desktop
+            <button class="btn btn-xs btn-outline-accent" id="syncLockScreenQuickBtn" title="Sync lock screen to match current desktop video">
+              Sync with Desktop
             </button>
           </div>
 
-          <!-- Mac Desktop Sound & Soundscape Mixer -->
+          <!-- Desktop Sound & Soundscape Mixer -->
           <div class="sound-mixer-card" id="soundMixerCard">
             <div class="sound-mixer-header">
               <div class="sound-mixer-title">
-                <span class="sound-icon-badge" id="macSoundIcon">🔇</span>
+                <span class="sound-icon-badge" id="macSoundIcon" aria-hidden="true">
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                  </svg>
+                </span>
                 <div>
-                  <div class="sound-label-top" id="soundEngineLabel">DESKTOP AUDIO ENGINE</div>
-                  <div class="sound-status-text" id="macSoundStatusText">Muted • Turn on for live sound</div>
+                  <div class="sound-label-top" id="soundEngineLabel">Desktop Audio Engine</div>
+                  <div class="sound-status-text" id="macSoundStatusText">Muted • Click to enable sound</div>
                 </div>
               </div>
               <button type="button" class="btn-sound-toggle" id="macSoundToggleBtn">
-                <span>🔊 Turn Sound On</span>
+                <span>Turn Sound On</span>
               </button>
             </div>
             <div class="sound-mixer-controls">
@@ -181,7 +218,7 @@
                 <span class="vol-val" id="macVolumeValue">75%</span>
               </div>
               <select id="soundscapeSelect" class="soundscape-select" title="Choose wallpaper embedded sound or attach an ambient soundscape">
-                <option value="none">🎬 Wallpaper Built-in Sound</option>
+                <option value="none">Wallpaper Built-in Sound</option>
               </select>
             </div>
           </div>
@@ -189,33 +226,30 @@
 
         <div class="apply-action-group">
           <button class="btn-apply-main" id="applyMainBtn">
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
             </svg>
-            <span>⚡ Apply Both (Desktop + Lock Screen)</span>
+            <span>Apply Both (Desktop + Lock Screen)</span>
           </button>
 
           <div class="apply-dual-row">
-            <button class="btn-sub-apply btn-sub-lockscreen" id="applyLockScreenBtn" title="Set this wallpaper specifically for macOS Lock Screen">
-              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <button class="btn-sub-apply btn-sub-lockscreen" id="applyLockScreenBtn" title="Set this wallpaper specifically for Lock Screen">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
-              <span>🔒 Set as Lock Screen (Different Wallpaper)</span>
+              <span>Lock Screen Only</span>
             </button>
 
             <button class="btn-sub-apply btn-sub-desktop" id="applyDesktopBtn" title="Set Desktop live wallpaper only without altering Lock Screen">
-              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              <span>💻 Set Desktop Only</span>
+              <span>Desktop Only</span>
             </button>
           </div>
 
           <div class="persistence-guarantee">
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-            <span><strong>Display & Lock Screen Auto Animation:</strong> 1-click on any wallpaper card instantly sets and plays live animations on both your Mac Desktop Display and macOS Lock Screen. No permission prompts or clicking "allow" required!</span>
+            <span>Tip: Click any card below to apply immediately, or preview in 3D first.</span>
           </div>
         </div>
       </div>
@@ -224,18 +258,18 @@
     <!-- Studio Tabs Navigation -->
     <nav class="tabs-nav">
       <button class="tab-btn active" data-tab="presets">
-        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
         </svg>
-        <span>Master Collection (4K, Sound & Classics)</span>
-        <span class="tab-count" id="collectionCount">50</span>
+        <span>Wallpaper Collection</span>
+        <span class="tab-count" id="collectionCount">48</span>
       </button>
 
       <button class="tab-btn" data-tab="import">
-        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
         </svg>
-        <span>Add Video from Source Link / Upload</span>
+        <span>Import Video / Upload</span>
       </button>
     </nav>
 
@@ -244,14 +278,15 @@
       <div class="filter-bar">
         <div class="filter-pills" id="filterPills">
           <button class="filter-pill active" data-filter="all">All</button>
-          <button class="filter-pill gods-pill" data-filter="gods">🕉️ Gods</button>
+          <button class="filter-pill" data-filter="gods">Gods</button>
           <button class="filter-pill" data-filter="samurai">Samurai</button>
-          <button class="filter-pill sound-pill" data-filter="sound">🔊 With Sound</button>
-          <button class="filter-pill" data-filter="naruto">🍥 Naruto</button>
-          <button class="filter-pill" data-filter="messi">⚽ Messi</button>
-          <button class="filter-pill" data-filter="anime">🎌 Anime</button>
-          <button class="filter-pill" data-filter="nature">🌧️ Nature & Rain</button>
-          <button class="filter-pill" data-filter="cyberpunk">🌆 Cyberpunk & Space</button>
+          <button class="filter-pill" data-filter="sound">With Sound</button>
+          <button class="filter-pill" data-filter="naruto">Naruto</button>
+          <button class="filter-pill" data-filter="avengers">Avengers</button>
+          <button class="filter-pill" data-filter="messi">Messi</button>
+          <button class="filter-pill" data-filter="anime">Anime</button>
+          <button class="filter-pill" data-filter="nature">Nature & Rain</button>
+          <button class="filter-pill" data-filter="cyberpunk">Cyberpunk & Space</button>
         </div>
         <div class="filter-search-wrap">
           <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -271,7 +306,7 @@
         <!-- Direct Video URL Source -->
         <div class="import-card">
           <div class="import-header">
-            <svg width="22" height="22" color="var(--chakra-orange)" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg width="20" height="20" style="color: var(--accent);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
             </svg>
             <h3>Import from Video Source URL</h3>
@@ -281,21 +316,21 @@
           <form id="importUrlForm">
             <div class="form-group">
               <label for="importUrlInput">Video Direct URL (HTTP/HTTPS)</label>
-              <input type="url" id="importUrlInput" class="input-text" placeholder="https://example.com/naruto_live_wallpaper.mp4" required />
+              <input type="url" id="importUrlInput" class="input-text" placeholder="https://example.com/live_wallpaper.mp4" required />
             </div>
 
             <div class="form-group">
               <label for="importTitleInput">Wallpaper Title (Optional)</label>
-              <input type="text" id="importTitleInput" class="input-text" placeholder="e.g. Naruto Sage Mode Rasengan" />
+              <input type="text" id="importTitleInput" class="input-text" placeholder="e.g. Alpine Dusk 4K" />
             </div>
 
             <label class="checkbox-group">
               <input type="checkbox" id="importApplyCheck" checked />
-              <span>⚡ Immediately apply to Mac live wallpaper once downloaded</span>
+              <span>Immediately apply as live wallpaper once downloaded</span>
             </label>
 
             <button type="submit" class="btn btn-primary" style="width: 100%;">
-              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
               <span>Download & Add to Library</span>
@@ -306,7 +341,7 @@
         <!-- Local Video Drag & Drop Upload -->
         <div class="import-card">
           <div class="import-header">
-            <svg width="22" height="22" color="var(--chidori-cyan)" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg width="20" height="20" style="color: var(--accent);" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
             </svg>
             <h3 id="uploadCardTitle">Upload from Your Computer</h3>
@@ -315,7 +350,7 @@
 
           <div class="dropzone" id="dropzone">
             <div class="drop-icon">
-              <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
               </svg>
             </div>
@@ -331,6 +366,51 @@
         </div>
       </div>
     </section>
+
+    <!-- Studio Footer & Developer Attribution -->
+    <footer class="studio-footer">
+      <div class="footer-brand">
+        <strong>LiveWP</strong>
+        <span>3D Live Wallpaper Studio &amp; Native Desktop Engine</span>
+      </div>
+      <div class="footer-dev">
+        <span>Developed by <strong>TheWH2</strong> (Chandan Kumar Thakur)</span>
+        <span class="footer-sep">&middot;</span>
+        <a href="https://www.chandankumarthakur.com.np" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <span class="footer-sep">&middot;</span>
+        <a href="https://github.com/thewh2/LiveWP" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Custom Stop Wallpaper Confirmation Modal -->
+  <div class="modal-overlay" id="stopConfirmModal" role="dialog" aria-modal="true" aria-labelledby="stopModalTitle">
+    <div class="modal-content modal-confirm">
+      <div class="modal-confirm-header">
+        <div class="modal-confirm-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+          </svg>
+        </div>
+        <button type="button" class="modal-close" id="closeStopModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <h3 class="modal-title" id="stopModalTitle">Stop Live Wallpaper?</h3>
+      <p class="modal-confirm-desc" id="stopModalDesc">
+        This will stop the live wallpaper engine and restore your original desktop background and lock screen.
+      </p>
+      <div class="modal-active-preview" id="stopModalActivePreview" style="display: none;">
+        <img id="stopModalThumb" src="" alt="" />
+        <div class="modal-active-meta">
+          <span class="modal-active-kicker">Currently Active</span>
+          <strong id="stopModalWallpaperTitle">Active Wallpaper</strong>
+        </div>
+      </div>
+      <div class="modal-confirm-actions">
+        <button type="button" class="btn btn-secondary" id="cancelStopBtn">Keep Running</button>
+        <button type="button" class="btn btn-danger-solid" id="confirmStopBtn">Stop Wallpaper</button>
+      </div>
+    </div>
   </div>
 
   <!-- Engine Information Modal -->
@@ -341,40 +421,34 @@
         <button class="modal-close" id="closeInfoBtn">&times;</button>
       </div>
       <div class="modal-body" id="infoModalBody">
-        <p>This studio is directly integrated with macOS through a native Swift wallpaper daemon compiled natively for your Apple Silicon Mac.</p>
-        
+        <p>This studio integrates directly with your operating system desktop layer for smooth hardware-accelerated live playback.</p>
         <div>
-          <strong style="color: #fff;">🔒 macOS Lock Screen Synchronization:</strong>
+          <strong style="color: #fff;">Lock Screen Synchronization:</strong>
           <p style="margin-top: 4px;">
-            Extracts the full 4K Retina still frame from your active live wallpaper and applies it directly to macOS's system desktop and Lock Screen layer. Your lock screen and password login window match your desktop wallpaper perfectly.
+            Applies a crisp high-resolution frame from your active wallpaper directly to your system lock screen so your desktop and lock screen match.
           </p>
         </div>
-
         <div>
-          <strong style="color: #fff;">🔒 macOS Lock Screen Auto Animation:</strong>
+          <strong style="color: #fff;">1-Click Apply:</strong>
           <p style="margin-top: 4px;">
-            The engine automatically synchronizes native macOS aerial video for your Lock Screen. When you lock your screen, the full live animation plays continuously on the lock screen without freezing.
+            Clicking any wallpaper immediately applies it to both Display and Lock Screen with hardware-accelerated decoding.
           </p>
         </div>
-
         <div>
-          <strong style="color: #fff;">⚡ Instant 1-Click Auto Apply:</strong>
-          <p style="margin-top: 4px;">
-            Clicking any wallpaper immediately applies it to both Display and Lock Screen with hardware-accelerated AVPlayer decoding. Zero permission popups or manual "allow" clicks needed!
-          </p>
-        </div>
-
-        <div>
-          <strong style="color: #fff;">💻 Terminal CLI Control:</strong>
+          <strong style="color: #fff;">Terminal CLI Control:</strong>
           <p style="margin-top: 4px;">You can also control the live wallpaper directly from terminal anytime:</p>
           <div class="code-box">
-            # Set any video directly & sync lock screen<br/>
+            # Set any video directly &amp; sync lock screen<br/>
             ./bin/mac-live-wallpaper set /path/to/video.mp4<br/><br/>
             # Check status<br/>
             ./bin/mac-live-wallpaper status<br/><br/>
-            # Stop & revert desktop + lock screen<br/>
+            # Stop &amp; revert desktop + lock screen<br/>
             ./bin/mac-live-wallpaper stop
           </div>
+        </div>
+        <div class="modal-dev-box">
+          <strong>Developer</strong>
+          <p>Built by <strong>TheWH2</strong> (Chandan Kumar Thakur) &mdash; <a href="https://www.chandankumarthakur.com.np" target="_blank" rel="noopener noreferrer">chandankumarthakur.com.np</a> &middot; <a href="https://github.com/thewh2/LiveWP" target="_blank" rel="noopener noreferrer">github.com/thewh2/LiveWP</a></p>
         </div>
       </div>
     </div>

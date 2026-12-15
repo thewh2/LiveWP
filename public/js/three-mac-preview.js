@@ -205,8 +205,8 @@ class MacPreviewStage {
     rearRimLight.position.set(-2.5, 4.2, -5.0);
     this.scene.add(rearRimLight);
 
-    // Dynamic screen glow light casting down on keyboard
-    this.screenGlowLight = new THREE.PointLight(0xff7700, 1.2, 3);
+    // Subtle screen ambient bounce light casting onto keyboard
+    this.screenGlowLight = new THREE.PointLight(0x3b82f6, 0.65, 2.8);
     this.screenGlowLight.position.set(0, 1.4, 0.3);
     this.scene.add(this.screenGlowLight);
   }
@@ -742,16 +742,16 @@ class MacPreviewStage {
   }
 
   setupChakraParticles() {
-    const particleCount = 180;
+    const particleCount = 110;
     const geometry = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
-    const chakraColors = [
-      new THREE.Color(0xff7700), // Orange
-      new THREE.Color(0xffaa00), // Gold
-      new THREE.Color(0xff2a4b), // Sharingan Red
-      new THREE.Color(0x00e5ff)  // Chidori Cyan
+    const studioColors = [
+      new THREE.Color(0x64748b), // Slate
+      new THREE.Color(0x94a3b8), // Soft Steel
+      new THREE.Color(0x60a5fa), // Cool Blue
+      new THREE.Color(0xcbd5e1)  // Subtle Mist
     ];
 
     for (let i = 0; i < particleCount; i++) {
@@ -759,7 +759,7 @@ class MacPreviewStage {
       positions[i * 3 + 1] = Math.random() * 3.5;
       positions[i * 3 + 2] = (Math.random() - 0.5) * 6;
 
-      const c = chakraColors[Math.floor(Math.random() * chakraColors.length)];
+      const c = studioColors[Math.floor(Math.random() * studioColors.length)];
       colors[i * 3] = c.r;
       colors[i * 3 + 1] = c.g;
       colors[i * 3 + 2] = c.b;
@@ -769,10 +769,10 @@ class MacPreviewStage {
     geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
     const material = new THREE.PointsMaterial({
-      size: 0.045,
+      size: 0.025,
       vertexColors: true,
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.28,
       blending: THREE.AdditiveBlending
     });
 

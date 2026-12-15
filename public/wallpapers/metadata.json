@@ -40,26 +40,6 @@
     "thumbFile": "sasuke_sharingan_eye_4k_thumb.jpg"
   },
   {
-    "id": "itachi-sharingan-focus-4k",
-    "file": "itachi_sharingan_focus_4k.mp4",
-    "title": "Itachi Uchiha - Tsukuyomi Sharingan Focus",
-    "subtitle": "4K Ultra HD • Hypnotic Red Ocular Flare & Focus",
-    "category": "Mangekyo Sharingan",
-    "tags": [
-      "Itachi",
-      "Tsukuyomi",
-      "Sharingan",
-      "Genjutsu",
-      "4K UHD"
-    ],
-    "resolution": "3840x2160 (4K UHD)",
-    "fps": "60 FPS",
-    "duration": "Seamless Loop",
-    "isPreset": true,
-    "videoFile": "itachi_sharingan_focus_4k.mp4",
-    "thumbFile": "itachi_sharingan_focus_4k_thumb.jpg"
-  },
-  {
     "id": "pain-rinnegan-pulse-4k",
     "file": "pain_rinnegan_pulse_4k.mp4",
     "title": "Pain Nagato - Six Paths Rinnegan Divine Eye",
@@ -99,26 +79,6 @@
     "thumbFile": "naruto_restful_4k_thumb.jpg"
   },
   {
-    "id": "itachi-sasuke-sharingan-4k",
-    "file": "itachi_sasuke_sharingan_4k.mp4",
-    "title": "Itachi & Sasuke Uchiha - Eternal Brothers",
-    "subtitle": "4K Ultra HD • Eternal Mangekyo & Ocular Flare",
-    "category": "Uchiha Clan",
-    "tags": [
-      "Sharingan",
-      "Itachi",
-      "Sasuke",
-      "Mangekyo",
-      "4K UHD"
-    ],
-    "resolution": "3840x2160 (4K UHD)",
-    "fps": "60 FPS",
-    "duration": "Seamless Loop",
-    "isPreset": true,
-    "videoFile": "itachi_sasuke_sharingan_4k.mp4",
-    "thumbFile": "itachi_sasuke_sharingan_4k_thumb.jpg"
-  },
-  {
     "id": "itachi-akatsuki-moon-4k",
     "file": "itachi_akatsuki_moon_4k.mp4",
     "title": "Itachi Uchiha - Akatsuki Crimson Blood Moon",
@@ -137,44 +97,6 @@
     "isPreset": true,
     "videoFile": "itachi_akatsuki_moon_4k.mp4",
     "thumbFile": "itachi_akatsuki_moon_4k_thumb.jpg"
-  },
-  {
-    "id": "sasuke-sharingan-hd",
-    "file": "sasuke_sharingan_hd.mp4",
-    "title": "Sasuke Uchiha - Giant Mangekyo Sharingan Eye",
-    "subtitle": "1080p FHD 60FPS • Rotating Tomoe & Dark Chakra",
-    "category": "Uchiha Clan",
-    "tags": [
-      "Sasuke",
-      "Sharingan",
-      "Chidori",
-      "Mangekyo"
-    ],
-    "resolution": "1920x1080 (FHD)",
-    "fps": "60 FPS",
-    "duration": "Seamless Loop",
-    "isPreset": true,
-    "videoFile": "sasuke_sharingan_hd.mp4",
-    "thumbFile": "sasuke_sharingan_hd_thumb.jpg"
-  },
-  {
-    "id": "naruto-sasuke-rivals-hd",
-    "file": "naruto_sasuke_rivals_hd.mp4",
-    "title": "Naruto & Sasuke - The Final Valley Destiny",
-    "subtitle": "1080p FHD 60FPS • Rasengan & Chidori Bond",
-    "category": "Naruto Shippuden",
-    "tags": [
-      "Naruto",
-      "Sasuke",
-      "Rivals",
-      "Final Valley"
-    ],
-    "resolution": "1920x1080 (FHD)",
-    "fps": "60 FPS",
-    "duration": "Seamless Loop",
-    "isPreset": true,
-    "videoFile": "naruto_sasuke_rivals_hd.mp4",
-    "thumbFile": "naruto_sasuke_rivals_hd_thumb.jpg"
   },
   {
     "id": "minato-yellow-flash-4k",
@@ -240,69 +162,6 @@
     "thumbFile": "madara_sphere_4k_thumb.jpg"
   },
   {
-    "id": "jiraiya-naruto-sunset-4k",
-    "file": "jiraiya_naruto_sunset_4k.mp4",
-    "url": "https://motionbgs.com/media/8411/jiraya-and-naruto.3840x2160.mp4",
-    "title": "Jiraiya & Naruto - Legacy of the Shinobi Bond",
-    "subtitle": "4K Ultra HD • Master & Student Sunset in the Leaves",
-    "category": "Naruto Shippuden",
-    "tags": [
-      "Jiraiya",
-      "Naruto",
-      "Master",
-      "Sunset",
-      "4K UHD"
-    ],
-    "resolution": "3840x2160 (4K UHD)",
-    "fps": "60 FPS",
-    "duration": "Seamless Loop",
-    "isPreset": true,
-    "videoFile": "jiraiya_naruto_sunset_4k.mp4",
-    "thumbFile": "jiraiya_naruto_sunset_4k_thumb.jpg"
-  },
-  {
-    "id": "naruto-dark-chakra-4k",
-    "file": "naruto_dark_chakra_4k.mp4",
-    "url": "https://motionbgs.com/media/6937/naruto-dark.3840x2160.mp4",
-    "title": "Naruto Uzumaki - Dark Shadow & Crimson Chakra Flare",
-    "subtitle": "4K Ultra HD • Glowing Crimson Eyes & Fiery Aura",
-    "category": "Naruto Uzumaki",
-    "tags": [
-      "Naruto",
-      "Dark",
-      "Chakra",
-      "Nine Tails",
-      "4K UHD"
-    ],
-    "resolution": "3840x2160 (4K UHD)",
-    "fps": "60 FPS",
-    "duration": "Seamless Loop",
-    "isPreset": true,
-    "videoFile": "naruto_dark_chakra_4k.mp4",
-    "thumbFile": "naruto_dark_chakra_4k_thumb.jpg"
-  },
-  {
-    "id": "naruto-minimalist-sage-4k",
-    "file": "naruto_minimalist_sage_4k.mp4",
-    "url": "https://motionbgs.com/media/5541/naruto-uzumaki-minimalist.3840x2160.mp4",
-    "title": "Naruto Uzumaki - Golden Sage Aura Masterpiece",
-    "subtitle": "4K Ultra HD • Stylized Clean Anime Artwork",
-    "category": "Naruto Uzumaki",
-    "tags": [
-      "Naruto",
-      "Minimalist",
-      "Aura",
-      "Golden",
-      "4K UHD"
-    ],
-    "resolution": "3840x2160 (4K UHD)",
-    "fps": "60 FPS",
-    "duration": "Seamless Loop",
-    "isPreset": true,
-    "videoFile": "naruto_minimalist_sage_4k.mp4",
-    "thumbFile": "naruto_minimalist_sage_4k_thumb.jpg"
-  },
-  {
     "id": "naruto-sage-portrait-4k",
     "file": "naruto_sage_portrait_4k.mp4",
     "url": "https://motionbgs.com/media/942/naruto-uzumaki-sage.3840x2160.mp4",
@@ -322,26 +181,6 @@
     "isPreset": true,
     "videoFile": "naruto_sage_portrait_4k.mp4",
     "thumbFile": "naruto_sage_portrait_4k_thumb.jpg"
-  },
-  {
-    "id": "naruto-kurama-avatar-hd",
-    "file": "naruto_kurama_avatar_hd.mp4",
-    "url": "https://motionbgs.com/media/3179/naruto-and-kurama.1920x1080.mp4",
-    "title": "Naruto & Kurama - Nine-Tails Golden Avatar Link",
-    "subtitle": "1080p FHD 60FPS • Bijuu Chakra Mode & Partner Bond",
-    "category": "Naruto Uzumaki",
-    "tags": [
-      "Naruto",
-      "Kurama",
-      "Bijuu",
-      "Link Mode"
-    ],
-    "resolution": "1920x1080 (FHD)",
-    "fps": "60 FPS",
-    "duration": "Seamless Loop",
-    "isPreset": true,
-    "videoFile": "naruto_kurama_avatar_hd.mp4",
-    "thumbFile": "naruto_kurama_avatar_hd_thumb.jpg"
   },
   {
     "id": "messi-world-cup-trophy-4k",
@@ -486,47 +325,6 @@
     "resolution": "3840x2160 (4K UHD)",
     "duration": "17s Loop",
     "fps": "30 FPS",
-    "isPreset": true
-  },
-  {
-    "id": "rock-lee-gates-4k",
-    "title": "Rock Lee - Eight Inner Gates Hidden Lotus",
-    "subtitle": "4K Ultra HD • Blazing Green Chakra & Gate of Limit",
-    "category": "Konoha Legends",
-    "tags": [
-      "Rock Lee",
-      "Eight Gates",
-      "Taijutsu",
-      "Green Chakra",
-      "4K UHD"
-    ],
-    "url": "https://motionbgs.com/media/8412/rock-lee-chakra-energy.3840x2160.mp4",
-    "videoFile": "rock_lee_gates_4k.mp4",
-    "thumbFile": "rock_lee_gates_4k_thumb.jpg",
-    "resolution": "3840x2160 (4K UHD)",
-    "duration": "20s Loop",
-    "fps": "30 FPS",
-    "isPreset": true
-  },
-  {
-    "id": "pain-dark-realm-4k",
-    "title": "Pain Nagato - Shinra Tensei Dark Realm",
-    "subtitle": "4K Ultra HD • Divine Judgement & Six Paths of Pain",
-    "category": "Six Paths Rinnegan",
-    "tags": [
-      "Pain",
-      "Nagato",
-      "Shinra Tensei",
-      "Rinnegan",
-      "Akatsuki",
-      "4K UHD"
-    ],
-    "url": "https://motionbgs.com/media/6370/pain-dark-realm.3840x2160.mp4",
-    "videoFile": "pain_dark_realm_4k.mp4",
-    "thumbFile": "pain_dark_realm_4k_thumb.jpg",
-    "resolution": "3840x2160 (4K UHD)",
-    "duration": "19s Loop",
-    "fps": "60 FPS",
     "isPreset": true
   },
   {
@@ -1008,5 +806,183 @@
     "fps": "30 FPS",
     "hasAudio": false,
     "isPreset": true
+  },
+  {
+    "id": "avengers-heroes-united-hd",
+    "title": "Avengers: Heroes United Assemble",
+    "subtitle": "1080p FHD • Earth’s Mightiest Heroes Dynamic 3D Depth",
+    "category": "Avengers",
+    "tags": [
+      "Avengers",
+      "Marvel",
+      "Heroes",
+      "Iron Man",
+      "Captain America",
+      "Thor"
+    ],
+    "url": "https://motionbgs.com/media/2871/avengers-heroes-united.1920x1080.mp4",
+    "videoFile": "avengers_heroes_united_hd.mp4",
+    "thumbFile": "avengers_heroes_united_hd_thumb.jpg",
+    "resolution": "1920x1080 (FHD)",
+    "duration": "Seamless Loop",
+    "fps": "30 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/avengers-heroes-united"
+  },
+  {
+    "id": "avengers-endgame-hd",
+    "title": "Avengers: Endgame Final Battle",
+    "subtitle": "1080p FHD • Epic Team Confrontation & Atmospheric Sparks",
+    "category": "Avengers",
+    "tags": [
+      "Avengers",
+      "Endgame",
+      "Marvel",
+      "Thanos",
+      "Iron Man",
+      "Thor"
+    ],
+    "url": "https://motionbgs.com/media/1775/avengers-end-game.1920x1080.mp4",
+    "videoFile": "avengers_endgame_hd.mp4",
+    "thumbFile": "avengers_endgame_hd_thumb.jpg",
+    "resolution": "1920x1080 (FHD)",
+    "duration": "Seamless Loop",
+    "fps": "30 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/avengers-end-game"
+  },
+  {
+    "id": "iron-man-arc-pulse-4k",
+    "title": "Iron Man - Arc Reactor Energy Pulse",
+    "subtitle": "4K Ultra HD • Glowing Repulsor Core & Animated Armor",
+    "category": "Avengers",
+    "tags": [
+      "Avengers",
+      "Iron Man",
+      "Tony Stark",
+      "Marvel",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/9656/iron-man-arc-pulse.3840x2160.mp4",
+    "videoFile": "iron_man_arc_pulse_4k.mp4",
+    "thumbFile": "iron_man_arc_pulse_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "Seamless Loop",
+    "fps": "60 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/iron-man-arc-pulse"
+  },
+  {
+    "id": "thor-god-of-thunder-hd",
+    "title": "Thor - God of Thunder Stormbreaker",
+    "subtitle": "1080p FHD • Crackling Asgardian Lightning & Storm Aura",
+    "category": "Avengers",
+    "tags": [
+      "Avengers",
+      "Thor",
+      "Lightning",
+      "Marvel",
+      "God of Thunder"
+    ],
+    "url": "https://motionbgs.com/media/2845/thor-the-god-of-thunder.1920x1080.mp4",
+    "videoFile": "thor_god_of_thunder_hd.mp4",
+    "thumbFile": "thor_god_of_thunder_hd_thumb.jpg",
+    "resolution": "1920x1080 (FHD)",
+    "duration": "Seamless Loop",
+    "fps": "30 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/thor-the-god-of-thunder"
+  },
+  {
+    "id": "captain-america-vs-iron-man-hd",
+    "title": "Captain America vs Iron Man - Civil War",
+    "subtitle": "1080p FHD • Vibranium Shield & Repulsor Beam Clash",
+    "category": "Avengers",
+    "tags": [
+      "Avengers",
+      "Captain America",
+      "Iron Man",
+      "Marvel",
+      "Civil War"
+    ],
+    "url": "https://motionbgs.com/media/1771/captain-america-vs-iron-man.1920x1080.mp4",
+    "videoFile": "captain_america_vs_iron_man_hd.mp4",
+    "thumbFile": "captain_america_vs_iron_man_hd_thumb.jpg",
+    "resolution": "1920x1080 (FHD)",
+    "duration": "Seamless Loop",
+    "fps": "30 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/captain-america-vs-iron-man"
+  },
+  {
+    "id": "spider-man-gravity-shift-4k",
+    "title": "Spider-Man - Gravity Shift Skyline",
+    "subtitle": "4K Ultra HD • Dynamic Skyline Leap & Depth Parallax",
+    "category": "Avengers",
+    "tags": [
+      "Avengers",
+      "Spider-Man",
+      "Marvel",
+      "Peter Parker",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/9911/spider-man-gravity-shift.3840x2160.mp4",
+    "videoFile": "spider_man_gravity_shift_4k.mp4",
+    "thumbFile": "spider_man_gravity_shift_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "Seamless Loop",
+    "fps": "60 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/spider-man-gravity-shift"
+  },
+  {
+    "id": "doctor-strange-mystic-hd",
+    "title": "Doctor Strange - Mystic Mirror Dimension",
+    "subtitle": "1080p FHD • Rotating Eldritch Mandalas & Cosmic Portals",
+    "category": "Avengers",
+    "tags": [
+      "Avengers",
+      "Doctor Strange",
+      "Marvel",
+      "Multiverse",
+      "Magic"
+    ],
+    "url": "https://motionbgs.com/media/1767/doctor-strange.1920x1080.mp4",
+    "videoFile": "doctor_strange_mystic_hd.mp4",
+    "thumbFile": "doctor_strange_mystic_hd_thumb.jpg",
+    "resolution": "1920x1080 (FHD)",
+    "duration": "Seamless Loop",
+    "fps": "30 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/doctor-strange"
+  },
+  {
+    "id": "iron-man-against-hulk-hd",
+    "title": "Hulk vs Iron Man - Hulkbuster Clash",
+    "subtitle": "1080p FHD • Heavy Armor Showdown & Impact Debris",
+    "category": "Avengers",
+    "tags": [
+      "Avengers",
+      "Hulk",
+      "Iron Man",
+      "Hulkbuster",
+      "Marvel"
+    ],
+    "url": "https://motionbgs.com/media/2302/iron-man-against-hulk.1920x1080.mp4",
+    "videoFile": "iron_man_against_hulk_hd.mp4",
+    "thumbFile": "iron_man_against_hulk_hd_thumb.jpg",
+    "resolution": "1920x1080 (FHD)",
+    "duration": "Seamless Loop",
+    "fps": "30 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/iron-man-against-hulk"
   }
 ]

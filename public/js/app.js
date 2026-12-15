@@ -43,6 +43,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const macVolumeSlider = document.getElementById('macVolumeSlider');
   const macVolumeValue = document.getElementById('macVolumeValue');
   const soundscapeSelect = document.getElementById('soundscapeSelect');
+  const stopConfirmModal = document.getElementById('stopConfirmModal');
+  const stopModalDesc = document.getElementById('stopModalDesc');
+  const stopModalActivePreview = document.getElementById('stopModalActivePreview');
+  const stopModalThumb = document.getElementById('stopModalThumb');
+  const stopModalWallpaperTitle = document.getElementById('stopModalWallpaperTitle');
+  const cancelStopBtn = document.getElementById('cancelStopBtn');
+  const closeStopModalBtn = document.getElementById('closeStopModalBtn');
+  const confirmStopBtn = document.getElementById('confirmStopBtn');
 
   // Tabs
   const tabBtns = document.querySelectorAll('.tab-btn');
@@ -74,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const osName = isWin ? 'Windows' : 'macOS';
     const shortDevice = isWin ? 'Windows PC' : 'Mac';
 
-    document.title = `LiveXP - 3D Live Wallpaper Studio for ${isWin ? 'Windows' : 'Mac'}`;
+    document.title = `LiveWP - 3D Live Wallpaper Studio for ${isWin ? 'Windows' : 'macOS'}`;
     const engineSubtitle = document.getElementById('engineSubtitle');
     if (engineSubtitle) engineSubtitle.textContent = `${osName} 3D Live Wallpaper Engine`;
     const openInfoBtnText = document.getElementById('openInfoBtnText');
@@ -84,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const stageHintText = document.getElementById('stageHintText');
     if (stageHintText) stageHintText.textContent = isWin ? 'Drag to rotate 3D Lenovo LOQ • Scroll to zoom' : 'Drag to rotate 3D Laptop • Scroll to zoom';
     const soundEngineLabel = document.getElementById('soundEngineLabel');
-    if (soundEngineLabel) soundEngineLabel.textContent = `${isWin ? 'WINDOWS' : 'MAC'} DESKTOP AUDIO ENGINE`;
+    if (soundEngineLabel) soundEngineLabel.textContent = `${isWin ? 'Windows' : 'Mac'} Desktop Audio Engine`;
     const uploadCardTitle = document.getElementById('uploadCardTitle');
     if (uploadCardTitle) uploadCardTitle.textContent = `Upload from Your ${shortDevice}`;
     const uploadCardDesc = document.getElementById('uploadCardDesc');
@@ -98,14 +106,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const importApplyLabel = document.querySelector('#importUrlForm .checkbox-group span');
     if (importApplyLabel) {
-      importApplyLabel.textContent = `⚡ Immediately apply to ${isWin ? 'Windows' : 'Mac'} live wallpaper once downloaded`;
+      importApplyLabel.textContent = `Immediately apply to ${isWin ? 'Windows' : 'Mac'} live wallpaper once downloaded`;
     }
 
     const guaranteeSpan = document.querySelector('.persistence-guarantee span');
     if (guaranteeSpan) {
-      guaranteeSpan.innerHTML = isWin
-        ? '<strong>Desktop Live Animation &amp; Lock Screen Sync:</strong> 1-click on any wallpaper card plays smooth hardware-decoded video directly behind your Windows desktop icons and syncs your Windows Lock Screen!'
-        : '<strong>Display &amp; Lock Screen Auto Animation:</strong> 1-click on any wallpaper card instantly sets and plays live animations on both your Mac Desktop Display and macOS Lock Screen. No permission prompts or clicking "allow" required!';
+      guaranteeSpan.textContent = isWin
+        ? 'Tip: Click any card below to apply immediately on Desktop & Lock Screen, or preview in 3D.'
+        : 'Tip: Click any card below to apply immediately on Desktop & Lock Screen, or preview in 3D.';
     }
 
     const infoModalTitle = document.getElementById('infoModalTitle');
@@ -115,25 +123,25 @@ document.addEventListener('DOMContentLoaded', () => {
       infoModalBody.innerHTML = `
         <p>This studio integrates directly with Windows 10/11 through a native WPF/MediaFoundation desktop host running behind your desktop icons.</p>
         <div>
-          <strong style="color: #fff;">🖥️ Behind Desktop Icons (WorkerW Layer):</strong>
+          <strong style="color: #fff;">Behind Desktop Icons (WorkerW Layer):</strong>
           <p style="margin-top: 4px;">
             Attaches hardware-accelerated video layers directly inside Windows Explorer's desktop background host (<code>WorkerW</code> / <code>Progman</code>) so your desktop icons, taskbar, and right-click menus stay 100% interactive.
           </p>
         </div>
         <div>
-          <strong style="color: #fff;">🔒 Windows Lock Screen Sync:</strong>
+          <strong style="color: #fff;">Windows Lock Screen Sync:</strong>
           <p style="margin-top: 4px;">
             Automatically extracts a crisp high-resolution frame and applies it to your Windows Lock Screen and static desktop backdrop via WinRT <code>LockScreen</code> APIs.
           </p>
         </div>
         <div>
-          <strong style="color: #fff;">⚡ Persistent Startup &amp; Audio Mixer:</strong>
+          <strong style="color: #fff;">Persistent Startup &amp; Audio Mixer:</strong>
           <p style="margin-top: 4px;">
             Registers a lightweight Windows Startup entry so your live wallpaper resumes cleanly even after closing your IDE or browser, and pauses audio automatically when you lock your PC (<code>Win+L</code>).
           </p>
         </div>
         <div>
-          <strong style="color: #fff;">💻 Terminal CLI Control:</strong>
+          <strong style="color: #fff;">Terminal CLI Control:</strong>
           <p style="margin-top: 4px;">You can also control the engine directly from PowerShell or Command Prompt:</p>
           <div class="code-box">
             # Set any video directly &amp; sync lock screen<br/>
@@ -143,6 +151,10 @@ document.addEventListener('DOMContentLoaded', () => {
             # Stop &amp; restore original desktop<br/>
             .\\bin\\win-live-wallpaper.exe stop
           </div>
+        </div>
+        <div class="modal-dev-box">
+          <strong>Developer</strong>
+          <p>Built by <strong>TheWH2</strong> (Chandan Kumar Thakur) &mdash; <a href="https://www.chandankumarthakur.com.np" target="_blank" rel="noopener noreferrer">chandankumarthakur.com.np</a> &middot; <a href="https://github.com/thewh2/LiveWP" target="_blank" rel="noopener noreferrer">github.com/thewh2/LiveWP</a></p>
         </div>
       `;
     }
@@ -203,11 +215,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (json.success && Array.isArray(json.data)) {
         sounds = json.data;
         if (soundscapeSelect) {
-          soundscapeSelect.innerHTML = '<option value="none">🎬 Wallpaper Built-in Sound</option>';
+          soundscapeSelect.innerHTML = '<option value="none">Wallpaper Built-in Sound</option>';
           sounds.forEach(s => {
             const opt = document.createElement('option');
             opt.value = s.id;
-            opt.textContent = `🎵 ${s.title} (${s.category})`;
+            opt.textContent = `${s.title} (${s.category})`;
             soundscapeSelect.appendChild(opt);
           });
         }
@@ -264,53 +276,50 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isAllowedAndActive) {
       macBadge.innerHTML = `
         <span class="pulse-dot"></span>
-        <span>Auto Animation: Active</span>
+        <span>Engine Active</span>
       `;
-      macBadge.style.borderColor = 'rgba(16, 185, 129, 0.4)';
+      macBadge.style.borderColor = 'rgba(16, 185, 129, 0.28)';
       macBadge.style.color = '#34d399';
 
       if (lockscreenPill) {
         lockscreenPill.style.display = 'flex';
         if (isCustomLock && lockItem) {
           const shortTitle = lockItem.title.length > 20 ? lockItem.title.substring(0, 20) + '...' : lockItem.title;
-          lockscreenPill.innerHTML = `<span>🔒 Lock Screen: ${shortTitle}</span>`;
-          lockscreenPill.style.borderColor = 'rgba(14, 165, 233, 0.5)';
-          lockscreenPill.style.color = '#38bdf8';
+          lockscreenPill.textContent = `Lock Screen: ${shortTitle}`;
         } else {
-          lockscreenPill.innerHTML = isWindowsHost()
-            ? `<span>🔒 Lock Screen Sync &amp; Desktop Live Active</span>`
-            : `<span>🔒 Lock Screen &amp; Display Auto Animation Active</span>`;
-          lockscreenPill.style.borderColor = 'rgba(16, 185, 129, 0.35)';
-          lockscreenPill.style.color = '#34d399';
+          lockscreenPill.textContent = 'Lock Screen Synced';
         }
+        lockscreenPill.style.borderColor = '';
+        lockscreenPill.style.color = '';
       }
       if (activeAllowedStateEl) {
-        activeAllowedStateEl.textContent = 'Auto Playing: Display & Lock Screen';
+        activeAllowedStateEl.textContent = 'Display & Lock Screen Active';
         activeAllowedStateEl.style.color = '#34d399';
       }
       if (stopBtn) {
         stopBtn.innerHTML = `
           <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
           </svg>
           <span>Stop Wallpaper</span>
         `;
         stopBtn.className = 'btn btn-danger';
-        stopBtn.title = 'Stop live wallpaper and revert desktop & lock screen';
+        stopBtn.title = 'Stop live wallpaper and restore desktop & lock screen';
       }
     } else {
       macBadge.innerHTML = `
-        <span class="pulse-dot" style="background:#94a3b8; box-shadow:none; animation:none;"></span>
-        <span>Wallpaper: Stopped</span>
+        <span class="pulse-dot" style="background:#64748b;"></span>
+        <span>Engine Stopped</span>
       `;
-      macBadge.style.borderColor = 'rgba(148, 163, 184, 0.3)';
+      macBadge.style.borderColor = 'rgba(148, 163, 184, 0.22)';
       macBadge.style.color = '#94a3b8';
 
       if (lockscreenPill) {
         lockscreenPill.style.display = 'none';
       }
       if (activeAllowedStateEl) {
-        activeAllowedStateEl.textContent = 'Stopped (Click any wallpaper to auto-start)';
+        activeAllowedStateEl.textContent = 'Stopped';
         activeAllowedStateEl.style.color = '#94a3b8';
       }
       if (stopBtn) {
@@ -327,12 +336,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (persistPill) {
       if (isAllowedAndActive && macStatus.autostart) {
-        persistPill.innerHTML = isWindowsHost()
-          ? `<span>🔒 Persistent (Starts with Windows, runs without IDE)</span>`
-          : `<span>🔒 Persistent (Keeps running when VS Code is closed)</span>`;
+        persistPill.textContent = isWindowsHost() ? 'Starts with Windows' : 'Persistent LaunchAgent';
         persistPill.style.display = 'flex';
       } else if (isAllowedAndActive) {
-        persistPill.innerHTML = `<span>⚡ Process Active (Session mode)</span>`;
+        persistPill.textContent = 'Session Active';
         persistPill.style.display = 'flex';
       } else {
         persistPill.style.display = 'none';
@@ -351,23 +358,23 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (lockscreenBannerTag) {
           if (isCustomLock) {
-            lockscreenBannerTag.textContent = '🔒 DIFFERENT LOCK SCREEN ACTIVE';
-            lockscreenBannerTag.style.color = '#38bdf8';
+            lockscreenBannerTag.textContent = 'Custom Lock Screen';
+            lockscreenBannerTag.style.color = '#93c5fd';
           } else {
             lockscreenBannerTag.textContent = isWindowsHost()
-              ? '🔒 SYNCED TO WINDOWS LOCK SCREEN'
-              : '🔒 AUTO ANIMATED ON LOCK SCREEN';
-            lockscreenBannerTag.style.color = '#10b981';
+              ? 'Synced to Windows Lock Screen'
+              : 'Synced to macOS Lock Screen';
+            lockscreenBannerTag.style.color = '#34d399';
           }
         }
         if (lockscreenBannerNote) {
           const osWord = isWindowsHost() ? 'Windows' : 'macOS';
           if (isCustomLock) {
-            lockscreenBannerNote.textContent = `Active on ${osWord} Lock Screen (different from desktop)`;
+            lockscreenBannerNote.textContent = `Active on ${osWord} Lock Screen (separate from desktop)`;
           } else {
             lockscreenBannerNote.textContent = isWindowsHost()
-              ? '4K still frame synced on Windows Lock Screen • Live video on Desktop'
-              : 'Full 60 FPS animation active on lock screen & display';
+              ? 'Still frame synced on Lock Screen • Live video on Desktop'
+              : 'Live wallpaper synced across display & lock screen';
           }
         }
         if (syncLockScreenQuickBtn) {
@@ -382,8 +389,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isAllowedAndActive) {
         if (isCustomLock && lockItem) {
           const shortTitle = lockItem.title.length > 18 ? lockItem.title.substring(0, 18) + '...' : lockItem.title;
-          activeLockScreenEl.textContent = `🔒 ${shortTitle}`;
-          activeLockScreenEl.style.color = '#38bdf8';
+          activeLockScreenEl.textContent = shortTitle;
+          activeLockScreenEl.style.color = '#93c5fd';
         } else {
           activeLockScreenEl.textContent = localStudio ? (isWindowsHost() ? 'Synced' : 'Animated') : 'Apply on device';
           activeLockScreenEl.style.color = '#34d399';
@@ -395,8 +402,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (activePasswordProtectionEl) {
-      activePasswordProtectionEl.textContent = isAllowedAndActive ? '⚡ Hardware Smooth 4K' : 'Standby';
-      activePasswordProtectionEl.style.color = isAllowedAndActive ? '#34d399' : '#94a3b8';
+      activePasswordProtectionEl.textContent = isAllowedAndActive ? 'Hardware Smooth 4K' : 'Standby';
+      activePasswordProtectionEl.style.color = isAllowedAndActive ? '#e2e8f0' : '#94a3b8';
     }
 
     // Displays
@@ -425,13 +432,16 @@ document.addEventListener('DOMContentLoaded', () => {
       soundscapeSelect.value = activeSound ? activeSound.id : 'none';
     }
     if (macSoundIcon) {
-      macSoundIcon.textContent = isMuted ? '🔇' : '🔊';
+      macSoundIcon.innerHTML = isMuted
+        ? `<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" /></svg>`
+        : `<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>`;
+      macSoundIcon.style.color = isMuted ? '' : '#34d399';
     }
     if (macSoundStatusText) {
       const hostWord = isWindowsHost() ? 'PC' : 'Mac';
       if (isMuted) {
         macSoundStatusText.textContent = `Muted • Click to enable ${hostWord} sound`;
-        macSoundStatusText.style.color = '#94a3b8';
+        macSoundStatusText.style.color = '#9ca3af';
       } else {
         const sourceLabel = activeSound
           ? `Playing: ${activeSound.title}`
@@ -445,10 +455,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (macSoundToggleBtn) {
       if (isMuted) {
         macSoundToggleBtn.className = 'btn-sound-toggle';
-        macSoundToggleBtn.innerHTML = '<span>🔊 Turn Sound On</span>';
+        macSoundToggleBtn.textContent = 'Turn Sound On';
       } else {
         macSoundToggleBtn.className = 'btn-sound-toggle is-active';
-        macSoundToggleBtn.innerHTML = `<span>🔇 Mute ${isWindowsHost() ? 'PC' : 'Mac'}</span>`;
+        macSoundToggleBtn.textContent = `Mute ${isWindowsHost() ? 'PC' : 'Mac'}`;
       }
     }
     syncPreviewAudio();
@@ -462,10 +472,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if (previewSoundBtn) {
       if (previewSoundEnabled) {
         previewSoundBtn.className = 'btn-preview-sound is-on';
-        previewSoundBtn.innerHTML = '<span>🔊 Preview Sound On</span>';
+        previewSoundBtn.innerHTML = `
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <span>Preview Sound On</span>`;
       } else {
         previewSoundBtn.className = 'btn-preview-sound';
-        previewSoundBtn.innerHTML = '<span>🔇 Preview Muted</span>';
+        previewSoundBtn.innerHTML = `
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>
+          <span>Preview Muted</span>`;
       }
     }
 
@@ -501,46 +520,30 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeResolutionEl) activeResolutionEl.textContent = wp.resolution || '1080p FHD';
     if (activeLockScreenEl) {
       activeLockScreenEl.textContent = localStudio ? (isWindowsHost() ? 'Synced' : 'Animated') : 'Apply on device';
-      activeLockScreenEl.style.color = '#38bdf8';
+      activeLockScreenEl.style.color = '#93c5fd';
     }
     if (activePasswordProtectionEl) {
       activePasswordProtectionEl.textContent = wp.fps || 'Source frame rate';
-      activePasswordProtectionEl.style.color = '#34d399';
+      activePasswordProtectionEl.style.color = '#e2e8f0';
     }
 
     // Update 3D preview screen
     if (update3D && previewStage && wp.videoUrl) {
       previewStage.updateWallpaper(wp.videoUrl, wp.thumbUrl || null);
 
-      // Adjust glow light based on theme
-      if (wp.id.includes('krishna') || wp.id.includes('vishnu')) {
-        previewStage.setGlowColor(0x38bdf8); // Celestial Divine Blue
-      } else if (wp.id.includes('shiva') || wp.id.includes('shiv-')) {
-        previewStage.setGlowColor(0x6366f1); // Kailash Cosmic Indigo
-      } else if (wp.id.includes('durga')) {
-        previewStage.setGlowColor(0xf43f5e); // Divine Shakti Crimson
-      } else if (wp.id.includes('hanuman') || wp.id.includes('ganesha') || wp.id.includes('shri-ram') || wp.id.includes('lakshmi') || wp.id.includes('buddha') || wp.id.includes('saraswati')) {
-        previewStage.setGlowColor(0xf59e0b); // Sacred Saffron Gold
+      // Subtle display bounce glow tinted by wallpaper theme
+      if (wp.id.includes('iron-man') || wp.id.includes('spider') || wp.id.includes('sharingan') || wp.id.includes('tsukuyomi') || wp.id.includes('itachi') || wp.id.includes('akatsuki') || wp.id.includes('durga')) {
+        previewStage.setGlowColor(0xdc2626);
+      } else if (wp.id.includes('doctor-strange') || wp.id.includes('thanos') || wp.id.includes('jinwoo') || wp.id.includes('black-hole') || wp.id.includes('shiva') || wp.id.includes('shiv-')) {
+        previewStage.setGlowColor(0x6366f1);
+      } else if (wp.id.includes('hulk') || wp.id.includes('shisui') || wp.id.includes('lee') || wp.id.includes('nature')) {
+        previewStage.setGlowColor(0x10b981);
       } else if (wp.id.includes('inter-miami')) {
-        previewStage.setGlowColor(0xf472b6); // Miami Pink
-      } else if (wp.id.includes('argentina') || wp.id.includes('albiceleste')) {
-        previewStage.setGlowColor(0x38bdf8); // Argentina Sky Blue
-      } else if (wp.id.includes('messi') || wp.id.includes('world-cup')) {
-        previewStage.setGlowColor(0xffd700); // Golden World Champion
-      } else if (wp.id.includes('shisui') || wp.id.includes('lee') || wp.id.includes('nature')) {
-        previewStage.setGlowColor(0x10b981); // Emerald / Jade / Nature Green
-      } else if (wp.id.includes('kurama') || wp.id.includes('tanjiro')) {
-        previewStage.setGlowColor(0xff8800);
-      } else if (wp.id.includes('gojo') || wp.id.includes('ocean') || wp.id.includes('cyberpunk-city')) {
-        previewStage.setGlowColor(0x00e5ff);
-      } else if (wp.id.includes('jinwoo') || wp.id.includes('black-hole')) {
-        previewStage.setGlowColor(0x8b5cf6);
-      } else if (wp.id.includes('sharingan') || wp.id.includes('tsukuyomi') || wp.id.includes('itachi')) {
-        previewStage.setGlowColor(0xff2244);
-      } else if (wp.id.includes('akatsuki')) {
-        previewStage.setGlowColor(0xcc2233);
+        previewStage.setGlowColor(0xec4899);
+      } else if (wp.id.includes('messi') || wp.id.includes('world-cup') || wp.id.includes('hanuman') || wp.id.includes('ganesha') || wp.id.includes('shri-ram') || wp.id.includes('lakshmi') || wp.id.includes('buddha') || wp.id.includes('saraswati')) {
+        previewStage.setGlowColor(0xd97706);
       } else {
-        previewStage.setGlowColor(0x3388ff);
+        previewStage.setGlowColor(0x3b82f6);
       }
     }
 
@@ -567,7 +570,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isDesktopActive && isLockActive) {
       applyMainBtn.className = 'btn-apply-main is-active';
       applyMainBtn.innerHTML = `
-        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
         </svg>
         <span>Active on Desktop & Lock Screen</span>
@@ -575,26 +578,24 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       applyMainBtn.className = 'btn-apply-main';
       applyMainBtn.innerHTML = `
-        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
         </svg>
-        <span>⚡ Apply Both (Desktop + Lock Screen)</span>
+        <span>Apply Both (Desktop + Lock Screen)</span>
       `;
     }
 
     if (applyLockScreenBtn) {
       if (isLockActive) {
         applyLockScreenBtn.className = 'btn-sub-apply btn-sub-lockscreen is-active';
-        applyLockScreenBtn.innerHTML = `
-          <span>✓ Active on Lock Screen</span>
-        `;
+        applyLockScreenBtn.innerHTML = `<span>Lock Screen Active</span>`;
       } else {
         applyLockScreenBtn.className = 'btn-sub-apply btn-sub-lockscreen';
         applyLockScreenBtn.innerHTML = `
           <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
-          <span>🔒 Set Lock Screen Only</span>
+          <span>Lock Screen Only</span>
         `;
       }
     }
@@ -602,14 +603,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (applyDesktopBtn) {
       if (isDesktopActive) {
         applyDesktopBtn.className = 'btn-sub-apply btn-sub-desktop is-active';
-        applyDesktopBtn.innerHTML = `<span>✓ Active on Desktop</span>`;
+        applyDesktopBtn.innerHTML = `<span>Desktop Active</span>`;
       } else {
         applyDesktopBtn.className = 'btn-sub-apply btn-sub-desktop';
         applyDesktopBtn.innerHTML = `
           <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
           </svg>
-          <span>💻 Set Desktop Only</span>
+          <span>Desktop Only</span>
         `;
       }
     }
@@ -619,8 +620,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const cards = document.querySelectorAll('.wp-card');
     cards.forEach(c => {
       if (c.dataset.id === selectedWallpaper?.id) {
-        c.style.borderColor = 'var(--chakra-orange)';
-        c.style.boxShadow = '0 12px 30px rgba(255, 119, 0, 0.4)';
+        c.style.borderColor = 'var(--accent)';
+        c.style.boxShadow = '0 8px 24px rgba(59, 130, 246, 0.2)';
       } else {
         c.style.borderColor = '';
         c.style.boxShadow = '';
@@ -645,6 +646,8 @@ document.addEventListener('DOMContentLoaded', () => {
         return Boolean(wp.hasAudio);
       case 'naruto':
         return text.includes('naruto') || text.includes('uchiha') || text.includes('itachi') || text.includes('sasuke') || text.includes('akatsuki') || text.includes('kakashi') || text.includes('minato') || text.includes('madara') || text.includes('jiraiya') || text.includes('pain') || text.includes('shisui') || text.includes('rock lee') || text.includes('obito');
+      case 'avengers':
+        return text.includes('avengers') || text.includes('marvel') || text.includes('iron man') || text.includes('spider-man') || text.includes('spiderman') || text.includes('thor') || text.includes('captain america') || text.includes('hulk') || text.includes('black widow') || text.includes('doctor strange') || text.includes('thanos') || text.includes('miles morales') || text.includes('black panther');
       case 'messi':
         return text.includes('messi');
       case 'anime':
@@ -683,11 +686,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       let ribbonHtml = '';
       if (isBoth) {
-        ribbonHtml = '<div class="active-ribbon both-ribbon"><span>✓ DESKTOP & LOCK</span></div>';
+        ribbonHtml = '<div class="active-ribbon both-ribbon"><span>Active on Both</span></div>';
       } else if (isDesk) {
-        ribbonHtml = '<div class="active-ribbon desktop-ribbon"><span>💻 ON DESKTOP</span></div>';
+        ribbonHtml = '<div class="active-ribbon desktop-ribbon"><span>On Desktop</span></div>';
       } else if (isLock) {
-        ribbonHtml = '<div class="active-ribbon lockscreen-ribbon"><span>🔒 ON LOCK SCREEN</span></div>';
+        ribbonHtml = '<div class="active-ribbon lockscreen-ribbon"><span>On Lock Screen</span></div>';
       }
 
       card.innerHTML = `
@@ -698,7 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="card-badges">
             <span class="badge ${wp.resolution && wp.resolution.includes('4K') ? 'badge-4k' : ''}">${wp.resolution || '4K UHD'}</span>
             <span class="badge fps">${wp.fps || '60 FPS'}</span>
-            ${wp.hasAudio ? `<span class="badge badge-sound" title="${wp.soundName || 'Built-in Sound'}">🔊 ${wp.soundName || 'Sound'}</span>` : ''}
+            ${wp.hasAudio ? `<span class="badge badge-sound" title="${wp.soundName || 'Built-in Sound'}">${wp.soundName || 'With Sound'}</span>` : ''}
           </div>
         </div>
         <div class="card-content">
@@ -709,15 +712,12 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div class="card-actions">
             <button class="btn-card-apply" data-action="apply" data-id="${wp.id}" title="Apply to both Desktop and Lock Screen">
-              <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-              <span>${isBoth ? 'Active' : '⚡ Both'}</span>
+              <span>${isBoth ? 'Active' : 'Apply'}</span>
             </button>
-            <button class="btn-card-lockscreen ${wp.isLockScreenActive ? 'is-active' : ''}" data-action="lockscreen" data-id="${wp.id}" title="Set this wallpaper specifically for Lock Screen (Different from Desktop)">
-              <span>${wp.isLockScreenActive ? '🔒 Lock Active' : '🔒 Lock Screen'}</span>
+            <button class="btn-card-lockscreen ${wp.isLockScreenActive ? 'is-active' : ''}" data-action="lockscreen" data-id="${wp.id}" title="Set this wallpaper for Lock Screen only">
+              <span>${wp.isLockScreenActive ? 'Lock Active' : 'Lock Only'}</span>
             </button>
-            <button class="btn-card-preview" data-action="preview" data-id="${wp.id}">
+            <button class="btn-card-preview" data-action="preview" data-id="${wp.id}" title="Preview in 3D Stage">
               <span>3D</span>
             </button>
           </div>
@@ -770,7 +770,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Actions
   async function applyWallpaperToMac(id) {
     if (!localStudio) return downloadForScreen(wallpapers.find(wp => wp.id === id));
-    showToast('⚡ Auto-applying live animation to Display & Lock Screen...', 'info');
+    showToast('Applying live animation to Display & Lock Screen...', 'info');
     try {
       const res = await fetch('/api/set', {
         method: 'POST',
@@ -779,7 +779,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const json = await res.json();
       if (json.success) {
-        showToast('⚡ Auto Animation Active on Desktop Display & Lock Screen!', 'success');
+        showToast('Live wallpaper active on Desktop & Lock Screen.', 'success');
         await fetchStatus();
         await fetchWallpapers();
       } else {
@@ -802,7 +802,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (json.success) {
         const lockShortcut = isWindowsHost() ? 'Win+L' : 'Cmd+Ctrl+Q';
         const deviceWord = isWindowsHost() ? 'PC' : 'Mac';
-        showToast(`🔒 Lock Screen Updated! Lock ${deviceWord} (${lockShortcut}) to view.`, 'success');
+        showToast(`Lock Screen updated! Lock ${deviceWord} (${lockShortcut}) to view.`, 'success');
         await fetchStatus();
         await fetchWallpapers();
       } else {
@@ -814,7 +814,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function applyDesktopOnly(id) {
-    showToast('Applying live animation to Desktop display...', 'info');
+    showToast('Applying live wallpaper to Desktop display...', 'info');
     try {
       const res = await fetch('/api/set-desktop', {
         method: 'POST',
@@ -823,7 +823,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const json = await res.json();
       if (json.success) {
-        showToast('💻 Desktop Live Animation Active!', 'success');
+        showToast('Desktop live wallpaper active.', 'success');
         await fetchStatus();
         await fetchWallpapers();
       } else {
@@ -835,7 +835,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   async function syncLockScreenWithDesktop() {
-    showToast('Synchronizing Lock Screen with current Desktop live wallpaper...', 'info');
+    showToast('Synchronizing Lock Screen with current Desktop wallpaper...', 'info');
     try {
       const res = await fetch('/api/sync-lockscreen', {
         method: 'POST',
@@ -843,7 +843,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const json = await res.json();
       if (json.success) {
-        showToast('🔄 Lock Screen synchronized with desktop wallpaper frame!', 'success');
+        showToast('Lock Screen synchronized with desktop wallpaper frame.', 'success');
         await fetchStatus();
         await fetchWallpapers();
       } else {
@@ -854,21 +854,65 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function openStopConfirmModal() {
+    if (!stopConfirmModal) return;
+    if (stopModalDesc) {
+      const osName = isWindowsHost() ? 'Windows' : 'macOS';
+      stopModalDesc.textContent = `This will stop the live wallpaper engine and restore your original ${osName} desktop background and lock screen.`;
+    }
+    const activeWp = macStatus?.activeWallpaper || selectedWallpaper;
+    if (stopModalActivePreview) {
+      if (activeWp) {
+        if (stopModalThumb) {
+          stopModalThumb.src = activeWp.thumbUrl || `/wallpapers/${activeWp.thumbFile || 'naruto_sharingan_thumb.jpg'}`;
+        }
+        if (stopModalWallpaperTitle) {
+          stopModalWallpaperTitle.textContent = activeWp.title || 'Live Wallpaper';
+        }
+        stopModalActivePreview.style.display = 'flex';
+      } else {
+        stopModalActivePreview.style.display = 'none';
+      }
+    }
+    stopConfirmModal.classList.add('active');
+  }
+
+  function closeStopConfirmModal() {
+    if (stopConfirmModal) {
+      stopConfirmModal.classList.remove('active');
+    }
+  }
+
+  async function executeStopWallpaper() {
+    if (confirmStopBtn) {
+      confirmStopBtn.disabled = true;
+      confirmStopBtn.textContent = 'Stopping...';
+    }
+    try {
+      const res = await fetch('/api/stop', { method: 'POST' });
+      const json = await res.json();
+      if (json.success) {
+        closeStopConfirmModal();
+        showToast('Live wallpaper stopped. Original background restored.', 'info');
+        await fetchStatus();
+        await fetchWallpapers();
+      } else {
+        showToast(json.error || 'Failed to stop wallpaper', 'error');
+      }
+    } catch (err) {
+      showToast('Error stopping wallpaper: ' + err.message, 'error');
+    } finally {
+      if (confirmStopBtn) {
+        confirmStopBtn.disabled = false;
+        confirmStopBtn.textContent = 'Stop Wallpaper';
+      }
+    }
+  }
+
   async function toggleOrStopWallpaper() {
     const isCurrentlyActive = Boolean(macStatus?.running);
     if (isCurrentlyActive) {
-      if (!confirm('Stop live animation and restore your original desktop background?')) return;
-      try {
-        const res = await fetch('/api/stop', { method: 'POST' });
-        const json = await res.json();
-        if (json.success) {
-          showToast('Live wallpaper stopped. Reverted to standard background.', 'info');
-          await fetchStatus();
-          await fetchWallpapers();
-        }
-      } catch (err) {
-        showToast('Error stopping wallpaper: ' + err.message, 'error');
-      }
+      openStopConfirmModal();
     } else {
       // Re-start
       try {
@@ -879,7 +923,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const json = await res.json();
         if (json.success) {
-          showToast('⚡ Live Animation Active on Desktop and Lock Screen!', 'success');
+          showToast('Live wallpaper active on Desktop & Lock Screen.', 'success');
           await fetchStatus();
           await fetchWallpapers();
         } else {
@@ -1023,7 +1067,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (autoRotateBtn && previewStage) {
     autoRotateBtn.addEventListener('click', () => {
       const isRot = previewStage.toggleAutoRotate();
-      autoRotateBtn.style.color = isRot ? 'var(--chakra-orange)' : '';
+      autoRotateBtn.style.color = isRot ? 'var(--accent)' : '';
     });
   }
 
@@ -1052,7 +1096,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const applyCheck = document.getElementById('importApplyCheck');
 
       const url = urlInput.value.trim();
-      const title = titleInput.value.trim() || 'Custom Naruto Live Wallpaper';
+      const title = titleInput.value.trim() || 'Custom Live Wallpaper';
       const applyImmediately = localStudio && (applyCheck?.checked ?? true);
 
       if (!url) return;
@@ -1177,6 +1221,22 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => toast.remove(), 300);
     }, 4000);
   }
+
+  // Custom Stop Confirmation Modal
+  if (cancelStopBtn) cancelStopBtn.addEventListener('click', closeStopConfirmModal);
+  if (closeStopModalBtn) closeStopModalBtn.addEventListener('click', closeStopConfirmModal);
+  if (confirmStopBtn) confirmStopBtn.addEventListener('click', executeStopWallpaper);
+  if (stopConfirmModal) {
+    stopConfirmModal.addEventListener('click', (e) => {
+      if (e.target === stopConfirmModal) closeStopConfirmModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeStopConfirmModal();
+      if (infoModal) infoModal.classList.remove('active');
+    }
+  });
 
   // Persistence Info Modal
   const infoModal = document.getElementById('infoModal');
