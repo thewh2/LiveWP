@@ -984,5 +984,72 @@
     "hasAudio": false,
     "isPreset": true,
     "sourceUrl": "https://motionbgs.com/iron-man-against-hulk"
+  },
+  {
+    "id": "spider-man-black-web-4k",
+    "title": "Spider-Man - Symbiote Black Web",
+    "subtitle": "4K Ultra HD • Dark Symbiote Suit & Neon Webbing Aura",
+    "category": "Avengers",
+    "tags": [
+      "Avengers",
+      "Spider-Man",
+      "Symbiote",
+      "Marvel",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/8600/spider-man-black-web.3840x2160.mp4",
+    "videoFile": "spider_man_black_web_4k.mp4",
+    "thumbFile": "spider_man_black_web_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "8s Loop",
+    "fps": "60 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/spider-man-black-web"
+  },
+  {
+    "id": "spider-man-at-sunset-4k",
+    "title": "Spider-Man - Rooftop Sunset Skyline",
+    "subtitle": "4K Ultra HD • Golden Hour Cityscape & Dynamic Wind",
+    "category": "Avengers",
+    "tags": [
+      "Avengers",
+      "Spider-Man",
+      "Peter Parker",
+      "Marvel",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/9917/spider-man-at-sunset.3840x2160.mp4",
+    "videoFile": "spider_man_at_sunset_4k.mp4",
+    "thumbFile": "spider_man_at_sunset_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "12s Loop",
+    "fps": "60 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/spider-man-at-sunset"
+  },
+  {
+    "id": "miles-morales-multiverse-4k",
+    "title": "Spider-Man - Miles Morales Multiverse",
+    "subtitle": "4K Ultra HD • Into the Spider-Verse Chromatic Leap",
+    "category": "Avengers",
+    "tags": [
+      "Avengers",
+      "Spider-Man",
+      "Miles Morales",
+      "Multiverse",
+      "Marvel",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/2001/miles-morales-in-multiverse.3840x2160.mp4",
+    "videoFile": "miles_morales_multiverse_4k.mp4",
+    "thumbFile": "miles_morales_multiverse_4k_thumb.jpg",
+    "resolution": "3840x2176 (4K UHD)",
+    "duration": "9s Loop",
+    "fps": "60 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/miles-morales-in-multiverse"
   }
 ]
