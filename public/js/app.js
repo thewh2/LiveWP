@@ -532,11 +532,11 @@ document.addEventListener('DOMContentLoaded', () => {
       previewStage.updateWallpaper(wp.videoUrl, wp.thumbUrl || null);
 
       // Subtle display bounce glow tinted by wallpaper theme
-      if (wp.id.includes('iron-man') || wp.id.includes('spider') || wp.id.includes('sharingan') || wp.id.includes('tsukuyomi') || wp.id.includes('itachi') || wp.id.includes('akatsuki') || wp.id.includes('durga')) {
+      if (wp.id.includes('iron-man') || wp.id.includes('spider') || wp.id.includes('miles-morales') || wp.id.includes('sharingan') || wp.id.includes('tsukuyomi') || wp.id.includes('itachi') || wp.id.includes('akatsuki') || wp.id.includes('durga')) {
         previewStage.setGlowColor(0xdc2626);
-      } else if (wp.id.includes('doctor-strange') || wp.id.includes('thanos') || wp.id.includes('jinwoo') || wp.id.includes('black-hole') || wp.id.includes('shiva') || wp.id.includes('shiv-')) {
+      } else if (wp.id.includes('doctor-strange') || wp.id.includes('thanos') || wp.id.includes('jinwoo') || wp.id.includes('black-hole') || wp.id.includes('shiva') || wp.id.includes('shiv-') || wp.id.includes('neural')) {
         previewStage.setGlowColor(0x6366f1);
-      } else if (wp.id.includes('hulk') || wp.id.includes('shisui') || wp.id.includes('lee') || wp.id.includes('nature')) {
+      } else if (wp.id.includes('hulk') || wp.id.includes('matrix') || wp.id.includes('dark-coding') || wp.id.includes('hacker') || wp.id.includes('shisui') || wp.id.includes('lee') || wp.id.includes('nature')) {
         previewStage.setGlowColor(0x10b981);
       } else if (wp.id.includes('inter-miami')) {
         previewStage.setGlowColor(0xec4899);
@@ -654,6 +654,8 @@ document.addEventListener('DOMContentLoaded', () => {
         return Boolean(wp.hasAudio && !text.includes('ocean') && !text.includes('nature') && !text.includes('black hole') && !text.includes('mclaren') && !text.includes('cyberpunk')) || text.includes('goku') || text.includes('gojo') || text.includes('tanjiro') || text.includes('tengen') || text.includes('jinwoo') || text.includes('demon slayer') || text.includes('dragon ball') || text.includes('jujutsu') || text.includes('solo leveling');
       case 'nature':
         return text.includes('rain') || text.includes('ocean') || text.includes('nature') || text.includes('forest') || text.includes('waterfall');
+      case 'tech':
+        return wp.category === 'Tech & Cyber' || text.includes('hacker') || text.includes('coding') || text.includes('matrix') || text.includes('circuit') || text.includes('cpu technology') || text.includes('neural network') || text.includes('cybersecurity') || text.includes('binary') || text.includes('mr. robot');
       case 'cyberpunk':
         return text.includes('cyberpunk') || text.includes('black hole') || text.includes('cosmic') || text.includes('space');
       default:

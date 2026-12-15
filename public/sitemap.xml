@@ -31,6 +31,14 @@
       <image:loc>http://localhost:4242/wallpapers/krishna_sudarshana_chakra_illustrated_thumb.jpg</image:loc>
       <image:title>LiveWP - Lord Krishna Sudarshana Chakra Live Wallpaper</image:title>
     </image:image>
+    <image:image>
+      <image:loc>http://localhost:4242/wallpapers/mr_robot_hidden_identity_4k_thumb.jpg</image:loc>
+      <image:title>LiveWP - Mr. Robot Hidden Identity Cybersecurity 4K Live Wallpaper</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>http://localhost:4242/wallpapers/cpu_technology_4k_thumb.jpg</image:loc>
+      <image:title>LiveWP - Silicon Core CPU Technology 4K Live Wallpaper</image:title>
+    </image:image>
   </url>
   <url>
     <loc>http://localhost:4242/site.webmanifest</loc>
