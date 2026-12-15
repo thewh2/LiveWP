@@ -3,6 +3,7 @@ const { promisify } = require('util');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
+const { isFragmentedMp4, defragmentMp4File } = require('./mp4-defragment');
 
 const execFileAsync = promisify(execFile);
 
@@ -479,6 +480,10 @@ const wallpaperService = {
       throw new Error('Failed to download video from URL or file is corrupt/empty');
     }
 
+    try {
+      if (isFragmentedMp4(videoPath)) defragmentMp4File(videoPath);
+    } catch (e) {}
+
     const meta = await probeMediaMetadata(videoPath);
     await generateThumbnail(videoPath, thumbPath);
 
@@ -518,6 +523,10 @@ const wallpaperService = {
     const thumbPath = path.join(WALLPAPERS_DIR, thumbFile);
 
     fs.renameSync(file.path, videoPath);
+
+    try {
+      if (ext === '.mp4' && isFragmentedMp4(videoPath)) defragmentMp4File(videoPath);
+    } catch (e) {}
 
     await generateThumbnail(videoPath, thumbPath);
     const meta = await probeMediaMetadata(videoPath);
