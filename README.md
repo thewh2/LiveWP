@@ -1,6 +1,8 @@
 # LiveWP — Cross-Platform 3D Live Wallpaper Studio
 
-A local-first **3D Live Wallpaper Studio & Native Desktop Engine** for **Windows 10/11** and **macOS**, featuring a real-time **Three.js 3D preview stage**, **50 curated 4K & HD live video wallpapers**, **10 ambient soundscapes**, and direct OS desktop & lock-screen integration.
+> **Developed & Authored by [TheWH2](https://github.com/thewh2) (Chandan Kumar Thakur)** • Live Demo: [wh2-livewp.netlify.app](https://wh2-livewp.netlify.app)
+
+A local-first **3D Live Wallpaper Studio & Native Desktop Engine** for **Windows 10/11** and **macOS**, featuring a real-time **Three.js 3D preview stage**, **66 curated 4K & HD live video wallpapers**, **10 ambient soundscapes**, and direct OS desktop & lock-screen integration.
 
 ---
 
@@ -104,6 +106,10 @@ npm run build:engine:win
 
 ```text
 LiveWP/
+├── AUTHORS.md                          # Developer & authorship attribution (TheWH2)
+├── LICENSE                             # MIT License (Copyright 2026 TheWH2)
+├── netlify.toml                        # Static CDN deployment config
+├── package.json                        # App scripts & author metadata (TheWH2)
 ├── bin/
 │   ├── win-live-wallpaper.exe          # Windows CLI controller
 │   ├── win-live-wallpaper-daemon.exe   # Windows background desktop engine
@@ -117,6 +123,7 @@ LiveWP/
 │   ├── sounds/                         # 10 ambient MP3 soundscapes + sounds.json
 │   └── wallpapers/                     # 66 curated video wallpapers, thumbnails & metadata.json
 ├── scripts/
+│   ├── build.js                        # Static bundle & catalog verification build script
 │   ├── build-win.ps1                   # Windows .NET Framework csc.exe build script
 │   ├── start.ps1 / start.bat           # Windows launcher
 │   ├── stop.ps1 / stop.bat             # Windows stop & cleanup
@@ -129,3 +136,13 @@ LiveWP/
     ├── windows/WinLiveWallpaper.cs     # Windows desktop & lock-screen native host
     └── swift/MacLiveWallpaper.swift    # macOS desktop & lock-screen native daemon
 ```
+
+---
+
+## Developer & Author
+
+- **Developer / Author:** **TheWH2** (Chandan Kumar Thakur)
+- **GitHub:** [github.com/thewh2](https://github.com/thewh2)
+- **Repository:** [github.com/thewh2/LiveWP](https://github.com/thewh2/LiveWP)
+- **Portfolio:** [chandankumarthakur.com.np](https://www.chandankumarthakur.com.np)
+- **Live Gallery:** [wh2-livewp.netlify.app](https://wh2-livewp.netlify.app)

@@ -1,7 +1,30 @@
 {
   "name": "lifexp-3d-live-wallpaper",
   "version": "1.0.0",
-  "description": "3D Live Wallpaper Studio directly connected to macOS with persistent LaunchAgent engine",
+  "description": "LiveWP 3D Live Wallpaper Studio for Windows & macOS — Developed & Authored by TheWH2",
+  "author": {
+    "name": "TheWH2 (Chandan Kumar Thakur)",
+    "email": "chandanthakur.nep@gmail.com",
+    "url": "https://github.com/thewh2"
+  },
+  "homepage": "https://wh2-livewp.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thewh2/LiveWP.git"
+  },
+  "bugs": {
+    "url": "https://github.com/thewh2/LiveWP/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "livewp",
+    "live-wallpaper",
+    "3d-wallpaper",
+    "windows",
+    "macos",
+    "threejs",
+    "thewh2"
+  ],
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",

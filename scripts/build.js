@@ -1,3 +1,4 @@
+// LiveWP — Developed & Authored by TheWH2 (https://github.com/thewh2)
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');

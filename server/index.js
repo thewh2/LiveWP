@@ -1,3 +1,4 @@
+// LiveWP — Developed & Authored by TheWH2 (https://github.com/thewh2)
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
