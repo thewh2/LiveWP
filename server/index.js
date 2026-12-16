@@ -202,7 +202,7 @@ const server = app.listen(PORT, async () => {
     await wallpaperService.ensureEngine().catch(() => {});
   }
   console.log(`\n======================================================`);
-  console.log(`  🌟 LiveXP 3D Live Wallpaper Studio & ${OS_LABEL} Engine`);
+  console.log(`  🌟 TheWH2 | LiveWP 3D Live Wallpaper Studio (${OS_LABEL} Engine)`);
   console.log(IS_WIN
     ? `  🔗 Connected to Windows Native WorkerW / WPF Engine`
     : `  🔗 Connected to macOS Native AVPlayer Subsystem`);
@@ -215,7 +215,7 @@ const server = app.listen(PORT, async () => {
 
 server.on('error', (err) => {
   if (err && err.code === 'EADDRINUSE') {
-    console.log(`\nLiveXP Studio is already running on http://localhost:${PORT}.`);
+    console.log(`\nTheWH2 | LiveWP Studio is already running on http://localhost:${PORT}.`);
     console.log(`Open http://localhost:${PORT} in your browser, or stop the existing Node process before restarting.`);
     process.exit(0);
   }

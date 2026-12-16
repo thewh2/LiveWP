@@ -3,7 +3,7 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 
-Write-Host "=== LiveXP 3D Live Wallpaper Studio for Windows ==="
+Write-Host "=== TheWH2 | LiveWP 3D Live Wallpaper Studio for Windows ==="
 
 $Src = Join-Path $Root "src\windows\WinLiveWallpaper.cs"
 $CliExe = Join-Path $Root "bin\win-live-wallpaper.exe"
@@ -22,6 +22,6 @@ if (-not (Test-Path (Join-Path $Root "node_modules"))) {
     npm install
 }
 
-Write-Host "Starting LiveXP Studio at http://localhost:4242..."
+Write-Host "Starting TheWH2 | LiveWP Studio at http://localhost:4242..."
 Start-Process "http://localhost:4242"
 node server/index.js

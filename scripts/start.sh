@@ -4,7 +4,7 @@ set -e
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )/.." && pwd )"
 cd "$DIR"
 
-echo "=== LiveXP 3D Live Wallpaper Studio for macOS ==="
+echo "=== TheWH2 | LiveWP 3D Live Wallpaper Studio for macOS ==="
 
 # 1. Compile native Swift engine if not present or updated
 if [ ! -f "bin/mac-live-wallpaper" ] || [ "src/swift/MacLiveWallpaper.swift" -nt "bin/mac-live-wallpaper" ]; then
@@ -20,6 +20,6 @@ if [ ! -d "node_modules" ]; then
 fi
 
 # 3. Start server
-echo "🚀 Starting LiveXP Studio at http://localhost:4242..."
+echo "🚀 Starting TheWH2 | LiveWP Studio at http://localhost:4242..."
 open "http://localhost:4242" 2>/dev/null || true
 node server/index.js

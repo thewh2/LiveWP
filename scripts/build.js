@@ -98,13 +98,13 @@ function runBuild() {
   }
 
   console.log(
-    `[LiveWP build] OK: ${wallpaperCount} wallpapers, ${soundCount} soundscapes, ${JS_SYNTAX_TARGETS.length} JS modules verified (publish dir: public/)`
+    `[TheWH2 | LiveWP build] OK: ${wallpaperCount} wallpapers, ${soundCount} soundscapes, ${JS_SYNTAX_TARGETS.length} JS modules verified (publish dir: public/)`
   );
 }
 
 try {
   runBuild();
 } catch (err) {
-  console.error(`[LiveWP build] FAILED: ${err.message}`);
+  console.error(`[TheWH2 | LiveWP build] FAILED: ${err.message}`);
   process.exit(1);
 }
