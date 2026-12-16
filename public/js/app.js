@@ -586,13 +586,13 @@ document.addEventListener('DOMContentLoaded', () => {
       previewStage.updateWallpaper(wp.videoUrl, wp.thumbUrl || null);
 
       // Subtle display bounce glow tinted by wallpaper theme
-      if (wp.id.includes('iron-man') || wp.id.includes('spider') || wp.id.includes('deadpool') || wp.id.includes('f1-red-bull') || wp.id.includes('free-fire') || wp.id.includes('itachi') || wp.id.includes('durga')) {
+      if (wp.id.includes('iron-man') || wp.id.includes('spider') || wp.id.includes('deadpool') || wp.id.includes('f1-red-bull') || wp.id.includes('free-fire') || wp.id.includes('itachi') || wp.id.includes('durga') || wp.id.includes('femme-soule') || wp.id.includes('yor-forger')) {
         previewStage.setGlowColor(0xdc2626);
-      } else if (wp.id.includes('doctor-strange') || wp.id.includes('thanos') || wp.id.includes('jinwoo') || wp.id.includes('black-hole') || wp.id.includes('shiva') || wp.id.includes('shiv-') || wp.id.includes('pain') || wp.id.includes('jokers') || wp.id.includes('black-skull') || wp.id.includes('raiden') || wp.id.includes('marin-dark') || wp.id.includes('dark-elf') || wp.id.includes('valorant') || wp.id.includes('velina')) {
+      } else if (wp.id.includes('doctor-strange') || wp.id.includes('thanos') || wp.id.includes('jinwoo') || wp.id.includes('black-hole') || wp.id.includes('shiva') || wp.id.includes('shiv-') || wp.id.includes('pain') || wp.id.includes('jokers') || wp.id.includes('black-skull') || wp.id.includes('raiden') || wp.id.includes('marin-dark') || wp.id.includes('dark-elf') || wp.id.includes('valorant') || wp.id.includes('velina') || wp.id.includes('kda-ahri') || wp.id.includes('coven-ahri')) {
         previewStage.setGlowColor(0x6366f1);
       } else if (wp.id.includes('hulk') || wp.id.includes('dr-doom') || wp.id.includes('doctor-doom') || wp.id.includes('dark-coding') || wp.id.includes('hacker') || wp.id.includes('nature') || wp.id.includes('lake-near-forest')) {
         previewStage.setGlowColor(0x10b981);
-      } else if (wp.id.includes('heart') || wp.id.includes('neon-love') || wp.id.includes('katana-pinky') || wp.id.includes('gta-6') || wp.id.includes('pubg')) {
+      } else if (wp.id.includes('heart') || wp.id.includes('neon-love') || wp.id.includes('katana-pinky') || wp.id.includes('gta-6') || wp.id.includes('pubg') || wp.id.includes('evelynn')) {
         previewStage.setGlowColor(0xec4899);
       } else if (wp.id.includes('messi') || wp.id.includes('world-cup') || wp.id.includes('neymar') || wp.id.includes('cs2') || wp.id.includes('hanuman') || wp.id.includes('ganesha') || wp.id.includes('shri-ram') || wp.id.includes('lakshmi') || wp.id.includes('buddha') || wp.id.includes('jesus') || wp.id.includes('kaaba') || wp.id.includes('saraswati')) {
         previewStage.setGlowColor(0xd97706);
