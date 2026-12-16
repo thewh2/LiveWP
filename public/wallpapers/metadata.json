@@ -1,45 +1,5 @@
 [
   {
-    "id": "naruto-sharingan",
-    "file": "naruto_sharingan.mp4",
-    "title": "Naruto & Itachi - Mangekyo Sharingan Awakening",
-    "subtitle": "Classic Masterpiece • Glowing Crimson Eye & Rotating Tomoe",
-    "category": "Mangekyo Sharingan",
-    "tags": [
-      "Sharingan",
-      "Uchiha",
-      "Mangekyo",
-      "Awakening",
-      "Original"
-    ],
-    "resolution": "1920x1080 (Retina Enhanced)",
-    "fps": "60 FPS",
-    "duration": "31s Seamless Loop",
-    "isPreset": true,
-    "videoFile": "naruto_sharingan.mp4",
-    "thumbFile": "naruto_sharingan_thumb.jpg"
-  },
-  {
-    "id": "sasuke-sharingan-eye-4k",
-    "file": "sasuke_sharingan_eye_4k.mp4",
-    "title": "Sasuke Uchiha - Eternal Mangekyo Eye Awakening",
-    "subtitle": "4K Ultra HD • Glowing Crimson Tomoe & Ocular Iris",
-    "category": "Mangekyo Sharingan",
-    "tags": [
-      "Sasuke",
-      "Sharingan",
-      "Eye",
-      "Mangekyo",
-      "4K UHD"
-    ],
-    "resolution": "3840x2160 (4K UHD)",
-    "fps": "60 FPS",
-    "duration": "Seamless Loop",
-    "isPreset": true,
-    "videoFile": "sasuke_sharingan_eye_4k.mp4",
-    "thumbFile": "sasuke_sharingan_eye_4k_thumb.jpg"
-  },
-  {
     "id": "pain-rinnegan-pulse-4k",
     "file": "pain_rinnegan_pulse_4k.mp4",
     "title": "Pain Nagato - Six Paths Rinnegan Divine Eye",
@@ -58,66 +18,6 @@
     "isPreset": true,
     "videoFile": "pain_rinnegan_pulse_4k.mp4",
     "thumbFile": "pain_rinnegan_pulse_4k_thumb.jpg"
-  },
-  {
-    "id": "naruto-restful-4k",
-    "file": "naruto_restful_4k.mp4",
-    "title": "Naruto Uzumaki - Restful Thoughts over Konoha",
-    "subtitle": "4K Ultra HD • Official Cinematic Artwork",
-    "category": "Naruto Shippuden",
-    "tags": [
-      "Naruto",
-      "Konoha",
-      "Hokage",
-      "4K Ultra HD"
-    ],
-    "resolution": "3840x2160 (4K UHD)",
-    "fps": "60 FPS",
-    "duration": "Seamless Loop",
-    "isPreset": true,
-    "videoFile": "naruto_restful_4k.mp4",
-    "thumbFile": "naruto_restful_4k_thumb.jpg"
-  },
-  {
-    "id": "itachi-akatsuki-moon-4k",
-    "file": "itachi_akatsuki_moon_4k.mp4",
-    "title": "Itachi Uchiha - Akatsuki Crimson Blood Moon",
-    "subtitle": "4K Ultra HD • Swirling Crows & Red Moon",
-    "category": "Akatsuki",
-    "tags": [
-      "Itachi",
-      "Akatsuki",
-      "Blood Moon",
-      "Crow Genjutsu",
-      "4K UHD"
-    ],
-    "resolution": "3840x2160 (4K UHD)",
-    "fps": "60 FPS",
-    "duration": "Seamless Loop",
-    "isPreset": true,
-    "videoFile": "itachi_akatsuki_moon_4k.mp4",
-    "thumbFile": "itachi_akatsuki_moon_4k_thumb.jpg"
-  },
-  {
-    "id": "minato-yellow-flash-4k",
-    "file": "minato_yellow_flash_4k.mp4",
-    "url": "https://motionbgs.com/media/1280/ninja-minato-namikaze.3840x2160.mp4",
-    "title": "Minato Namikaze - Yellow Flash of the Leaf",
-    "subtitle": "4K Ultra HD • Flying Raijin Space-Time Jutsu",
-    "category": "Fourth Hokage",
-    "tags": [
-      "Minato",
-      "Hokage",
-      "Yellow Flash",
-      "Flying Raijin",
-      "4K UHD"
-    ],
-    "resolution": "3840x2160 (4K UHD)",
-    "fps": "60 FPS",
-    "duration": "Seamless Loop",
-    "isPreset": true,
-    "videoFile": "minato_yellow_flash_4k.mp4",
-    "thumbFile": "minato_yellow_flash_4k_thumb.jpg"
   },
   {
     "id": "kakashi-hatake-4k",
@@ -139,27 +39,6 @@
     "isPreset": true,
     "videoFile": "kakashi_hatake_4k.mp4",
     "thumbFile": "kakashi_hatake_4k_thumb.jpg"
-  },
-  {
-    "id": "madara-sphere-4k",
-    "file": "madara_sphere_4k.mp4",
-    "url": "https://motionbgs.com/media/1062/madara-uchiha-around-red-sphere.3840x2160.mp4",
-    "title": "Madara Uchiha - Truth Seeking Orbs & Crimson Sphere",
-    "subtitle": "4K Ultra HD • Six Paths Power & Cosmic Aura",
-    "category": "Uchiha Clan",
-    "tags": [
-      "Madara",
-      "Six Paths",
-      "Truth Seeking",
-      "Cosmic",
-      "4K UHD"
-    ],
-    "resolution": "3840x2160 (4K UHD)",
-    "fps": "60 FPS",
-    "duration": "Seamless Loop",
-    "isPreset": true,
-    "videoFile": "madara_sphere_4k.mp4",
-    "thumbFile": "madara_sphere_4k_thumb.jpg"
   },
   {
     "id": "naruto-sage-portrait-4k",
@@ -186,8 +65,9 @@
     "id": "messi-world-cup-trophy-4k",
     "title": "Lionel Messi - World Cup 2022 Champion of the World",
     "subtitle": "4K Ultra HD • Golden Trophy Kiss & World Champion Glory",
-    "category": "Lionel Messi",
+    "category": "Sports",
     "tags": [
+      "Sports",
       "Messi",
       "GOAT",
       "World Cup",
@@ -204,32 +84,12 @@
     "isPreset": true
   },
   {
-    "id": "messi-inter-miami-4k",
-    "title": "Lionel Messi - Inter Miami Pink Dynasty",
-    "subtitle": "4K Ultra HD • MLS Magic & Iconic Inter Miami Kit",
-    "category": "Lionel Messi",
-    "tags": [
-      "Messi",
-      "Inter Miami",
-      "MLS",
-      "Pink Jersey",
-      "Legend",
-      "4K UHD"
-    ],
-    "url": "https://motionbgs.com/media/3246/messi-in-inter-miami.3840x2160.mp4",
-    "videoFile": "messi_inter_miami_4k.mp4",
-    "thumbFile": "messi_inter_miami_4k_thumb.jpg",
-    "resolution": "3840x2160 (4K UHD)",
-    "duration": "12s Loop",
-    "fps": "30 FPS",
-    "isPreset": true
-  },
-  {
     "id": "messi-argentina-albiceleste-4k",
     "title": "Lionel Messi - Albiceleste Pride & Argentina #10",
     "subtitle": "4K Ultra HD • Three Stars & National Glory",
-    "category": "Lionel Messi",
+    "category": "Sports",
     "tags": [
+      "Sports",
       "Messi",
       "Argentina",
       "Albiceleste",
@@ -249,8 +109,9 @@
     "id": "messi-undisputed-goat-4k",
     "title": "Lionel Messi - The Undisputed GOAT",
     "subtitle": "4K Ultra HD • Football Royalty & Golden Aura",
-    "category": "Lionel Messi",
+    "category": "Sports",
     "tags": [
+      "Sports",
       "Messi",
       "GOAT",
       "Football",
@@ -270,8 +131,9 @@
     "id": "messi-football-legend-hd",
     "title": "Lionel Messi - Eternal Football Masterclass",
     "subtitle": "1080p FHD • Dribble Wizard & Iconic Celebrations",
-    "category": "Lionel Messi",
+    "category": "Sports",
     "tags": [
+      "Sports",
       "Messi",
       "Masterclass",
       "Dribbling",
@@ -290,8 +152,9 @@
     "id": "messi-fifa-the-best-hd",
     "title": "Lionel Messi - The Best & 8th Ballon d'Or Era",
     "subtitle": "1080p FHD • FIFA World Player of the Year",
-    "category": "Lionel Messi",
+    "category": "Sports",
     "tags": [
+      "Sports",
       "Messi",
       "Ballon d'Or",
       "The Best",
@@ -303,27 +166,6 @@
     "thumbFile": "messi_fifa_the_best_hd_thumb.jpg",
     "resolution": "1920x1080",
     "duration": "27s Loop",
-    "fps": "30 FPS",
-    "isPreset": true
-  },
-  {
-    "id": "shisui-susanoo-4k",
-    "title": "Shisui Uchiha - Jade Susanoo Awakening",
-    "subtitle": "4K Ultra HD • Body Flicker God & Emerald Susanoo Armor",
-    "category": "Mangekyo Sharingan",
-    "tags": [
-      "Shisui",
-      "Susanoo",
-      "Uchiha",
-      "Mangekyo",
-      "Emerald",
-      "4K UHD"
-    ],
-    "url": "https://motionbgs.com/media/8921/shisui-uchiha-susanoo-rise.3840x2160.mp4",
-    "videoFile": "shisui_susanoo_4k.mp4",
-    "thumbFile": "shisui_susanoo_4k_thumb.jpg",
-    "resolution": "3840x2160 (4K UHD)",
-    "duration": "17s Loop",
     "fps": "30 FPS",
     "isPreset": true
   },
@@ -371,29 +213,6 @@
     "fps": "24 FPS",
     "hasAudio": true,
     "soundName": "Power Aura Wind",
-    "isPreset": true
-  },
-  {
-    "id": "gojo-six-eyes-4k",
-    "title": "Gojo Satoru - Six Eyes Limitless Domain",
-    "subtitle": "4K Ultra HD • With Ethereal Cosmic Sound",
-    "category": "Jujutsu Kaisen",
-    "tags": [
-      "Gojo",
-      "Jujutsu Kaisen",
-      "Six Eyes",
-      "Anime",
-      "Sound",
-      "4K UHD"
-    ],
-    "url": "https://motionbgs.com/media/147/gojo-satoru-six-eyes.3840x2160.mp4",
-    "videoFile": "gojo_six_eyes_4k.mp4",
-    "thumbFile": "gojo_six_eyes_4k_thumb.jpg",
-    "resolution": "3840x2160 (4K UHD)",
-    "duration": "8s Loop",
-    "fps": "60 FPS",
-    "hasAudio": true,
-    "soundName": "Cosmic Limitless Aura",
     "isPreset": true
   },
   {
@@ -789,25 +608,6 @@
     "sourceUrl": "https://motionbgs.com/silent-temple-rain"
   },
   {
-    "id": "samurai-raijin-thunder-duel",
-    "title": "Raijin and the Samurai",
-    "subtitle": "Four illustrated poses follow the charge, clash and recoil under a full moon.",
-    "category": "Samurai",
-    "tags": [
-      "Samurai",
-      "Raijin",
-      "Thunder God",
-      "Fantasy Duel"
-    ],
-    "videoFile": "samurai_raijin_thunder_duel_illustrated.mp4",
-    "thumbFile": "samurai_raijin_thunder_duel_illustrated_thumb.jpg",
-    "resolution": "1920x1080 (FHD)",
-    "duration": "8.0s Loop",
-    "fps": "30 FPS",
-    "hasAudio": false,
-    "isPreset": true
-  },
-  {
     "id": "avengers-heroes-united-hd",
     "title": "Avengers: Heroes United Assemble",
     "subtitle": "1080p FHD • Earth’s Mightiest Heroes Dynamic 3D Depth",
@@ -920,28 +720,6 @@
     "sourceUrl": "https://motionbgs.com/captain-america-vs-iron-man"
   },
   {
-    "id": "spider-man-gravity-shift-4k",
-    "title": "Spider-Man - Gravity Shift Skyline",
-    "subtitle": "4K Ultra HD • Dynamic Skyline Leap & Depth Parallax",
-    "category": "Avengers",
-    "tags": [
-      "Avengers",
-      "Spider-Man",
-      "Marvel",
-      "Peter Parker",
-      "4K UHD"
-    ],
-    "url": "https://motionbgs.com/media/9911/spider-man-gravity-shift.3840x2160.mp4",
-    "videoFile": "spider_man_gravity_shift_4k.mp4",
-    "thumbFile": "spider_man_gravity_shift_4k_thumb.jpg",
-    "resolution": "3840x2160 (4K UHD)",
-    "duration": "Seamless Loop",
-    "fps": "60 FPS",
-    "hasAudio": false,
-    "isPreset": true,
-    "sourceUrl": "https://motionbgs.com/spider-man-gravity-shift"
-  },
-  {
     "id": "doctor-strange-mystic-hd",
     "title": "Doctor Strange - Mystic Mirror Dimension",
     "subtitle": "1080p FHD • Rotating Eldritch Mandalas & Cosmic Portals",
@@ -1030,29 +808,6 @@
     "sourceUrl": "https://motionbgs.com/spider-man-at-sunset"
   },
   {
-    "id": "miles-morales-multiverse-4k",
-    "title": "Spider-Man - Miles Morales Multiverse",
-    "subtitle": "4K Ultra HD • Into the Spider-Verse Chromatic Leap",
-    "category": "Avengers",
-    "tags": [
-      "Avengers",
-      "Spider-Man",
-      "Miles Morales",
-      "Multiverse",
-      "Marvel",
-      "4K UHD"
-    ],
-    "url": "https://motionbgs.com/media/2001/miles-morales-in-multiverse.3840x2160.mp4",
-    "videoFile": "miles_morales_multiverse_4k.mp4",
-    "thumbFile": "miles_morales_multiverse_4k_thumb.jpg",
-    "resolution": "3840x2176 (4K UHD)",
-    "duration": "9s Loop",
-    "fps": "60 FPS",
-    "hasAudio": false,
-    "isPreset": true,
-    "sourceUrl": "https://motionbgs.com/miles-morales-in-multiverse"
-  },
-  {
     "id": "mr-robot-hidden-identity-4k",
     "title": "Mr. Robot - Hidden Identity Terminal",
     "subtitle": "4K Ultra HD • Cybersecurity Operative & Glitch Terminal Matrix",
@@ -1074,29 +829,6 @@
     "hasAudio": false,
     "isPreset": true,
     "sourceUrl": "https://motionbgs.com/mr-robot-hidden-identity"
-  },
-  {
-    "id": "ghost-in-the-matrix-4k",
-    "title": "Ghost in the Matrix - Neural Code Rain",
-    "subtitle": "4K Ultra HD • Digital Cyber Void & Matrix Stream",
-    "category": "Tech & Cyber",
-    "tags": [
-      "Tech",
-      "Matrix",
-      "Cyber",
-      "Coding",
-      "AI",
-      "4K UHD"
-    ],
-    "url": "https://motionbgs.com/media/10406/ghost-in-the-matrix.3840x2160.mp4",
-    "videoFile": "ghost_in_the_matrix_4k.mp4",
-    "thumbFile": "ghost_in_the_matrix_4k_thumb.jpg",
-    "resolution": "3840x2160 (4K UHD)",
-    "duration": "24s Loop",
-    "fps": "60 FPS",
-    "hasAudio": false,
-    "isPreset": true,
-    "sourceUrl": "https://motionbgs.com/ghost-in-the-matrix"
   },
   {
     "id": "dark-coding-4k",
@@ -1188,29 +920,6 @@
     "sourceUrl": "https://motionbgs.com/dark-hacker-room"
   },
   {
-    "id": "cpu-technology-4k",
-    "title": "Silicon Core - CPU Architecture",
-    "subtitle": "4K Ultra HD • Glowing Microprocessor Bus & Signal Traces",
-    "category": "Tech & Cyber",
-    "tags": [
-      "Tech",
-      "CPU",
-      "Computer",
-      "Hardware",
-      "Processor",
-      "4K UHD"
-    ],
-    "url": "https://motionbgs.com/media/5334/cpu-technology.3840x2160.mp4",
-    "videoFile": "cpu_technology_4k.mp4",
-    "thumbFile": "cpu_technology_4k_thumb.jpg",
-    "resolution": "3840x2160 (4K UHD)",
-    "duration": "12s Loop",
-    "fps": "60 FPS",
-    "hasAudio": true,
-    "isPreset": true,
-    "sourceUrl": "https://motionbgs.com/cpu-technology"
-  },
-  {
     "id": "circuit-board-4k",
     "title": "Digital Motherboard - Circuit Telemetry",
     "subtitle": "4K Ultra HD • High-Speed PCB Data Lines & Copper Nodes",
@@ -1232,52 +941,6 @@
     "hasAudio": true,
     "isPreset": true,
     "sourceUrl": "https://motionbgs.com/circuit-board"
-  },
-  {
-    "id": "neural-networks-ai-4k",
-    "title": "Neural Networks - AI Compute Fabric",
-    "subtitle": "4K Ultra HD • Connected Synaptic Tensor Mesh & Deep Learning Flow",
-    "category": "Tech & Cyber",
-    "tags": [
-      "Tech",
-      "AI",
-      "Neural Network",
-      "Computing",
-      "Data",
-      "4K UHD"
-    ],
-    "url": "https://motionbgs.com/media/5175/neural-networks-ai.3840x2160.mp4",
-    "videoFile": "neural_networks_ai_4k.mp4",
-    "thumbFile": "neural_networks_ai_4k_thumb.jpg",
-    "resolution": "3840x2160 (4K UHD)",
-    "duration": "18s Loop",
-    "fps": "60 FPS",
-    "hasAudio": true,
-    "isPreset": true,
-    "sourceUrl": "https://motionbgs.com/neural-networks-ai"
-  },
-  {
-    "id": "blue-digital-programming-4k",
-    "title": "Binary Stream - Digital Programming Grid",
-    "subtitle": "4K Ultra HD • Glowing Blue Binary Streams & Data Architecture",
-    "category": "Tech & Cyber",
-    "tags": [
-      "Tech",
-      "Binary",
-      "Coding",
-      "Programming",
-      "Cyber",
-      "4K UHD"
-    ],
-    "url": "https://motionbgs.com/media/5350/blue-digital-programming.3840x2160.mp4",
-    "videoFile": "blue_digital_programming_4k.mp4",
-    "thumbFile": "blue_digital_programming_4k_thumb.jpg",
-    "resolution": "3840x2160 (4K UHD)",
-    "duration": "10s Loop",
-    "fps": "60 FPS",
-    "hasAudio": true,
-    "isPreset": true,
-    "sourceUrl": "https://motionbgs.com/blue-digital-programming"
   },
   {
     "id": "deadpool-in-tub-dark-4k",
@@ -1397,99 +1060,118 @@
     "sourceUrl": "https://motionbgs.com/love-you"
   },
   {
-    "id": "heart-radar-dark-hd",
-    "title": "Heart Radar - Dark Pulse",
-    "subtitle": "Full HD Dark Love • Pure Black OLED Magenta Heartbeat Radar Sweep",
-    "category": "Dark",
+    "id": "cristiano-ronaldo-cr7-4k",
+    "title": "Cristiano Ronaldo (CR7) - Monochrome Champion",
+    "subtitle": "4K Ultra HD Sports • Iconic #7 Fist Pump Under Stadium Spotlights",
+    "category": "Sports",
     "tags": [
-      "Dark",
-      "Heart",
-      "Love",
-      "Adult Love",
-      "Minimal",
-      "Pulse",
-      "FHD"
+      "Sports",
+      "Football",
+      "Cristiano Ronaldo",
+      "CR7",
+      "Soccer",
+      "4K UHD"
     ],
-    "url": "https://motionbgs.com/media/3568/heart-radar.1920x1080.mp4",
-    "videoFile": "heart_radar_dark_hd.mp4",
-    "thumbFile": "heart_radar_dark_hd_thumb.jpg",
-    "resolution": "1920x1080 (FHD)",
-    "duration": "17s Loop",
+    "url": "https://motionbgs.com/media/3151/cristiano-ronaldo.3840x2160.mp4",
+    "videoFile": "cristiano_ronaldo_cr7_4k.mp4",
+    "thumbFile": "cristiano_ronaldo_cr7_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "59s Loop",
     "fps": "60 FPS",
     "hasAudio": false,
     "isPreset": true,
-    "sourceUrl": "https://motionbgs.com/heart-radar"
+    "sourceUrl": "https://motionbgs.com/cristiano-ronaldo"
   },
   {
-    "id": "deadpool-wolverine-parody-dark-hd",
-    "title": "Deadpool & Wolverine - Comic Chaos Parody",
-    "subtitle": "Full HD Adult Humor • Deadpool Lifting Wolverine Like The Lion King",
-    "category": "Dark",
+    "id": "neymar-jr-no10-4k",
+    "title": "Neymar Jr #10 - Electric Playmaker",
+    "subtitle": "4K Ultra HD Sports • Golden Lightning & Brazilian Flair #10",
+    "category": "Sports",
     "tags": [
-      "Dark",
-      "Adult Humor",
-      "Dark Humor",
-      "Deadpool",
-      "Comedy",
-      "Parody",
-      "FHD"
+      "Sports",
+      "Football",
+      "Neymar",
+      "Neymar Jr",
+      "Brazil",
+      "4K UHD"
     ],
-    "url": "https://motionbgs.com/media/6359/deadpool-wolverine2.1920x1080.mp4",
-    "videoFile": "deadpool_wolverine_parody_hd.mp4",
-    "thumbFile": "deadpool_wolverine_parody_hd_thumb.jpg",
-    "resolution": "1920x1080 (FHD)",
-    "duration": "34s Loop",
-    "fps": "60 FPS",
-    "hasAudio": false,
-    "isPreset": true,
-    "sourceUrl": "https://motionbgs.com/deadpool-wolverine2"
-  },
-  {
-    "id": "deadpool-boops-thanos-dark-hd",
-    "title": "Deadpool & Thanos - Nose Boop",
-    "subtitle": "Full HD Adult Humor • Sarcastic Battle Pause to Boop Thanos",
-    "category": "Dark",
-    "tags": [
-      "Dark",
-      "Adult Humor",
-      "Dark Humor",
-      "Deadpool",
-      "Comedy",
-      "Sarcastic",
-      "FHD"
-    ],
-    "url": "https://motionbgs.com/media/1769/deadpool-and-thanos.1920x1080.mp4",
-    "videoFile": "deadpool_and_thanos_hd.mp4",
-    "thumbFile": "deadpool_and_thanos_hd_thumb.jpg",
-    "resolution": "1920x1080 (FHD)",
-    "duration": "30s Loop",
-    "fps": "60 FPS",
-    "hasAudio": false,
-    "isPreset": true,
-    "sourceUrl": "https://motionbgs.com/deadpool-and-thanos"
-  },
-  {
-    "id": "rick-and-morty-dark-hd",
-    "title": "Rick and Morty - Cosmic Madness",
-    "subtitle": "Full HD Adult Humor • Chaotic Sci-Fi Duo Looking Into Deep Space",
-    "category": "Dark",
-    "tags": [
-      "Dark",
-      "Adult Humor",
-      "Dark Humor",
-      "Rick and Morty",
-      "Comedy",
-      "Sci-Fi",
-      "FHD"
-    ],
-    "url": "https://motionbgs.com/media/775/rick-and-morty.1920x1080.mp4",
-    "videoFile": "rick_and_morty_cosmos_hd.mp4",
-    "thumbFile": "rick_and_morty_cosmos_hd_thumb.jpg",
-    "resolution": "1920x1080 (FHD)",
-    "duration": "55s Loop",
+    "url": "https://motionbgs.com/media/3479/neymar-brazilian-icon.3840x2160.mp4",
+    "videoFile": "neymar_jr_no10_4k.mp4",
+    "thumbFile": "neymar_jr_no10_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "15s Loop",
     "fps": "60 FPS",
     "hasAudio": true,
     "isPreset": true,
-    "sourceUrl": "https://motionbgs.com/rick-and-morty"
+    "sourceUrl": "https://motionbgs.com/neymar-brazilian-icon"
+  },
+  {
+    "id": "kylian-mbappe-psg-4k",
+    "title": "Kylian Mbappé - Stadium Roar",
+    "subtitle": "4K Ultra HD Sports • Champions League Celebration & Kinetic Streaks",
+    "category": "Sports",
+    "tags": [
+      "Sports",
+      "Football",
+      "Kylian Mbappe",
+      "Mbappe",
+      "Soccer",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/3488/kylian-mbappe.3840x2160.mp4",
+    "videoFile": "kylian_mbappe_psg_4k.mp4",
+    "thumbFile": "kylian_mbappe_psg_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "18s Loop",
+    "fps": "60 FPS",
+    "hasAudio": true,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/kylian-mbappe"
+  },
+  {
+    "id": "kobe-bryant-mamba-hd",
+    "title": "Kobe Bryant #24 - Black Mamba Legacy",
+    "subtitle": "Full HD Sports • Lakers Gold #24 Tribute on Obsidian Backdrop",
+    "category": "Sports",
+    "tags": [
+      "Sports",
+      "Basketball",
+      "NBA",
+      "Kobe Bryant",
+      "Mamba",
+      "FHD"
+    ],
+    "url": "https://motionbgs.com/media/4286/kobe-bryant.1920x1080.mp4",
+    "videoFile": "kobe_bryant_24_hd.mp4",
+    "thumbFile": "kobe_bryant_24_hd_thumb.jpg",
+    "resolution": "1920x1080 (FHD)",
+    "duration": "6s Loop",
+    "fps": "60 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/kobe-bryant"
+  },
+  {
+    "id": "f1-red-bull-racing-4k",
+    "title": "Formula 1 - Red Bull Racing Smoke",
+    "subtitle": "4K Ultra HD Sports • Oracle Red Bull F1 Car in Crimson Pit Mist",
+    "category": "Sports",
+    "tags": [
+      "Sports",
+      "Formula 1",
+      "F1",
+      "Racing",
+      "Motorsport",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/8046/formula-1-red-bull-car.3840x2160.mp4",
+    "videoFile": "f1_red_bull_4k.mp4",
+    "thumbFile": "f1_red_bull_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "19s Loop",
+    "fps": "60 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/formula-1-red-bull-car"
   }
 ]

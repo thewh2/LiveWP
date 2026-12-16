@@ -17,19 +17,19 @@ A local-first **3D Live Wallpaper Studio & Native Desktop Engine** for **Windows
 
 ---
 
-## Wallpaper Collection (70 Curated Presets)
+## Wallpaper Collection (55 Curated Presets)
 
 | Collection | Count | Highlights |
 | :--- | :---: | :--- |
-| **Samurai & Ronin** | 12 | Moonlit Path, Wandering Swordsman, Frostlit Blossom, Night Samurai, Sunset Blade Duel, Raijin |
-| **Naruto & Shinobi Legends** | 11 | Mangekyo Sharingan, Sasuke, Itachi Akatsuki & Storm, Minato, Kakashi, Madara, Pain, Shisui |
-| **Avengers** | 11 | Heroes United, Endgame, Iron Man Arc Pulse 4K, Thor Stormbreaker, Captain America vs Iron Man, Spider-Man (Gravity Shift, Symbiote Black Web, Sunset Skyline, Miles Morales 4K), Doctor Strange, Hulk vs Iron Man |
-| **Tech & Cyber** | 10 | Mr. Robot Terminal 4K, Ghost in the Matrix 4K, Dark Coding 4K, Data Breach Trace, Hacker Workstation, Dark Cyber Room 4K, CPU Architecture 4K, Circuit Telemetry 4K, Neural Networks AI 4K, Binary Programming 4K |
-| **Lionel Messi** | 6 | World Cup 2022 Champion, Inter Miami, Argentina #10, Undisputed GOAT, Eternal Legend |
-| **Dark** | 9 | Deadpool in Tub 4K, Joker's Twisted Smile 4K, Black Skull With Flower, Neon Heart Love 4K, Neon LOVE Sign, Heart Radar, Deadpool & Wolverine Parody, Deadpool & Thanos Boop, Rick & Morty Cosmos |
-| **Anime Classics** | 3 | Son Goku (Ultra Instinct), Gojo Satoru (Six Eyes), Sung Jin-Woo (Shadow Monarch) |
-| **Hindu Deities** | 3 | Lord Krishna (Sudarshana Chakra), Goddess Lakshmi (Moonlit Lotus), Lord Ganesha |
+| **Samurai & Ronin** | 11 | Moonlit Path, Wandering Swordsman, Frostlit Blossom, Night Samurai, Sunset Blade Duel |
+| **Sports** | 10 | Lionel Messi (World Cup 2022, Argentina #10, Undisputed GOAT), Cristiano Ronaldo (CR7 4K), Neymar Jr (#10 4K), Kylian Mbappé (4K), Kobe Bryant (#24 Mamba), Formula 1 (Red Bull Racing 4K) |
+| **Avengers** | 9 | Heroes United, Endgame, Iron Man Arc Pulse 4K, Thor Stormbreaker, Captain America vs Iron Man, Spider-Man (Symbiote Black Web, Sunset Skyline), Doctor Strange, Hulk vs Iron Man |
+| **Tech & Cyber** | 6 | Mr. Robot Terminal 4K, Dark Coding 4K, Data Breach Trace, Hacker Workstation, Dark Cyber Room 4K, Circuit Telemetry 4K |
+| **Dark** | 5 | Deadpool in Tub 4K, Joker's Twisted Smile 4K, Black Skull With Flower, Neon Heart Love 4K, Neon LOVE Sign |
+| **Naruto & Shinobi Legends** | 4 | Pain Nagato (Rinnegan), Kakashi Hatake, Naruto Uzumaki (Sage), Itachi Uchiha (Crimson Moon & Storm) |
 | **Cyberpunk, Nature & Space** | 5 | Cyberpunk McLaren, Neon Skyline, Ocean Waves, Forest Waterfall, Event Horizon Black Hole |
+| **Hindu Deities** | 3 | Lord Krishna (Sudarshana Chakra), Goddess Lakshmi (Moonlit Lotus), Lord Ganesha |
+| **Anime Classics** | 2 | Son Goku (Ultra Instinct), Sung Jin-Woo (Shadow Monarch) |
 
 ---
 
@@ -114,7 +114,7 @@ LiveWP/
 │   │   ├── app.js                      # Gallery, audio mixer, upload/URL import, API sync
 │   │   └── three-mac-preview.js        # Three.js interactive 3D laptop stage
 │   ├── sounds/                         # 10 ambient MP3 soundscapes + sounds.json
-│   └── wallpapers/                     # 70 curated video wallpapers, thumbnails & metadata.json
+│   └── wallpapers/                     # 55 curated video wallpapers, thumbnails & metadata.json
 ├── scripts/
 │   ├── build-win.ps1                   # Windows .NET Framework csc.exe build script
 │   ├── start.ps1 / start.bat           # Windows launcher

@@ -408,7 +408,7 @@ document.addEventListener('DOMContentLoaded', () => {
           lockscreenBannerTitle.textContent = lockItem.title || 'Lock Screen Wallpaper';
         }
         if (lockscreenBannerThumb) {
-          lockscreenBannerThumb.src = lockItem.thumbUrl || `/wallpapers/${lockItem.thumbFile || 'naruto_sharingan_thumb.jpg'}`;
+          lockscreenBannerThumb.src = lockItem.thumbUrl || `/wallpapers/${lockItem.thumbFile || 'pain_rinnegan_pulse_4k_thumb.jpg'}`;
         }
         if (lockscreenBannerTag) {
           if (isCustomLock) {
@@ -586,15 +586,15 @@ document.addEventListener('DOMContentLoaded', () => {
       previewStage.updateWallpaper(wp.videoUrl, wp.thumbUrl || null);
 
       // Subtle display bounce glow tinted by wallpaper theme
-      if (wp.id.includes('iron-man') || wp.id.includes('spider') || wp.id.includes('miles-morales') || wp.id.includes('deadpool') || wp.id.includes('sharingan') || wp.id.includes('tsukuyomi') || wp.id.includes('itachi') || wp.id.includes('akatsuki') || wp.id.includes('durga')) {
+      if (wp.id.includes('iron-man') || wp.id.includes('spider') || wp.id.includes('deadpool') || wp.id.includes('f1-red-bull') || wp.id.includes('itachi') || wp.id.includes('durga')) {
         previewStage.setGlowColor(0xdc2626);
-      } else if (wp.id.includes('doctor-strange') || wp.id.includes('thanos') || wp.id.includes('jinwoo') || wp.id.includes('black-hole') || wp.id.includes('shiva') || wp.id.includes('shiv-') || wp.id.includes('neural') || wp.id.includes('jokers') || wp.id.includes('black-skull') || wp.id.includes('rick-and-morty')) {
+      } else if (wp.id.includes('doctor-strange') || wp.id.includes('thanos') || wp.id.includes('jinwoo') || wp.id.includes('black-hole') || wp.id.includes('shiva') || wp.id.includes('shiv-') || wp.id.includes('pain') || wp.id.includes('jokers') || wp.id.includes('black-skull')) {
         previewStage.setGlowColor(0x6366f1);
-      } else if (wp.id.includes('hulk') || wp.id.includes('matrix') || wp.id.includes('dark-coding') || wp.id.includes('hacker') || wp.id.includes('shisui') || wp.id.includes('lee') || wp.id.includes('nature')) {
+      } else if (wp.id.includes('hulk') || wp.id.includes('dark-coding') || wp.id.includes('hacker') || wp.id.includes('nature')) {
         previewStage.setGlowColor(0x10b981);
-      } else if (wp.id.includes('inter-miami') || wp.id.includes('heart') || wp.id.includes('neon-love')) {
+      } else if (wp.id.includes('heart') || wp.id.includes('neon-love')) {
         previewStage.setGlowColor(0xec4899);
-      } else if (wp.id.includes('messi') || wp.id.includes('world-cup') || wp.id.includes('hanuman') || wp.id.includes('ganesha') || wp.id.includes('shri-ram') || wp.id.includes('lakshmi') || wp.id.includes('buddha') || wp.id.includes('saraswati')) {
+      } else if (wp.id.includes('messi') || wp.id.includes('world-cup') || wp.id.includes('neymar') || wp.id.includes('kobe') || wp.id.includes('hanuman') || wp.id.includes('ganesha') || wp.id.includes('shri-ram') || wp.id.includes('lakshmi') || wp.id.includes('buddha') || wp.id.includes('saraswati')) {
         previewStage.setGlowColor(0xd97706);
       } else {
         previewStage.setGlowColor(0x3b82f6);
@@ -702,10 +702,11 @@ document.addEventListener('DOMContentLoaded', () => {
         return text.includes('naruto') || text.includes('uchiha') || text.includes('itachi') || text.includes('sasuke') || text.includes('akatsuki') || text.includes('kakashi') || text.includes('minato') || text.includes('madara') || text.includes('jiraiya') || text.includes('pain') || text.includes('shisui') || text.includes('rock lee') || text.includes('obito');
       case 'avengers':
         return text.includes('avengers') || text.includes('marvel') || text.includes('iron man') || text.includes('spider-man') || text.includes('spiderman') || text.includes('thor') || text.includes('captain america') || text.includes('hulk') || text.includes('black widow') || text.includes('doctor strange') || text.includes('thanos') || text.includes('miles morales') || text.includes('black panther');
-      case 'messi':
-        return text.includes('messi');
+      case 'sports':
+        return wp.category === 'Sports' || (wp.tags || []).some(t => ['sports', 'football', 'soccer', 'basketball', 'formula 1', 'f1', 'racing'].includes(String(t).toLowerCase())) ||
+          text.includes('messi') || text.includes('ronaldo') || text.includes('neymar') || text.includes('mbappe') || text.includes('kobe') || text.includes('formula 1');
       case 'anime':
-        return Boolean(wp.hasAudio && wp.category !== 'Dark' && !text.includes('ocean') && !text.includes('nature') && !text.includes('black hole') && !text.includes('mclaren') && !text.includes('cyberpunk')) || text.includes('goku') || text.includes('gojo') || text.includes('tanjiro') || text.includes('tengen') || text.includes('jinwoo') || text.includes('demon slayer') || text.includes('dragon ball') || text.includes('jujutsu') || text.includes('solo leveling');
+        return Boolean(wp.hasAudio && !['Dark', 'Sports', 'Tech & Cyber', 'Avengers'].includes(wp.category) && !text.includes('ocean') && !text.includes('nature') && !text.includes('black hole') && !text.includes('mclaren') && !text.includes('cyberpunk')) || text.includes('goku') || text.includes('jinwoo') || text.includes('demon slayer') || text.includes('dragon ball') || text.includes('solo leveling');
       case 'nature':
         return text.includes('rain') || text.includes('ocean') || text.includes('nature') || text.includes('forest') || text.includes('waterfall');
       case 'tech':
@@ -753,7 +754,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       card.innerHTML = `
         <div class="card-media">
-          <img src="${wp.thumbUrl || '/wallpapers/naruto_sharingan_thumb.jpg'}" alt="${wp.title}" loading="lazy" />
+          <img src="${wp.thumbUrl || '/wallpapers/pain_rinnegan_pulse_4k_thumb.jpg'}" alt="${wp.title}" loading="lazy" />
           <video src="${wp.videoUrl}" loop muted playsinline preload="none"></video>
           ${ribbonHtml}
           <div class="card-badges">
@@ -922,7 +923,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (stopModalActivePreview) {
       if (activeWp) {
         if (stopModalThumb) {
-          stopModalThumb.src = activeWp.thumbUrl || `/wallpapers/${activeWp.thumbFile || 'naruto_sharingan_thumb.jpg'}`;
+          stopModalThumb.src = activeWp.thumbUrl || `/wallpapers/${activeWp.thumbFile || 'pain_rinnegan_pulse_4k_thumb.jpg'}`;
         }
         if (stopModalWallpaperTitle) {
           stopModalWallpaperTitle.textContent = activeWp.title || 'Live Wallpaper';
