@@ -54,6 +54,10 @@
       <image:loc>https://wh2-livewp.netlify.app/wallpapers/dr_doom_throne_power_4k_thumb.jpg</image:loc>
       <image:title>LiveWP - Dr. Doom Throne of Power Avengers 4K Live Wallpaper</image:title>
     </image:image>
+    <image:image>
+      <image:loc>https://wh2-livewp.netlify.app/wallpapers/valorant_agents_neon_4k_thumb.jpg</image:loc>
+      <image:title>LiveWP - Valorant Esports Agents 4K Live Wallpaper</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://wh2-livewp.netlify.app/site.webmanifest</loc>

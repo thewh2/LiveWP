@@ -84,28 +84,6 @@
     "isPreset": true
   },
   {
-    "id": "messi-argentina-albiceleste-4k",
-    "title": "Lionel Messi - Albiceleste Pride & Argentina #10",
-    "subtitle": "4K Ultra HD • Three Stars & National Glory",
-    "category": "Sports",
-    "tags": [
-      "Sports",
-      "Messi",
-      "Argentina",
-      "Albiceleste",
-      "Captain",
-      "Legend",
-      "4K UHD"
-    ],
-    "url": "https://motionbgs.com/media/3244/leo-messi-argentina.3840x2160.mp4",
-    "videoFile": "messi_argentina_albiceleste_4k.mp4",
-    "thumbFile": "messi_argentina_albiceleste_4k_thumb.jpg",
-    "resolution": "3840x2160 (4K UHD)",
-    "duration": "12s Loop",
-    "fps": "30 FPS",
-    "isPreset": true
-  },
-  {
     "id": "messi-undisputed-goat-4k",
     "title": "Lionel Messi - The Undisputed GOAT",
     "subtitle": "4K Ultra HD • Football Royalty & Golden Aura",
@@ -124,27 +102,6 @@
     "thumbFile": "messi_undisputed_goat_4k_thumb.jpg",
     "resolution": "3840x2160 (4K UHD)",
     "duration": "20s Loop",
-    "fps": "30 FPS",
-    "isPreset": true
-  },
-  {
-    "id": "messi-football-legend-hd",
-    "title": "Lionel Messi - Eternal Football Masterclass",
-    "subtitle": "1080p FHD • Dribble Wizard & Iconic Celebrations",
-    "category": "Sports",
-    "tags": [
-      "Sports",
-      "Messi",
-      "Masterclass",
-      "Dribbling",
-      "Football",
-      "Legend"
-    ],
-    "url": "https://motionbgs.com/media/2638/lionel-messi-football-legend.1920x1080.mp4",
-    "videoFile": "messi_football_legend_hd.mp4",
-    "thumbFile": "messi_football_legend_hd_thumb.jpg",
-    "resolution": "1920x1080",
-    "duration": "28s Loop",
     "fps": "30 FPS",
     "isPreset": true
   },
@@ -1106,52 +1063,6 @@
     "sourceUrl": "https://motionbgs.com/neymar-brazilian-icon"
   },
   {
-    "id": "kylian-mbappe-psg-4k",
-    "title": "Kylian Mbappé - Stadium Roar",
-    "subtitle": "4K Ultra HD Sports • Champions League Celebration & Kinetic Streaks",
-    "category": "Sports",
-    "tags": [
-      "Sports",
-      "Football",
-      "Kylian Mbappe",
-      "Mbappe",
-      "Soccer",
-      "4K UHD"
-    ],
-    "url": "https://motionbgs.com/media/3488/kylian-mbappe.3840x2160.mp4",
-    "videoFile": "kylian_mbappe_psg_4k.mp4",
-    "thumbFile": "kylian_mbappe_psg_4k_thumb.jpg",
-    "resolution": "3840x2160 (4K UHD)",
-    "duration": "18s Loop",
-    "fps": "60 FPS",
-    "hasAudio": true,
-    "isPreset": true,
-    "sourceUrl": "https://motionbgs.com/kylian-mbappe"
-  },
-  {
-    "id": "kobe-bryant-mamba-hd",
-    "title": "Kobe Bryant #24 - Black Mamba Legacy",
-    "subtitle": "Full HD Sports • Lakers Gold #24 Tribute on Obsidian Backdrop",
-    "category": "Sports",
-    "tags": [
-      "Sports",
-      "Basketball",
-      "NBA",
-      "Kobe Bryant",
-      "Mamba",
-      "FHD"
-    ],
-    "url": "https://motionbgs.com/media/4286/kobe-bryant.1920x1080.mp4",
-    "videoFile": "kobe_bryant_24_hd.mp4",
-    "thumbFile": "kobe_bryant_24_hd_thumb.jpg",
-    "resolution": "1920x1080 (FHD)",
-    "duration": "6s Loop",
-    "fps": "60 FPS",
-    "hasAudio": false,
-    "isPreset": true,
-    "sourceUrl": "https://motionbgs.com/kobe-bryant"
-  },
-  {
     "id": "f1-red-bull-racing-4k",
     "title": "Formula 1 - Red Bull Racing Smoke",
     "subtitle": "4K Ultra HD Sports • Oracle Red Bull F1 Car in Crimson Pit Mist",
@@ -1423,5 +1334,122 @@
     "hasAudio": false,
     "isPreset": true,
     "sourceUrl": "https://motionbgs.com/dr-doom-throne-of-power"
+  },
+  {
+    "id": "valorant-agents-neon-4k",
+    "title": "Valorant - Jett, Reyna & Neon Esports",
+    "subtitle": "4K Ultra HD Esports • Tactical Radiant Trio & Neon Radiant Glow",
+    "category": "Sports",
+    "tags": [
+      "Sports",
+      "Esports",
+      "Gaming",
+      "PC Games",
+      "Valorant",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/6033/jett-reyna-neon.3840x2160.mp4",
+    "videoFile": "valorant_agents_neon_4k.mp4",
+    "thumbFile": "valorant_agents_neon_4k_thumb.jpg",
+    "resolution": "3883x2160 (4K UHD)",
+    "duration": "37s Loop",
+    "fps": "60 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/jett-reyna-neon"
+  },
+  {
+    "id": "cs2-counter-strike-4k",
+    "title": "Counter-Strike 2 (CS2) - Pro Esports Arena",
+    "subtitle": "4K Ultra HD Esports • Counter-Strike 2 Championship Gold Operators",
+    "category": "Sports",
+    "tags": [
+      "Sports",
+      "Esports",
+      "Gaming",
+      "PC Games",
+      "Counter-Strike 2",
+      "CS2",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/7680/counter-strike-2.3840x2160.mp4",
+    "videoFile": "cs2_counter_strike_4k.mp4",
+    "thumbFile": "cs2_counter_strike_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "19s Loop",
+    "fps": "60 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/counter-strike-2"
+  },
+  {
+    "id": "gta-6-vice-dusk-4k",
+    "title": "GTA VI - Vice City Dusk Palms",
+    "subtitle": "4K Ultra HD Gaming • Grand Theft Auto VI Neon Sunset Skyline",
+    "category": "Sports",
+    "tags": [
+      "Sports",
+      "Gaming",
+      "PC Games",
+      "GTA 6",
+      "Grand Theft Auto",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/10614/gta-6-logo-at-dusk.3840x2160.mp4",
+    "videoFile": "gta_6_vice_dusk_4k.mp4",
+    "thumbFile": "gta_6_vice_dusk_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "18s Loop",
+    "fps": "60 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/gta-6-logo-at-dusk"
+  },
+  {
+    "id": "pubg-cyberpunk-4k",
+    "title": "PUBG - Neon Cyber City Drop",
+    "subtitle": "4K Ultra HD Mobile & PC Esports • Spetsnaz Helmet & Buggy in Neon Rain",
+    "category": "Sports",
+    "tags": [
+      "Sports",
+      "Esports",
+      "Gaming",
+      "Mobile Games",
+      "PC Games",
+      "PUBG",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/3493/cyberpunk-pubg.3840x2160.mp4",
+    "videoFile": "pubg_cyberpunk_4k.mp4",
+    "thumbFile": "pubg_cyberpunk_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "16s Loop",
+    "fps": "60 FPS",
+    "hasAudio": true,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/cyberpunk-pubg"
+  },
+  {
+    "id": "free-fire-battle-ready-4k",
+    "title": "Free Fire - Battle Ready Duo",
+    "subtitle": "4K Ultra HD Mobile Esports • Inferno & Frost Ninjas Under Full Moon",
+    "category": "Sports",
+    "tags": [
+      "Sports",
+      "Esports",
+      "Gaming",
+      "Mobile Games",
+      "Free Fire",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/6013/free-fire-battle-ready.3840x2160.mp4",
+    "videoFile": "free_fire_battle_ready_4k.mp4",
+    "thumbFile": "free_fire_battle_ready_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "18s Loop",
+    "fps": "60 FPS",
+    "hasAudio": true,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/free-fire-battle-ready"
   }
 ]

@@ -2,7 +2,7 @@
 
 > **Developed & Authored by [TheWH2](https://github.com/thewh2) (Chandan Kumar Thakur)** • Live Demo: [wh2-livewp.netlify.app](https://wh2-livewp.netlify.app)
 
-A local-first **3D Live Wallpaper Studio & Native Desktop Engine** for **Windows 10/11** and **macOS**, featuring a real-time **Three.js 3D preview stage**, **66 curated 4K & HD live video wallpapers**, **10 ambient soundscapes**, and direct OS desktop & lock-screen integration.
+A local-first **3D Live Wallpaper Studio & Native Desktop Engine** for **Windows 10/11** and **macOS**, featuring a real-time **Three.js 3D preview stage**, **67 curated 4K & HD live video wallpapers**, **10 ambient soundscapes**, and direct OS desktop & lock-screen integration.
 
 ---
 
@@ -19,12 +19,12 @@ A local-first **3D Live Wallpaper Studio & Native Desktop Engine** for **Windows
 
 ---
 
-## Wallpaper Collection (66 Curated Presets)
+## Wallpaper Collection (67 Curated Presets)
 
 | Collection | Count | Highlights |
 | :--- | :---: | :--- |
 | **Samurai & Ronin** | 11 | Moonlit Path, Wandering Swordsman, Frostlit Blossom, Night Samurai, Sunset Blade Duel |
-| **Sports** | 10 | Lionel Messi (World Cup 2022, Argentina #10, Undisputed GOAT), Cristiano Ronaldo (CR7 4K), Neymar Jr (#10 4K), Kylian Mbappé (4K), Kobe Bryant (#24 Mamba), Formula 1 (Red Bull Racing 4K) |
+| **Sports** | 11 | Lionel Messi (World Cup 2022, GOAT, The Best), Cristiano Ronaldo (CR7 4K), Neymar Jr (#10 4K), Formula 1 (Red Bull Racing 4K), Valorant 4K, Counter-Strike 2 (CS2 4K), GTA VI 4K, PUBG Neon Drop 4K, Free Fire 4K |
 | **Avengers** | 10 | Heroes United, Endgame, Iron Man Arc Pulse 4K, Thor Stormbreaker, Captain America vs Iron Man, Spider-Man (Symbiote Black Web, Sunset Skyline), Doctor Strange, Hulk vs Iron Man, Dr Doom - Throne of Power 4K |
 | **Adult** | 10 | Marin Dark Elegance 4K, Dark Elf Girl 4K, Blue Eyes Swordswoman 4K, Tayama Dark 4K, Katana Pinky Girl 4K, Girl With Tattoos 4K, Raiden Beneath the Waves 4K, Raiden Shogun Violet Evening 4K, JDM Girl by the Sea 4K, Suzumiya Haruhi After Class 4K |
 | **Tech & Cyber** | 6 | Mr. Robot Terminal 4K, Dark Coding 4K, Data Breach Trace, Hacker Workstation, Dark Cyber Room 4K, Circuit Telemetry 4K |
@@ -121,7 +121,7 @@ LiveWP/
 │   │   ├── app.js                      # Gallery, audio mixer, upload/URL import, API sync
 │   │   └── three-mac-preview.js        # Three.js interactive 3D laptop stage
 │   ├── sounds/                         # 10 ambient MP3 soundscapes + sounds.json
-│   └── wallpapers/                     # 66 curated video wallpapers, thumbnails & metadata.json
+│   └── wallpapers/                     # 67 curated video wallpapers, thumbnails & metadata.json
 ├── scripts/
 │   ├── build.js                        # Static bundle & catalog verification build script
 │   ├── build-win.ps1                   # Windows .NET Framework csc.exe build script
