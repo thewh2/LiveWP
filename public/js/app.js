@@ -706,13 +706,13 @@ document.addEventListener('DOMContentLoaded', () => {
         return wp.category === 'Sports' || (wp.tags || []).some(t => ['sports', 'football', 'soccer', 'basketball', 'formula 1', 'f1', 'racing'].includes(String(t).toLowerCase())) ||
           text.includes('messi') || text.includes('ronaldo') || text.includes('neymar') || text.includes('mbappe') || text.includes('kobe') || text.includes('formula 1');
       case 'anime':
-        return Boolean(wp.hasAudio && !['Dark', 'Others', 'Sports', 'Tech & Cyber', 'Avengers'].includes(wp.category) && !text.includes('ocean') && !text.includes('nature') && !text.includes('black hole') && !text.includes('mclaren') && !text.includes('cyberpunk')) || text.includes('goku') || text.includes('jinwoo') || text.includes('demon slayer') || text.includes('dragon ball') || text.includes('solo leveling');
+        return Boolean(wp.hasAudio && !['Adult', 'Others', 'Sports', 'Tech & Cyber', 'Avengers'].includes(wp.category) && !text.includes('ocean') && !text.includes('nature') && !text.includes('black hole') && !text.includes('mclaren') && !text.includes('cyberpunk')) || text.includes('goku') || text.includes('jinwoo') || text.includes('demon slayer') || text.includes('dragon ball') || text.includes('solo leveling');
       case 'nature':
         return text.includes('rain') || text.includes('ocean') || text.includes('nature') || text.includes('forest') || text.includes('waterfall');
       case 'tech':
         return wp.category === 'Tech & Cyber' || text.includes('hacker') || text.includes('coding') || text.includes('matrix') || text.includes('circuit') || text.includes('cpu technology') || text.includes('neural network') || text.includes('cybersecurity') || text.includes('binary') || text.includes('mr. robot');
-      case 'dark':
-        return wp.category === 'Dark';
+      case 'adult':
+        return wp.category === 'Adult';
       case 'others':
         return wp.category === 'Others';
       case 'cyberpunk':
