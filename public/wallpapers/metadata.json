@@ -1451,5 +1451,103 @@
     "hasAudio": true,
     "isPreset": true,
     "sourceUrl": "https://motionbgs.com/free-fire-battle-ready"
+  },
+  {
+    "id": "jesus-christ-heavenly-4k",
+    "title": "Jesus Christ - Radiant Heavenly Light",
+    "subtitle": "4K Ultra HD Sacred • Golden Divine Aura & Illuminated Light Particles",
+    "category": "Christianity",
+    "tags": [
+      "Christianity",
+      "Jesus",
+      "God",
+      "Gods",
+      "Faith",
+      "Sacred",
+      "4K UHD"
+    ],
+    "url": "https://wh2-livewp.netlify.app/wallpapers/jesus_christ_4k.mp4",
+    "videoFile": "jesus_christ_4k.mp4",
+    "thumbFile": "jesus_christ_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "10s Loop",
+    "fps": "30 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hoffman-ChristAndTheRichYoungRuler.jpg"
+  },
+  {
+    "id": "sacred-kaaba-makkah-4k",
+    "title": "Sacred Kaaba - Masjid al-Haram",
+    "subtitle": "4K Ultra HD Sacred • Golden Kiswah Emblems & Warm Sanctuary Glow",
+    "category": "Islam",
+    "tags": [
+      "Islam",
+      "Muslim",
+      "Kaaba",
+      "Makkah",
+      "God",
+      "Gods",
+      "Faith",
+      "Sacred",
+      "4K UHD"
+    ],
+    "url": "https://wh2-livewp.netlify.app/wallpapers/sacred_kaaba_makkah_4k.mp4",
+    "videoFile": "sacred_kaaba_makkah_4k.mp4",
+    "thumbFile": "sacred_kaaba_makkah_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "10s Loop",
+    "fps": "30 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaaba,_Masjid_Al-Haram,_Mecca,_Saudi_Arabia_-_panoramio.jpg"
+  },
+  {
+    "id": "gautama-buddha-sanctuary-4k",
+    "title": "Gautama Buddha - Tian Tan Sanctuary",
+    "subtitle": "4K Ultra HD Sacred • Giant Bronze Buddha Above Misty Peaks & Golden Aura",
+    "category": "Buddhism",
+    "tags": [
+      "Buddhism",
+      "Buddha",
+      "Gautama Buddha",
+      "God",
+      "Gods",
+      "Faith",
+      "Sacred",
+      "4K UHD"
+    ],
+    "url": "https://wh2-livewp.netlify.app/wallpapers/gautama_buddha_4k.mp4",
+    "videoFile": "gautama_buddha_4k.mp4",
+    "thumbFile": "gautama_buddha_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "10s Loop",
+    "fps": "30 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tian_Tan_Buddha_2023081302.jpg"
+  },
+  {
+    "id": "velina-aegard-adult-4k",
+    "title": "Velina Aegard (ZZZ) - Moonlit Lotus Fan",
+    "subtitle": "4K Ultra HD Adult • Ethereal White Gown by Glowing Lotus Pond",
+    "category": "Adult",
+    "tags": [
+      "Adult",
+      "Velina Aegard",
+      "ZZZ",
+      "Lotus",
+      "Aesthetic",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/10330/velina-aegard.3840x2160.mp4",
+    "videoFile": "velina_aegard_4k.mp4",
+    "thumbFile": "velina_aegard_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "20s Loop",
+    "fps": "60 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/velina-aegard"
   }
 ]

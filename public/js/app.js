@@ -588,13 +588,13 @@ document.addEventListener('DOMContentLoaded', () => {
       // Subtle display bounce glow tinted by wallpaper theme
       if (wp.id.includes('iron-man') || wp.id.includes('spider') || wp.id.includes('deadpool') || wp.id.includes('f1-red-bull') || wp.id.includes('free-fire') || wp.id.includes('itachi') || wp.id.includes('durga')) {
         previewStage.setGlowColor(0xdc2626);
-      } else if (wp.id.includes('doctor-strange') || wp.id.includes('thanos') || wp.id.includes('jinwoo') || wp.id.includes('black-hole') || wp.id.includes('shiva') || wp.id.includes('shiv-') || wp.id.includes('pain') || wp.id.includes('jokers') || wp.id.includes('black-skull') || wp.id.includes('raiden') || wp.id.includes('marin-dark') || wp.id.includes('dark-elf') || wp.id.includes('valorant')) {
+      } else if (wp.id.includes('doctor-strange') || wp.id.includes('thanos') || wp.id.includes('jinwoo') || wp.id.includes('black-hole') || wp.id.includes('shiva') || wp.id.includes('shiv-') || wp.id.includes('pain') || wp.id.includes('jokers') || wp.id.includes('black-skull') || wp.id.includes('raiden') || wp.id.includes('marin-dark') || wp.id.includes('dark-elf') || wp.id.includes('valorant') || wp.id.includes('velina')) {
         previewStage.setGlowColor(0x6366f1);
       } else if (wp.id.includes('hulk') || wp.id.includes('dr-doom') || wp.id.includes('dark-coding') || wp.id.includes('hacker') || wp.id.includes('nature')) {
         previewStage.setGlowColor(0x10b981);
       } else if (wp.id.includes('heart') || wp.id.includes('neon-love') || wp.id.includes('katana-pinky') || wp.id.includes('gta-6') || wp.id.includes('pubg')) {
         previewStage.setGlowColor(0xec4899);
-      } else if (wp.id.includes('messi') || wp.id.includes('world-cup') || wp.id.includes('neymar') || wp.id.includes('cs2') || wp.id.includes('hanuman') || wp.id.includes('ganesha') || wp.id.includes('shri-ram') || wp.id.includes('lakshmi') || wp.id.includes('buddha') || wp.id.includes('saraswati')) {
+      } else if (wp.id.includes('messi') || wp.id.includes('world-cup') || wp.id.includes('neymar') || wp.id.includes('cs2') || wp.id.includes('hanuman') || wp.id.includes('ganesha') || wp.id.includes('shri-ram') || wp.id.includes('lakshmi') || wp.id.includes('buddha') || wp.id.includes('jesus') || wp.id.includes('kaaba') || wp.id.includes('saraswati')) {
         previewStage.setGlowColor(0xd97706);
       } else {
         previewStage.setGlowColor(0x3b82f6);
@@ -691,11 +691,13 @@ document.addEventListener('DOMContentLoaded', () => {
       case 'samurai':
         return wp.category === 'Samurai';
       case 'gods':
-        return (wp.tags || []).some(t => ['god', 'gods', 'hindu', 'goddess'].includes(String(t).toLowerCase())) ||
+        return ['Hindu Deities', 'Christianity', 'Islam', 'Buddhism', 'Faith & Sacred'].includes(wp.category) ||
+          (wp.tags || []).some(t => ['god', 'gods', 'hindu', 'goddess', 'christianity', 'islam', 'buddhism', 'faith', 'sacred'].includes(String(t).toLowerCase())) ||
           text.includes('krishna') || text.includes('shiva') || text.includes('mahadev') ||
           text.includes('mahakal') || text.includes('hanuman') || text.includes('ganesha') ||
           text.includes('shri ram') || text.includes('vishnu') || text.includes('durga') ||
-          text.includes('lakshmi') || text.includes('saraswati') || text.includes('buddha');
+          text.includes('lakshmi') || text.includes('saraswati') || text.includes('buddha') ||
+          text.includes('jesus') || text.includes('kaaba');
       case 'sound':
         return Boolean(wp.hasAudio);
       case 'naruto':
