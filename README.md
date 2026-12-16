@@ -2,7 +2,7 @@
 
 > **Developed & Authored by [TheWH2](https://github.com/thewh2) (Chandan Kumar Thakur)** • Live Demo: [wh2-livewp.netlify.app](https://wh2-livewp.netlify.app)
 
-A local-first **3D Live Wallpaper Studio & Native Desktop Engine** for **Windows 10/11** and **macOS**, featuring a real-time **Three.js 3D preview stage**, **71 curated 4K & HD live video wallpapers**, **10 ambient soundscapes**, and direct OS desktop & lock-screen integration.
+A local-first **3D Live Wallpaper Studio & Native Desktop Engine** for **Windows 10/11** and **macOS**, featuring a real-time **Three.js 3D preview stage**, **73 curated 4K & HD live video wallpapers**, **10 ambient soundscapes**, and direct OS desktop & lock-screen integration.
 
 ---
 
@@ -19,7 +19,7 @@ A local-first **3D Live Wallpaper Studio & Native Desktop Engine** for **Windows
 
 ---
 
-## Wallpaper Collection (71 Curated Presets)
+## Wallpaper Collection (73 Curated Presets)
 
 | Collection | Count | Highlights |
 | :--- | :---: | :--- |
@@ -30,7 +30,7 @@ A local-first **3D Live Wallpaper Studio & Native Desktop Engine** for **Windows
 | **Tech & Cyber** | 6 | Mr. Robot Terminal 4K, Dark Coding 4K, Data Breach Trace, Hacker Workstation, Dark Cyber Room 4K, Circuit Telemetry 4K |
 | **Others** | 5 | Deadpool in Tub 4K, Joker's Twisted Smile 4K, Black Skull With Flower, Neon Heart Love 4K, Neon LOVE Sign |
 | **Naruto & Shinobi Legends** | 4 | Pain Nagato (Rinnegan), Kakashi Hatake, Naruto Uzumaki (Sage), Itachi Uchiha (Crimson Moon & Storm) |
-| **Cyberpunk, Nature & Space** | 5 | Cyberpunk McLaren, Neon Skyline, Ocean Waves, Forest Waterfall, Event Horizon Black Hole |
+| **Cyberpunk, Nature & Space** | 7 | Cyberpunk McLaren, Neon Skyline, Ocean Waves, Forest Waterfall, Lake Near Forest Hills 4K, Winter Wonderland 4K, Event Horizon Black Hole |
 | **Gods & Sacred Faith** | 6 | Lord Krishna (Sudarshana Chakra), Goddess Lakshmi (Moonlit Lotus), Lord Ganesha, Jesus Christ (Heavenly Light 4K), Sacred Kaaba (Masjid al-Haram 4K), Gautama Buddha (Tian Tan Sanctuary 4K) |
 | **Anime Classics** | 2 | Son Goku (Ultra Instinct), Sung Jin-Woo (Shadow Monarch) |
 
@@ -121,7 +121,7 @@ LiveWP/
 │   │   ├── app.js                      # Gallery, audio mixer, upload/URL import, API sync
 │   │   └── three-mac-preview.js        # Three.js interactive 3D laptop stage
 │   ├── sounds/                         # 10 ambient MP3 soundscapes + sounds.json
-│   └── wallpapers/                     # 71 curated video wallpapers, thumbnails & metadata.json
+│   └── wallpapers/                     # 73 curated video wallpapers, thumbnails & metadata.json
 ├── scripts/
 │   ├── build.js                        # Static bundle & catalog verification build script
 │   ├── build-win.ps1                   # Windows .NET Framework csc.exe build script

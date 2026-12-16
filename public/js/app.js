@@ -590,7 +590,7 @@ document.addEventListener('DOMContentLoaded', () => {
         previewStage.setGlowColor(0xdc2626);
       } else if (wp.id.includes('doctor-strange') || wp.id.includes('thanos') || wp.id.includes('jinwoo') || wp.id.includes('black-hole') || wp.id.includes('shiva') || wp.id.includes('shiv-') || wp.id.includes('pain') || wp.id.includes('jokers') || wp.id.includes('black-skull') || wp.id.includes('raiden') || wp.id.includes('marin-dark') || wp.id.includes('dark-elf') || wp.id.includes('valorant') || wp.id.includes('velina')) {
         previewStage.setGlowColor(0x6366f1);
-      } else if (wp.id.includes('hulk') || wp.id.includes('dr-doom') || wp.id.includes('dark-coding') || wp.id.includes('hacker') || wp.id.includes('nature')) {
+      } else if (wp.id.includes('hulk') || wp.id.includes('dr-doom') || wp.id.includes('dark-coding') || wp.id.includes('hacker') || wp.id.includes('nature') || wp.id.includes('lake-near-forest')) {
         previewStage.setGlowColor(0x10b981);
       } else if (wp.id.includes('heart') || wp.id.includes('neon-love') || wp.id.includes('katana-pinky') || wp.id.includes('gta-6') || wp.id.includes('pubg')) {
         previewStage.setGlowColor(0xec4899);
@@ -708,9 +708,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return wp.category === 'Sports' || (wp.tags || []).some(t => ['sports', 'esports', 'gaming', 'pc games', 'mobile games', 'football', 'soccer', 'formula 1', 'f1', 'racing'].includes(String(t).toLowerCase())) ||
           text.includes('messi') || text.includes('ronaldo') || text.includes('neymar') || text.includes('formula 1') || text.includes('valorant') || text.includes('counter-strike') || text.includes('cs2') || text.includes('pubg') || text.includes('free fire') || text.includes('gta');
       case 'anime':
-        return Boolean(wp.hasAudio && !['Adult', 'Others', 'Sports', 'Tech & Cyber', 'Avengers'].includes(wp.category) && !text.includes('ocean') && !text.includes('nature') && !text.includes('black hole') && !text.includes('mclaren') && !text.includes('cyberpunk')) || text.includes('goku') || text.includes('jinwoo') || text.includes('demon slayer') || text.includes('dragon ball') || text.includes('solo leveling');
+        return Boolean(wp.hasAudio && !['Adult', 'Others', 'Sports', 'Tech & Cyber', 'Avengers', 'Nature & Relax'].includes(wp.category) && !text.includes('ocean') && !text.includes('nature') && !text.includes('black hole') && !text.includes('mclaren') && !text.includes('cyberpunk')) || text.includes('goku') || text.includes('jinwoo') || text.includes('demon slayer') || text.includes('dragon ball') || text.includes('solo leveling');
       case 'nature':
-        return text.includes('rain') || text.includes('ocean') || text.includes('nature') || text.includes('forest') || text.includes('waterfall');
+        return wp.category === 'Nature & Relax' || text.includes('rain') || text.includes('ocean') || text.includes('nature') || text.includes('forest') || text.includes('waterfall') || text.includes('lake') || text.includes('winter wonderland');
       case 'tech':
         return wp.category === 'Tech & Cyber' || text.includes('hacker') || text.includes('coding') || text.includes('matrix') || text.includes('circuit') || text.includes('cpu technology') || text.includes('neural network') || text.includes('cybersecurity') || text.includes('binary') || text.includes('mr. robot');
       case 'adult':

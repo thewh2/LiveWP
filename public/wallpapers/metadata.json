@@ -1549,5 +1549,53 @@
     "hasAudio": false,
     "isPreset": true,
     "sourceUrl": "https://motionbgs.com/velina-aegard"
+  },
+  {
+    "id": "lake-near-forest-hills-4k",
+    "title": "Lake Near Forest Hills - Emerald Sanctuary",
+    "subtitle": "4K Ultra HD Nature • Serene Wooden Pier, Emerald Mountains & Floating Mist",
+    "category": "Nature & Relax",
+    "tags": [
+      "Nature",
+      "Nature & Rain",
+      "Lake",
+      "Forest",
+      "Mountains",
+      "Relax",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/9430/lake-near-forest-hills.3840x2160.mp4",
+    "videoFile": "lake_near_forest_hills_4k.mp4",
+    "thumbFile": "lake_near_forest_hills_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "15s Loop",
+    "fps": "60 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/lake-near-forest-hills"
+  },
+  {
+    "id": "winter-wonderland-tree-4k",
+    "title": "Winter Wonderland - Snowfall & Glowing Tree",
+    "subtitle": "4K Ultra HD Nature • Snow-Covered Pines, Gentle Snowfall & Warm Starlight",
+    "category": "Nature & Relax",
+    "tags": [
+      "Nature",
+      "Nature & Rain",
+      "Winter",
+      "Snow",
+      "Christmas",
+      "Forest",
+      "4K UHD"
+    ],
+    "url": "https://motionbgs.com/media/10635/winter-wonderland-christmas-tree.3840x2160.mp4",
+    "videoFile": "winter_wonderland_christmas_tree_4k.mp4",
+    "thumbFile": "winter_wonderland_christmas_tree_4k_thumb.jpg",
+    "resolution": "3840x2160 (4K UHD)",
+    "duration": "14s Loop",
+    "fps": "60 FPS",
+    "hasAudio": false,
+    "isPreset": true,
+    "sourceUrl": "https://motionbgs.com/winter-wonderland-christmas-tree"
   }
 ]
